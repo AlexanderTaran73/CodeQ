@@ -44,11 +44,7 @@ public class RecipeService {
     List<Ingredient> ingredients =
         ingredientResolver.resolveRecipeIngredients(request.ingredientIds());
     Recipe recipe =
-        new Recipe(
-            request.title().strip(),
-            request.instructions().strip(),
-            request.cookingMinutes(),
-            ingredients);
+        new Recipe(request.title(), request.instructions(), request.cookingMinutes(), ingredients);
     return recipeMapper.toDto(recipeRepository.save(recipe));
   }
 
@@ -57,11 +53,7 @@ public class RecipeService {
     Recipe recipe = findRecipe(id);
     List<Ingredient> ingredients =
         ingredientResolver.resolveRecipeIngredients(request.ingredientIds());
-    recipe.update(
-        request.title().strip(),
-        request.instructions().strip(),
-        request.cookingMinutes(),
-        ingredients);
+    recipe.update(request.title(), request.instructions(), request.cookingMinutes(), ingredients);
     return recipeMapper.toDto(recipeRepository.save(recipe));
   }
 

@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -171,5 +172,54 @@ class RecipeApiTest {
     String body =
         mvc.perform(get("/api/ingredients")).andReturn().getResponse().getContentAsString();
     return json.readTree(body).get(0).get("id").asLong();
+  }
+
+  @Test
+  void validatesLengthAfterRemovingOuterWhitespace() throws Exception {
+    String body =
+        json.writeValueAsString(
+            Map.of(
+                "title",
+                "  " + "А".repeat(120) + "  ",
+                "instructions",
+                "  " + "Б".repeat(5000) + "  ",
+                "cookingMinutes",
+                1,
+                "ingredientIds",
+                List.of(firstIngredientId())));
+    String response =
+        mvc.perform(post("/api/recipes").contentType(MediaType.APPLICATION_JSON).content(body))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.title").value("А".repeat(120)))
+            .andExpect(jsonPath("$.instructions").value("Б".repeat(5000)))
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    long id = json.readTree(response).get("id").asLong();
+    mvc.perform(put("/api/recipes/{id}", id).contentType(MediaType.APPLICATION_JSON).content(body))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").value("А".repeat(120)));
+  }
+
+  @Test
+  void overlongNormalizedTextIsRejected() throws Exception {
+    for (RecipeRequest request :
+        List.of(
+            new RecipeRequest("А".repeat(121), "Text", 1, List.of(firstIngredientId())),
+            new RecipeRequest("Name", "Б".repeat(5001), 1, List.of(firstIngredientId())))) {
+      mvc.perform(
+              post("/api/recipes")
+                  .contentType(MediaType.APPLICATION_JSON)
+                  .content(json.writeValueAsString(request)))
+          .andExpect(status().isBadRequest());
+    }
+  }
+
+  @Test
+  void invalidPathVariableUsesTheApiErrorContract() throws Exception {
+    mvc.perform(get("/api/recipes/not-a-number"))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.message").isString())
+        .andExpect(jsonPath("$.errors").isMap());
   }
 }

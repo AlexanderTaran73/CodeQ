@@ -26,7 +26,7 @@ jobs:
       - name: Run the same checks as pre-commit
         run: python scripts/verify.py
       - name: Collect metrics
-        run: python scripts/metrics.py --label mvp --output reports/ci/metrics.json --confirmed-defects 1
+        run: python scripts/metrics.py --label final --output reports/ci/metrics.json --confirmed-defects 0
       - uses: actions/upload-artifact@v7
         if: always()
         with:
