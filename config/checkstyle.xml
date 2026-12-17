@@ -12,7 +12,7 @@
     <module name="FallThrough"/>
     <module name="EmptyCatchBlock"/>
     <module name="CyclomaticComplexity"><property name="max" value="10"/></module>
-    <module name="MethodLength"><property name="max" value="60"/><property name="countEmpty" value="false"/></module>
+    <module name="MethodLength"><property name="max" value="45"/><property name="countEmpty" value="false"/></module>
     <module name="ParameterNumber"><property name="max" value="7"/></module>
   </module>
 </module>
