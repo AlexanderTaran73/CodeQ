@@ -9,3 +9,5 @@ data/
 .venv/
 __pycache__/
 .local-*.log
+# Local preparation notes and editable presentation source.
+/docs/

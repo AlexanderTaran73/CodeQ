@@ -15,7 +15,7 @@
 | P2 | R08: формат ошибки при неверном path id | API возвращает HTTP 400 с документированной структурой для нечислового id; тест проходит | Выполнено; контрактный API-тест прошёл |
 | P3 | R10: зафиксировать проверенное окружение Docker | Dockerfile и Compose используют закреплённые digest; повторная сборка и проверка подтверждены манифестом `reports/final/docker-images.json` | Выполнено; три ссылки закреплены, сборка/Compose прошли, манифест сохранён |
 
-Свидетельства: [quality.log](reports/final/quality.log), [PostgreSQL API](reports/final/postgres-smoke.json), [регрессия нормализации](reports/final/trim-regression.json), [сохранение данных](reports/final/persistence.json), [Compose](reports/final/compose.log), [манифест образов](reports/final/docker-images.json). На финальном PostgreSQL также прошли [6 браузерных проверок](reports/final/ui-smoke.json), `browserErrors` пуст. [Презентация PDF](docs/defense.pdf) содержит 5 страниц, [проверка PDF](reports/final/defense-pdf-check.json) сохранена.
+Свидетельства: [quality.log](reports/final/quality.log), [PostgreSQL API](reports/final/postgres-smoke.json), [регрессия нормализации](reports/final/trim-regression.json), [сохранение данных](reports/final/persistence.json), [Compose](reports/final/compose.log), [манифест образов](reports/final/docker-images.json). На финальном PostgreSQL также прошли [6 браузерных проверок](reports/final/ui-smoke.json), `browserErrors` пуст. [Презентация PDF](presentation.pdf) содержит 5 страниц, [проверка PDF](reports/final/defense-pdf-check.json) сохранена.
 
 Gate покрытия относится к ключевым компонентам `*Service`, `*Matcher`, `*Resolver` и `*Mapper`. Скрипт метрик отдельно сообщает исторически заданный срез `*Service`/`*Matcher`; показатели resolver/mapper доступны в полном списке классов JaCoCo. Эти области не подменяют друг друга.
 
@@ -25,7 +25,7 @@ Gate покрытия относится к ключевым компонент�
 
 | Приоритет | Задача | Критерий завершения |
 | --- | --- | --- |
-| P1 | Изучить код и отчёты | Уметь объяснить алгоритм поиска, архитектуру, тесты, метрики и изменения |
+| P1 | Подготовка к защите | Самостоятельно проверить замечания review и уметь объяснить алгоритм поиска, архитектуру, тесты, метрики и изменения |
 | P1 | Передать ссылку преподавателю | Преподаватель получил ссылку на публичный репозиторий |
 | P1 | Защитить проект | Презентация, демонстрация приложения, CI и ответы на вопросы |
 

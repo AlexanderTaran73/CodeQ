@@ -1,5 +1,5 @@
 {
-  "description": "Only local machine identifiers and absolute paths were anonymized. Test outcomes, query counts and all numerical metrics are retained. The source archive is unchanged.",
+  "description": "Local machine identifiers and absolute paths were anonymized. Surefire exports omit the machine-wide JVM library search path to minimize unrelated environment metadata. Test outcomes, query counts and all numerical metrics are retained. The source archive is unchanged.",
   "redactions": [
     {
       "path": "reports/final/docker-images.json",
@@ -34,8 +34,12 @@
     {
       "path": "reports/mvp/query-count-test.xml",
       "original_sha256": "4c118adaed1bcc51d899e41e77aac2256ea4e9f46a9a41f597917c44fbba8a18",
-      "public_worktree_sha256": "18603012b35d7d15cab91063dd4ebfc6392db3fc358dc1f964b759b53bdb3394",
-      "git_blob_sha256": "1332f1d5f2b5fc45ca97fd14a66265bb7989fc6efac8f48aabfb8970b40a099e"
+      "public_worktree_sha256": "4d8907395a4a3fe19a63d59e9707829be6c54308f0bb60f3e61c37a6d47e3282",
+      "git_blob_sha256": "656336826235722a2c5b569b1d1d56b5ee7600d1a66c62d64d300c3d242e0915",
+      "previous_public_git_blob_sha256": "1332f1d5f2b5fc45ca97fd14a66265bb7989fc6efac8f48aabfb8970b40a099e",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     },
     {
       "path": "reports/mvp/query-count.json",
@@ -52,56 +56,92 @@
     {
       "path": "reports/mvp/surefire/TEST-ru.codeq.recipes.RecipeApiTest.xml",
       "original_sha256": "3fa205b1be2fa9a63c146c8dd817d429dca4ee644c89e5bf9506d2445799b23b",
-      "public_worktree_sha256": "58825684c0a081e0f87a4c00eb628fb907feff970e83be8550e1b06179f2258d",
-      "git_blob_sha256": "dae9a3f79f6772fd470d57659c691081ca5b96c2891552389c3d5afb9cdce044"
+      "public_worktree_sha256": "ab07372a7734f4db6270f720e5ff762890ede9ce19b796f6a502406d9981dba5",
+      "git_blob_sha256": "e940c0609ed7efdddeb65ce2b4a5124e617e20e0b6b554b35b75f503cdff4afe",
+      "previous_public_git_blob_sha256": "dae9a3f79f6772fd470d57659c691081ca5b96c2891552389c3d5afb9cdce044",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     },
     {
       "path": "reports/mvp/surefire/TEST-ru.codeq.recipes.RecipeServiceTest.xml",
       "original_sha256": "7d2283729be92e853cbdbfc0cb42da47daa5d0af445c5adabf07edebb3d2c42d",
-      "public_worktree_sha256": "4e0b13df3a6f57f189fd83685aa342083f4fe5074106b1026f0894a05ef8133c",
-      "git_blob_sha256": "4e0b13df3a6f57f189fd83685aa342083f4fe5074106b1026f0894a05ef8133c"
+      "public_worktree_sha256": "8147a88be7a864562dd0221ad490aa6c8c94d59178700ce5d5c4ed937b44d59d",
+      "git_blob_sha256": "8147a88be7a864562dd0221ad490aa6c8c94d59178700ce5d5c4ed937b44d59d",
+      "previous_public_git_blob_sha256": "4e0b13df3a6f57f189fd83685aa342083f4fe5074106b1026f0894a05ef8133c",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.IngredientResolverTest.xml",
       "original_sha256": "c492daa3fb48e815e129bd82447a153bab50810defb2179fbe451271e811dc54",
-      "public_worktree_sha256": "4401f61ee4f0b8cc4cb53490602a4963e06e43ecb5b27cc69674e644f4ac8861",
-      "git_blob_sha256": "2f32b04fd330cc9f7dca39a381e3e48437f2af4ab6e45138d5e85c69f5d83ff9"
+      "public_worktree_sha256": "d35960d14bad45354604c5f9d8c6bee1836e0f881f96938fc584544b582e8add",
+      "git_blob_sha256": "b8c91618fdf0980c0ceb237f1c6884868e0fdbd8736eaa1004af274532b70fa8",
+      "previous_public_git_blob_sha256": "2f32b04fd330cc9f7dca39a381e3e48437f2af4ab6e45138d5e85c69f5d83ff9",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeApiTest.xml",
       "original_sha256": "5fecbbd6e1c0385963c3982059acd74e23e17d7f767a4c8fa0b275f1eec357b0",
-      "public_worktree_sha256": "25aca10ff1076174fe1fdfc620798291d0779d42770057f753947c9ff0a9d08b",
-      "git_blob_sha256": "adb01c836050f9b469e61c6f383ba2f2859c783296fce02c2ebb53c27dd29059"
+      "public_worktree_sha256": "7a8de1794cfd1731675421c42bb8fac78d4caed0a003c3ab3e4cedc88cdf08ef",
+      "git_blob_sha256": "937fd445b16939ab31366f861b4f9069df4b57780841ca31c476b957298daa20",
+      "previous_public_git_blob_sha256": "adb01c836050f9b469e61c6f383ba2f2859c783296fce02c2ebb53c27dd29059",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeFetchPlanTest.xml",
       "original_sha256": "5ea6b034c848deb271cdad704343a726602100c3f69fa7c10b2d8868cc81541c",
-      "public_worktree_sha256": "8e92995a02c1b83afbe740c6fecfb74b47e23eb6bcfff11ac878ce21e6bfcd13",
-      "git_blob_sha256": "cc6b72dbb6fae36953f8ac7cc170f568192d37fd26885d41d641e248e857d192"
+      "public_worktree_sha256": "e2caaf21a55ad5554d2d5bb63b3735194dc8a8eec4d22ee2288ed8ac1c7aa014",
+      "git_blob_sha256": "370bff019ca5c6b24368004a6f7cfecb0ef7acfe87978e5a4de459f27676086c",
+      "previous_public_git_blob_sha256": "cc6b72dbb6fae36953f8ac7cc170f568192d37fd26885d41d641e248e857d192",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeMapperTest.xml",
       "original_sha256": "b9ebb32332af4cfe2813657a5829e07dbabc5ccba3b504dd2d22a61f232c8868",
-      "public_worktree_sha256": "2ba14432aa8a12fd47f45caecd8a5b1fb7bec10635e86d5257707a55913b4dd9",
-      "git_blob_sha256": "2ba14432aa8a12fd47f45caecd8a5b1fb7bec10635e86d5257707a55913b4dd9"
+      "public_worktree_sha256": "a8f1d016104f6e9b71b82f44f4bf0003be8d48f9228d3bbbc6598759a23ec59f",
+      "git_blob_sha256": "a8f1d016104f6e9b71b82f44f4bf0003be8d48f9228d3bbbc6598759a23ec59f",
+      "previous_public_git_blob_sha256": "2ba14432aa8a12fd47f45caecd8a5b1fb7bec10635e86d5257707a55913b4dd9",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeMatcherTest.xml",
       "original_sha256": "64e53587d3b433fd066c64f77e14ff2cf4ee083f7623522dd1a7e3b93c9c22af",
-      "public_worktree_sha256": "6f56b99f283eb177bf71eef43ce93d6183cb6db34c8601e52dcd6ce789941a44",
-      "git_blob_sha256": "6f56b99f283eb177bf71eef43ce93d6183cb6db34c8601e52dcd6ce789941a44"
+      "public_worktree_sha256": "06f16d7f151172b9603f881dfb0a9054047f09c2798aaaac949f7e22ac99e01e",
+      "git_blob_sha256": "06f16d7f151172b9603f881dfb0a9054047f09c2798aaaac949f7e22ac99e01e",
+      "previous_public_git_blob_sha256": "6f56b99f283eb177bf71eef43ce93d6183cb6db34c8601e52dcd6ce789941a44",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeServiceTest.xml",
       "original_sha256": "ce27aeba6fd55bbe5eadba48ff65f521d72db3ce530275b07f19272186c23e29",
-      "public_worktree_sha256": "5513b135a9633d81143bcfde365cb97db01e8b24aa3554d11df916e045e9fe14",
-      "git_blob_sha256": "5513b135a9633d81143bcfde365cb97db01e8b24aa3554d11df916e045e9fe14"
+      "public_worktree_sha256": "c0e7542e8619d30cd942089e517c4b40ca934770e2ddd7017d3c6662b73a63c6",
+      "git_blob_sha256": "c0e7542e8619d30cd942089e517c4b40ca934770e2ddd7017d3c6662b73a63c6",
+      "previous_public_git_blob_sha256": "5513b135a9633d81143bcfde365cb97db01e8b24aa3554d11df916e045e9fe14",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeTest.xml",
       "original_sha256": "59f07cca4aa41b0b520ba3cd5b96ba05ddd4f81d6e7f58bb21465b817b5c2bdf",
-      "public_worktree_sha256": "bd56a23c2428f5b00740cffeb82fe3b53162ca3f6f39348d5691193dd8e02bb2",
-      "git_blob_sha256": "bd56a23c2428f5b00740cffeb82fe3b53162ca3f6f39348d5691193dd8e02bb2"
+      "public_worktree_sha256": "33974abfb8a0b1c17bb9e8afd61e1a953cedb50aadfd1af289f123b93e604e9f",
+      "git_blob_sha256": "33974abfb8a0b1c17bb9e8afd61e1a953cedb50aadfd1af289f123b93e604e9f",
+      "previous_public_git_blob_sha256": "bd56a23c2428f5b00740cffeb82fe3b53162ca3f6f39348d5691193dd8e02bb2",
+      "omitted_environment_properties": [
+        "java.library.path"
+      ]
     }
   ],
   "git_line_endings": "Git normalizes text line endings according to .gitattributes. git_blob_sha256 identifies the public repository bytes; public_worktree_sha256 identifies the sanitized local export."
