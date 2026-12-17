@@ -2,7 +2,7 @@
 
 Исходная точка сохранена в [mvp-source.zip](snapshots/mvp-source.zip), [манифесте](snapshots/mvp-source.manifest.json) и [SHA-256](snapshots/mvp-source.sha256). Архив не изменяется. Причины изменений и исходные строки перечислены в [REVIEW.md](REVIEW.md), полная методика и команды повторения — в [ANALYSIS.md](ANALYSIS.md).
 
-Полная локальная проверка `python scripts/verify.py` прошла с кодом 0: **61 тест, 0 падений, 0 ошибок, 0 пропусков**; Checkstyle — 0 ошибок, Spotless и JS syntax — успешно. [Общий журнал](reports/final/quality.log) сохранён. Сборка закреплённых Docker-образов, Compose, настоящий PostgreSQL и сохранение данных после пересоздания контейнеров проверены успешно. После локальной разработки создан публичный репозиторий. [GitHub Actions](https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804) повторно подтвердил тесты, линтер, покрытие и запуск PostgreSQL.
+Полная локальная проверка `python scripts/verify.py` прошла с кодом 0: **61 тест, 0 падений, 0 ошибок, 0 пропусков**; Checkstyle — 0 ошибок, Spotless и JS syntax — успешно. [Общий журнал](reports/final/quality.log) сохранён. Сборка закреплённых Docker-образов, Compose, настоящий PostgreSQL и сохранение данных после пересоздания контейнеров проверены успешно. После локальной разработки создан публичный репозиторий. [GitHub Actions](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) повторно подтвердил тесты, линтер, покрытие и запуск PostgreSQL.
 
 ## Исправление поведения отдельно от рефакторинга
 
@@ -85,7 +85,7 @@
 1. Выполнить текущий `clean verify`, затем `scripts/metrics.py --label final --confirmed-defects 0` с явным `--output`; команды приведены в [ANALYSIS.md](ANALYSIS.md).
 2. Для исходной версии проверить SHA-256 архива и распаковать его в новый каталог. Выполнить его собственные `clean verify` и `scripts/metrics.py --label mvp --confirmed-defects 1`, сохранив отдельный результат. Не распаковывать поверх рабочей версии и не пересоздавать исходный архив.
 3. Сверить приложенные свидетельства: [общий gate](reports/final/quality.log), [HTTP-регрессия R01](reports/final/trim-regression.json), [Compose](reports/final/compose.log), [PostgreSQL API](reports/final/postgres-smoke.json) и [сохранение данных](reports/final/persistence.json). Все эти локальные проверки завершились успешно.
-4. При публикации изменения разнесены по отдельным PR. Исходная версия сохранена в [ветка mvp](https://github.com/AlexanderTaran73/CodeQ/tree/mvp), [история PR](https://github.com/AlexanderTaran73/CodeQ/pulls?q=is%3Apr+is%3Amerged). [Облачный прогон](https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804) и [журнал quality](reports/github/quality.log) подтверждают результат. Перед защитой требуется передать преподавателю ссылку и провести демонстрацию.
+4. При публикации изменения разнесены по отдельным PR. Исходная версия сохранена в [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp), [история PR](https://github.com/AlexanderTaran73/recipe-matcher/pulls?q=is%3Apr+is%3Amerged). [Облачный прогон](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) и [журнал quality](reports/github/quality.log) подтверждают результат. Перед защитой требуется передать преподавателю ссылку и провести демонстрацию.
 
 Финальный браузерный прогон на PostgreSQL также завершён: [6/6 UI-проверок](reports/final/ui-smoke.json), ошибок браузера нет, probe удалён. [Презентация PDF](docs/defense.pdf) подготовлена на 5 страницах, [проверка PDF](reports/final/defense-pdf-check.json) сохранена.
 

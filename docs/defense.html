@@ -90,7 +90,7 @@
           <div class="card"><h3>Границы задачи</h3><p>Все ингредиенты обязательные. Количества, замены продуктов и внешние API в этот MVP не входят.</p><p>Один локальный демонстрационный каталог.</p></div>
         </div>
         <div class="formula">Совпадение = найденные ингредиенты / все ингредиенты × 100%</div>
-        <p class="footnote"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Maven</span><span class="tag">Flyway</span> <a href="https://github.com/AlexanderTaran73/CodeQ/blob/main/SPEC.md">Техническое задание</a></p>
+        <p class="footnote"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Maven</span><span class="tag">Flyway</span> <a href="https://github.com/AlexanderTaran73/recipe-matcher/blob/main/SPEC.md">Техническое задание</a></p>
       </section>
 
       <section class="slide" id="slide-2" aria-labelledby="title-2" hidden>
@@ -128,7 +128,7 @@
           </tbody>
         </table>
         <p>Порог покрытия — 60% строк каждой проверяемой бизнес-компоненты. Fan-out сервиса вырос при выделении обязанностей; снижение всех метрик не заявляется.</p>
-        <p class="footnote">CC — JaCoCo по байткоду; fan-out — внутренние зависимости по jdeps, включая DTO. Источники: <a href="https://github.com/AlexanderTaran73/CodeQ/blob/main/reports/mvp/metrics.json">MVP</a>, <a href="https://github.com/AlexanderTaran73/CodeQ/blob/main/reports/final/metrics.json">после изменений</a>, <a href="https://github.com/AlexanderTaran73/CodeQ/blob/main/ANALYSIS.md">методика и сравнение</a>. Исходник хранится в ZIP с SHA-256 и <a href="https://github.com/AlexanderTaran73/CodeQ/tree/mvp">ветке mvp</a>.</p>
+        <p class="footnote">CC — JaCoCo по байткоду; fan-out — внутренние зависимости по jdeps, включая DTO. Источники: <a href="https://github.com/AlexanderTaran73/recipe-matcher/blob/main/reports/mvp/metrics.json">MVP</a>, <a href="https://github.com/AlexanderTaran73/recipe-matcher/blob/main/reports/final/metrics.json">после изменений</a>, <a href="https://github.com/AlexanderTaran73/recipe-matcher/blob/main/ANALYSIS.md">методика и сравнение</a>. Исходник хранится в ZIP с SHA-256 и <a href="https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp">ветке mvp</a>.</p>
       </section>
 
       <section class="slide" id="slide-4" aria-labelledby="title-4" hidden>
@@ -138,7 +138,7 @@
           <div class="card"><h3>Рефакторинг</h3><ul><li>Сервис координирует сценарии; вычисления вынесены в matcher.</li><li>Объединены маппинг и правила порядка.</li><li>Коллекция сущности защищена от внешнего изменения.</li></ul></div>
           <div class="card"><h3>Исправления и проверки</h3><ul><li>Текст нормализуется до проверки длины — отдельное исправление поведения.</li><li>Чтение 10 деморецептов на H2: 11 → 1 SQL-запрос после EntityGraph.</li><li>Линтер, форматтер, тесты и покрытие входят в verify.</li></ul></div>
         </div>
-        <p class="footnote">В review: 0 критических, 5 важных и 5 рекомендательных замечаний. Улучшения сопровождения не считаются поведенческими дефектами. <a href="https://github.com/AlexanderTaran73/CodeQ/blob/main/REVIEW.md">Замечания и решения</a> · <a href="https://github.com/AlexanderTaran73/CodeQ/blob/main/REFACTORING.md">Было → стало и подтверждения</a></p>
+        <p class="footnote">В review: 0 критических, 5 важных и 5 рекомендательных замечаний. Улучшения сопровождения не считаются поведенческими дефектами. <a href="https://github.com/AlexanderTaran73/recipe-matcher/blob/main/REVIEW.md">Замечания и решения</a> · <a href="https://github.com/AlexanderTaran73/recipe-matcher/blob/main/REFACTORING.md">Было → стало и подтверждения</a></p>
       </section>
 
       <section class="slide" id="slide-5" aria-labelledby="title-5" hidden>
@@ -148,8 +148,8 @@
           <div class="card"><h3>Демо приложения</h3><ol><li>Выбрать яйцо, молоко, соль и сливочное масло.</li><li>Показать омлет с 100% и частичные совпадения.</li><li>Открыть рецепт; добавить, изменить и удалить временный рецепт.</li></ol></div>
           <div class="card"><h3>Демо качества</h3><ul><li>Показать тесты и отчёт JaCoCo.</li><li>Сопоставить метрики MVP и финальной версии.</li><li>Открыть конфигурацию CI и список оставшихся шагов.</li></ul></div>
         </div>
-        <p class="status"><a href="https://github.com/AlexanderTaran73/CodeQ">GitHub: AlexanderTaran73/CodeQ</a> · <a href="https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804">CI успешно пройден</a>. Main защищена обязательными quality и postgres-smoke. История изменений оформлена отдельными PR.</p>
-        <p class="footnote"><a href="https://github.com/AlexanderTaran73/CodeQ/blob/main/README.md">Запуск и API</a> · <a href="https://github.com/AlexanderTaran73/CodeQ/blob/main/docs/WALKTHROUGH.md">Разбор кода и сценарий выступления</a> · <a href="https://github.com/AlexanderTaran73/CodeQ/blob/main/TODO.md">Оставшиеся задачи</a>. Презентация рассчитана на 5–7 минут; печать сохраняет все пять слайдов.</p>
+        <p class="status"><a href="https://github.com/AlexanderTaran73/recipe-matcher">GitHub: AlexanderTaran73/recipe-matcher</a> · <a href="https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804">CI успешно пройден</a>. Main защищена обязательными quality и postgres-smoke. История изменений оформлена отдельными PR.</p>
+        <p class="footnote"><a href="https://github.com/AlexanderTaran73/recipe-matcher/blob/main/README.md">Запуск и API</a> · <a href="https://github.com/AlexanderTaran73/recipe-matcher/blob/main/docs/WALKTHROUGH.md">Разбор кода и сценарий выступления</a> · <a href="https://github.com/AlexanderTaran73/recipe-matcher/blob/main/TODO.md">Оставшиеся задачи</a>. Презентация рассчитана на 5–7 минут; печать сохраняет все пять слайдов.</p>
       </section>
     </main>
     <nav class="controls" aria-label="Управление презентацией">

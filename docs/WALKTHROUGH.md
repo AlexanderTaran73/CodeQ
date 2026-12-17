@@ -22,7 +22,7 @@
 docker compose up --build -d
 ```
 
-Публичный репозиторий доступен на [GitHub](https://github.com/AlexanderTaran73/CodeQ). Отдельно проверен [успешный запуск CI](https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804); `main` защищена обязательными проверками.
+Публичный репозиторий доступен на [GitHub](https://github.com/AlexanderTaran73/recipe-matcher). Отдельно проверен [успешный запуск CI](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804); `main` защищена обязательными проверками.
 
 ## Карта файлов
 
@@ -119,7 +119,7 @@ Flyway применяет версионированные SQL-миграции:
 
 Фактический итоговый прогон: **61 тест**, исходный — **38**. Максимальная сложность обычного метода снизилась с **5 до 3**. Покрытие строк production Java изменилось с **95,57% до 95,76%**; бизнес-срез сохранил **100%** при указанном выше изменении состава. При этом production SLOC выросли с **404 до 473**, а внутренний fan-out сервиса — с **11 до 12**. Это ожидаемый компромисс разделения обязанностей: нельзя объявлять, что все числовые показатели уменьшились. Итоговые данные следует брать из сохранённого отчёта, а не пересказывать по памяти.
 
-Исходный MVP сохранён в [snapshots/mvp-source.zip](../snapshots/mvp-source.zip), рядом находятся SHA-256 и манифест файлов. Из этого архива восстановлена [ветка mvp](https://github.com/AlexanderTaran73/CodeQ/tree/mvp).
+Исходный MVP сохранён в [snapshots/mvp-source.zip](../snapshots/mvp-source.zip), рядом находятся SHA-256 и манифест файлов. Из этого архива восстановлена [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp).
 
 Для проверки кода:
 
@@ -169,4 +169,4 @@ python scripts/metrics.py --label final --output reports/local/metrics.json --co
 
 **Где авторизация?** В согласованном MVP один локальный каталог. Управление доступно локальному пользователю. Публикация общего сервиса потребует отдельного решения по пользователям и правам.
 
-**CI/CD уже работает?** Да. [Успешный облачный запуск](https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804) итогового кода содержит 61 тест, проверки покрытия, Checkstyle, Spotless и PostgreSQL. Защита main требует прохождения обеих проверок.
+**CI/CD уже работает?** Да. [Успешный облачный запуск](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) итогового кода содержит 61 тест, проверки покрытия, Checkstyle, Spotless и PostgreSQL. Защита main требует прохождения обеих проверок.
