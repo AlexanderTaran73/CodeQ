@@ -1,0 +1,11 @@
+.tools/
+.cache/
+.local/
+.idea/
+*.iml
+target/
+data/
+.env
+.venv/
+__pycache__/
+.local-*.log

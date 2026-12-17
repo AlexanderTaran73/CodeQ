@@ -1,0 +1,11 @@
+.git
+.cache
+.tools
+.local
+.idea
+target
+data
+reports
+snapshots
+__pycache__
+.env

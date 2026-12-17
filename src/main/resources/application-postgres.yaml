@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/recipes}
+    username: ${DB_USER:recipes}
+    password: ${DB_PASSWORD:recipes_dev}
