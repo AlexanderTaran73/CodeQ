@@ -4,6 +4,8 @@
 
 Java 21 · Spring Boot · Maven · PostgreSQL · Flyway · HTML/CSS/JavaScript. Приложение и API работают на одном адресе. В демонстрационной БД 24 ингредиента и 10 рецептов.
 
+Проверено локально: 61 тест без ошибок; 100% покрытия строк четырёх компонентов бизнес-логики; Checkstyle и форматирование; 13 проверок API на PostgreSQL; 6 браузерных сценариев и сохранение данных после пересоздания контейнеров. Свидетельства: [общая проверка](reports/final/quality.log), [PostgreSQL](reports/final/postgres-smoke.json), [браузер](reports/final/ui-smoke.json), [сохранность данных](reports/final/persistence.json), [аудит артефактов](reports/final/artifact-audit.json).
+
 ## Запуск
 
 С установленным Docker и запущенным Docker Engine:
@@ -26,11 +28,13 @@ docker compose up --build -d
 
 ```powershell
 .\mvnw.cmd -B -ntp verify
-python scripts/metrics.py --label local --output reports/local/metrics.json
+python scripts/metrics.py --label final --output reports/local/metrics.json --confirmed-defects 0
 node --check src/main/resources/static/app.js
 ```
 
-Отчёт покрытия: `target/site/jacoco/index.html`. JaCoCo проверяет минимум 60% строк каждой компоненты `*Service`/`*Matcher`. Форматирование: `.\mvnw.cmd spotless:apply`; проверка входит в `verify`. Python нужен только для отчёта метрик, Node — только для проверки JavaScript.
+Отчёт покрытия: `target/site/jacoco/index.html`. JaCoCo проверяет минимум 60% строк каждой компоненты `*Service`/`*Matcher`/`*Resolver`/`*Mapper`. Checkstyle проверяет Java-код, Spotless — форматирование; обе проверки входят в `verify`. Исправить форматирование: `.\mvnw.cmd spotless:apply`. Python нужен для вспомогательных скриптов, Node — для проверки JavaScript и необязательного браузерного smoke.
+
+Общая команда локально и в CI: `python scripts/verify.py` (нужны JDK 21, Python 3 и Node 24). Для нового клона установите `pre-commit` в виртуальное окружение и выполните `pre-commit install`; конфигурация [.pre-commit-config.yaml](.pre-commit-config.yaml) запускает ту же команду.
 
 ## REST API
 
@@ -60,3 +64,25 @@ curl -H "Content-Type: application/json" -d '{"ingredientIds":[1,2,3]}' http://l
 Рецепт содержит `id`, `title`, `instructions`, `cookingMinutes`, `ingredients:[{id,name}]`. Элемент результата поиска содержит `recipe`, `matchedCount`, `totalCount`, `matchPercentage` и `missingIngredients`. Процент округлён до одного знака; сортировка использует точную долю, затем название и id. Пустой поиск возвращает `[]`, повторения продуктов не увеличивают совпадение, неизвестные id дают 400. Ошибка: `{"message":"...","errors":{}}`; для ошибок полей `errors` содержит названия полей.
 
 Это локальное учебное приложение: управление каталогом не требует входа. Для публикации в интернете потребуются авторизация и разграничение прав. Внешние рецептурные API, количества и замены ингредиентов в ТЗ не входят.
+
+## Отчёты и защита
+
+- [Метрики и методика измерения](ANALYSIS.md).
+- [Code review: 10 замечаний](REVIEW.md).
+- [Рефакторинг и отдельные исправления](REFACTORING.md).
+- [Приоритетный бэклог и оставшиеся шаги сдачи](TODO.md).
+- [Разбор проекта и сценарий защиты](docs/WALKTHROUGH.md).
+- [Презентация: 5 слайдов](docs/defense.html) — открыть файл в браузере; стрелки переключают слайды, печать сохраняет PDF.
+- [Готовая презентация в PDF](docs/defense.pdf).
+- [Исходный MVP](snapshots/mvp-source.zip), [контрольная сумма](snapshots/mvp-source.sha256), [манифест файлов](snapshots/mvp-source.manifest.json).
+- [Исходные метрики](reports/mvp/metrics.json) и [итоговые метрики](reports/final/metrics.json).
+
+## GitHub и CI
+
+[![Quality](https://github.com/AlexanderTaran73/CodeQ/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlexanderTaran73/CodeQ/actions/workflows/ci.yml)
+
+Исходный MVP сохранён в [ветка mvp](https://github.com/AlexanderTaran73/CodeQ/tree/mvp), [история PR](https://github.com/AlexanderTaran73/CodeQ/pulls?q=is%3Apr+is%3Amerged). Репозиторий создан 17 декабря после локальной разработки 16 декабря. История импортирована из сохранённого снимка и разделена на PR по задачам. `main` защищена обязательными проверками `quality` и `postgres-smoke`; прямые изменения и принудительные push запрещены.
+
+[Успешный запуск GitHub Actions итогового кода](https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804) — 61 тест, Checkstyle без ошибок, покрытие выше порога, 13 проверок API PostgreSQL. Сохранены [логи quality](reports/github/quality.log), [логи PostgreSQL](reports/github/postgres-smoke.log) и [результат запуска](reports/github/run.json).
+
+В опубликованных локальных отчётах обезличены пути и идентификаторы рабочей машины. [Манифест публикации](reports/publication.json) сохраняет исходные и опубликованные контрольные суммы. Все численные показатели сохранены; архив исходного MVP неизменен. Git нормализует окончания строк в соответствии с `.gitattributes`.

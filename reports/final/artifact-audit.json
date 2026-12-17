@@ -1,0 +1,174 @@
+{
+  "checked_at_utc": "2026-12-16T19:46:55.782067+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "MVP archive unchanged",
+      "passed": true
+    },
+    {
+      "name": "All original 38 scenarios retained among final 61",
+      "passed": true
+    },
+    {
+      "name": "No test failures, errors or skips",
+      "passed": true
+    },
+    {
+      "name": "JaCoCo report matches metric input hash",
+      "passed": true
+    },
+    {
+      "name": "Measurement script unchanged",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/ApiExceptionHandler.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/Ingredient.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/IngredientDto.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/IngredientRepository.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/IngredientResolver.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/InvalidRequestException.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/MatchDto.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/Recipe.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/RecipeApplication.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/RecipeController.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/RecipeDto.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/RecipeMapper.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/RecipeMatcher.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/RecipeNotFoundException.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/RecipeRepository.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/RecipeRequest.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/RecipeService.java",
+      "passed": true
+    },
+    {
+      "name": "Measured source matches: ru/codeq/recipes/SearchRequest.java",
+      "passed": true
+    },
+    {
+      "name": "Coverage gate: ru/codeq/recipes/RecipeService",
+      "passed": true
+    },
+    {
+      "name": "Coverage gate: ru/codeq/recipes/RecipeMapper",
+      "passed": true
+    },
+    {
+      "name": "Coverage gate: ru/codeq/recipes/IngredientResolver",
+      "passed": true
+    },
+    {
+      "name": "Coverage gate: ru/codeq/recipes/RecipeMatcher",
+      "passed": true
+    },
+    {
+      "name": "YAML syntax: compose.yaml",
+      "passed": true
+    },
+    {
+      "name": "YAML syntax: .pre-commit-config.yaml",
+      "passed": true
+    },
+    {
+      "name": "YAML syntax: .github/workflows/ci.yml",
+      "passed": true
+    },
+    {
+      "name": "API smoke passed",
+      "passed": true
+    },
+    {
+      "name": "Known trim defect reproduced and fixed",
+      "passed": true
+    },
+    {
+      "name": "PostgreSQL data survives container recreation",
+      "passed": true
+    },
+    {
+      "name": "Final real-browser UI passed",
+      "passed": true
+    },
+    {
+      "name": "Presentation has five pages",
+      "passed": true
+    },
+    {
+      "name": "All documentation links resolve",
+      "passed": true
+    },
+    {
+      "name": "Quality command passed",
+      "passed": true
+    },
+    {
+      "name": "No Git repository was created",
+      "passed": true
+    }
+  ],
+  "baseline_test_count": 38,
+  "final_test_count": 61,
+  "coverage_by_business_class": {
+    "ru/codeq/recipes/RecipeService": 1.0,
+    "ru/codeq/recipes/RecipeMapper": 1.0,
+    "ru/codeq/recipes/IngredientResolver": 1.0,
+    "ru/codeq/recipes/RecipeMatcher": 1.0
+  },
+  "remaining": [
+    "Git repository and branches",
+    "MR history",
+    "Git hook installation",
+    "Cloud CI run",
+    "Hosting branch protection",
+    "Submission to instructor"
+  ]
+}

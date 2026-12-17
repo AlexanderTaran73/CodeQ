@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Что приготовить? — защита проекта</title>
+    <style>
+      :root { font-family: "Segoe UI", Arial, sans-serif; color: #173c30; background: #e8eee8; font-synthesis: none; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      button { font: inherit; }
+      a { color: #27644e; text-underline-offset: .15em; }
+      a:focus-visible, button:focus-visible { outline: 3px solid #d27d38; outline-offset: 4px; }
+      .deck { width: min(1200px, calc(100% - 48px)); margin: 32px auto 104px; }
+      .slide { min-height: 640px; padding: 48px 56px; background: #fffdf7; border-radius: 20px; box-shadow: 0 16px 56px #173c3014; display: flex; flex-direction: column; }
+      [hidden] { display: none !important; }
+      .kicker { margin: 0 0 14px; color: #687869; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 700; }
+      h1 { font-size: clamp(42px, 5vw, 72px); letter-spacing: -.05em; line-height: 1.04; margin: 0 0 24px; }
+      h2 { font-size: clamp(30px, 3.5vw, 44px); letter-spacing: -.035em; line-height: 1.12; margin: 0 0 24px; }
+      h3 { margin: 0 0 12px; font-size: 22px; }
+      p, li { font-size: 21px; line-height: 1.45; }
+      p { margin: 0 0 18px; }
+      ul, ol { margin: 0; padding-left: 1.15em; }
+      li + li { margin-top: 10px; }
+      .lead { max-width: 800px; color: #526457; font-size: 25px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+      .card { padding: 24px; border: 1px solid #dfe5da; border-radius: 14px; background: #f5f6ee; }
+      .card p, .card li { font-size: 19px; }
+      .tag { display: inline-block; font-size: 14px; padding: 7px 12px; border-radius: 30px; background: #e4ecdf; margin: 0 8px 8px 0; }
+      .formula { font-size: 25px; padding: 20px 24px; margin: 22px 0; border-left: 4px solid #bf763c; background: #f8eddb; }
+      .footnote { margin-top: auto; padding-top: 20px; color: #657369; font-size: 15px; line-height: 1.5; }
+      .flow { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 20px; }
+      .node { border: 1px solid #bdcdbb; border-radius: 10px; padding: 15px 18px; text-align: center; background: #f0f3e8; font-size: 19px; }
+      .node strong { display: block; }
+      .arrow { color: #7d8b7b; font-size: 27px; }
+      .branches { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 0 0 18px; }
+      .branches .node { background: #fff; font-size: 17px; }
+      .branches small { display: block; margin-top: 5px; font-size: 14px; color: #657369; }
+      table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 20px; }
+      th, td { padding: 14px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #dce3d6; }
+      th { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: #667466; }
+      td:nth-child(2), td:nth-child(3) { font-variant-numeric: tabular-nums; }
+      .pending { color: #93612d; font-size: 17px; }
+      .accent { color: #b06b32; }
+      .status { padding: 18px 22px; margin-top: 22px; border-radius: 12px; border: 1px solid #d9c4a4; background: #fbf0df; font-size: 19px; }
+      .controls { position: fixed; bottom: 0; left: 0; right: 0; background: #fffdf7f5; backdrop-filter: blur(12px); border-top: 1px solid #dce3d6; padding: 16px 24px; display: flex; justify-content: center; align-items: center; gap: 16px; }
+      .controls button { border: 1px solid #bdcdbb; padding: 9px 16px; border-radius: 8px; background: #f0f3e8; color: #173c30; cursor: pointer; }
+      .controls button:disabled { opacity: .4; cursor: default; }
+      .controls progress { width: 100px; height: 6px; accent-color: #3d6f50; }
+      .controls span { font-size: 15px; min-width: 40px; text-align: center; }
+      .controls .hint { color: #6b796b; font-size: 13px; }
+      @media screen and (max-width: 760px) {
+        .deck { width: calc(100% - 24px); margin-top: 12px; }
+        .slide { min-height: 0; padding: 30px 24px; border-radius: 12px; }
+        .grid, .branches { grid-template-columns: 1fr; }
+        .flow { flex-wrap: wrap; }
+        p, li { font-size: 18px; }
+        .lead { font-size: 21px; }
+        table { font-size: 16px; }
+        th, td { padding: 10px 6px; }
+        .controls { gap: 8px; padding: 12px; }
+        .controls .hint, .controls progress { display: none; }
+      }
+      @page { size: A4 landscape; margin: 10mm; }
+      @media print {
+        :root { background: #fff; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+        .deck { width: 100%; margin: 0; }
+        .slide, .slide[hidden] { display: flex !important; height: 185mm; min-height: 0; padding: 8mm; border-radius: 0; box-shadow: none; break-after: page; page-break-after: always; overflow: hidden; }
+        .slide:last-child { break-after: auto; page-break-after: auto; }
+        .controls { display: none; }
+        h1 { font-size: 48px; } h2 { font-size: 32px; } h3 { font-size: 21px; }
+        p, li, table { font-size: 17px; } .lead { font-size: 21px; }
+        .card { padding: 18px; } .card p, .card li { font-size: 16px; }
+        .footnote { font-size: 12px; } .status { font-size: 16px; }
+        .formula { font-size: 22px; } th, td { padding: 10px; }
+        a { color: inherit; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck" aria-label="Презентация проекта, пять слайдов">
+      <section class="slide" id="slide-1" aria-labelledby="title-1">
+        <p class="kicker">01 / Кейс с базой данных №4</p>
+        <h1 id="title-1">Что приготовить<span class="accent">?</span></h1>
+        <p class="lead">Выбираем продукты из холодильника и получаем рецепты, отсортированные по совпадению ингредиентов.</p>
+        <div class="grid">
+          <div class="card"><h3>Рабочий MVP</h3><ul><li>24 ингредиента и 10 деморецептов.</li><li>Поиск с процентом и недостающими продуктами.</li><li>Создание, изменение и удаление рецептов.</li></ul></div>
+          <div class="card"><h3>Границы задачи</h3><p>Все ингредиенты обязательные. Количества, замены продуктов и внешние API в этот MVP не входят.</p><p>Один локальный демонстрационный каталог.</p></div>
+        </div>
+        <div class="formula">Совпадение = найденные ингредиенты / все ингредиенты × 100%</div>
+        <p class="footnote"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Maven</span><span class="tag">Flyway</span> <a href="../SPEC.md">Техническое задание</a></p>
+      </section>
+
+      <section class="slide" id="slide-2" aria-labelledby="title-2" hidden>
+        <p class="kicker">02 / Архитектура</p>
+        <h2 id="title-2">Один сервис приложения.<br />Явные обязанности внутри.</h2>
+        <div class="flow" aria-label="Браузер вызывает REST-контроллер, контроллер вызывает сервис">
+          <div class="node">Browser<br />HTML / CSS / JS</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="node">Controller<br />HTTP и валидация</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>Service</strong>Транзакции и сценарии</div>
+        </div>
+        <div class="branches" aria-label="Компоненты, вызываемые сервисом">
+          <div class="node"><strong>Matcher</strong>Доля и ранжирование<small>Без репозиториев и SQL</small></div>
+          <div class="node"><strong>Mapper</strong>DTO и стабильный порядок<small>Без обращения к БД</small></div>
+          <div class="node"><strong>Resolver</strong>Проверка идентификаторов<small>Использует IngredientRepository</small></div>
+        </div>
+        <div class="flow" aria-label="Сервис и resolver используют JPA-репозитории, репозитории обращаются к базе данных">
+          <div class="node">Service / Resolver</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="node">JPA repositories</div><span class="arrow" aria-hidden="true">→</span>
+          <div class="node"><strong>PostgreSQL</strong>H2 для локального режима</div>
+        </div>
+        <p class="footnote">Flyway создаёт схему и демоданные; Hibernate проверяет соответствие схеме. API и интерфейс обслуживает одно приложение. Чистый matcher получает уже загруженные данные.</p>
+      </section>
+
+      <section class="slide" id="slide-3" aria-labelledby="title-3" hidden>
+        <p class="kicker">03 / Измерение качества</p>
+        <h2 id="title-3">Исходная версия сохранена.<br />Изменения можно проверить.</h2>
+        <table>
+          <thead><tr><th>Метрика</th><th>MVP</th><th>После изменений</th></tr></thead>
+          <tbody>
+            <tr><td>Успешные тесты</td><td>38</td><td id="final-tests">61</td></tr>
+            <tr><td>Покрытие production Java, строки</td><td>95,57%</td><td>95,76%</td></tr>
+            <tr><td>Покрытие бизнес-среза, строки</td><td>100% · Service</td><td id="final-coverage">100% · Service + Matcher</td></tr>
+            <tr><td>Максимальная CC обычного метода</td><td>5</td><td id="final-complexity">3</td></tr>
+            <tr><td>Внутренний fan-out сервиса</td><td>11</td><td id="final-coupling">12</td></tr>
+          </tbody>
+        </table>
+        <p>Порог покрытия — 60% строк каждой проверяемой бизнес-компоненты. Fan-out сервиса вырос при выделении обязанностей; снижение всех метрик не заявляется.</p>
+        <p class="footnote">CC — JaCoCo по байткоду; fan-out — внутренние зависимости по jdeps, включая DTO. Источники: <a href="../reports/mvp/metrics.json">MVP</a>, <a href="../reports/final/metrics.json">после изменений</a>, <a href="../ANALYSIS.md">методика и сравнение</a>. Исходник хранится в ZIP с SHA-256 и <a href="https://github.com/AlexanderTaran73/CodeQ/tree/mvp">ветке mvp</a>.</p>
+      </section>
+
+      <section class="slide" id="slide-4" aria-labelledby="title-4" hidden>
+        <p class="kicker">04 / Review и изменения</p>
+        <h2 id="title-4">10 обоснованных замечаний.<br />Один подтверждённый дефект.</h2>
+        <div class="grid">
+          <div class="card"><h3>Рефакторинг</h3><ul><li>Сервис координирует сценарии; вычисления вынесены в matcher.</li><li>Объединены маппинг и правила порядка.</li><li>Коллекция сущности защищена от внешнего изменения.</li></ul></div>
+          <div class="card"><h3>Исправления и проверки</h3><ul><li>Текст нормализуется до проверки длины — отдельное исправление поведения.</li><li>Чтение 10 деморецептов на H2: 11 → 1 SQL-запрос после EntityGraph.</li><li>Линтер, форматтер, тесты и покрытие входят в verify.</li></ul></div>
+        </div>
+        <p class="footnote">В review: 0 критических, 5 важных и 5 рекомендательных замечаний. Улучшения сопровождения не считаются поведенческими дефектами. <a href="../REVIEW.md">Замечания и решения</a> · <a href="../REFACTORING.md">Было → стало и подтверждения</a></p>
+      </section>
+
+      <section class="slide" id="slide-5" aria-labelledby="title-5" hidden>
+        <p class="kicker">05 / Демонстрация и статус</p>
+        <h2 id="title-5">Проверяем основной сценарий<br />и показываем доказательства.</h2>
+        <div class="grid">
+          <div class="card"><h3>Демо приложения</h3><ol><li>Выбрать яйцо, молоко, соль и сливочное масло.</li><li>Показать омлет с 100% и частичные совпадения.</li><li>Открыть рецепт; добавить, изменить и удалить временный рецепт.</li></ol></div>
+          <div class="card"><h3>Демо качества</h3><ul><li>Показать тесты и отчёт JaCoCo.</li><li>Сопоставить метрики MVP и финальной версии.</li><li>Открыть конфигурацию CI и список оставшихся шагов.</li></ul></div>
+        </div>
+        <p class="status"><a href="https://github.com/AlexanderTaran73/CodeQ">GitHub: AlexanderTaran73/CodeQ</a> · <a href="https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804">CI успешно пройден</a>. Main защищена обязательными quality и postgres-smoke. История изменений оформлена отдельными PR.</p>
+        <p class="footnote"><a href="../README.md">Запуск и API</a> · <a href="WALKTHROUGH.md">Разбор кода и сценарий выступления</a> · <a href="../TODO.md">Оставшиеся задачи</a>. Презентация рассчитана на 5–7 минут; печать сохраняет все пять слайдов.</p>
+      </section>
+    </main>
+    <nav class="controls" aria-label="Управление презентацией">
+      <button id="previous" type="button" aria-label="Предыдущий слайд">← Назад</button>
+      <span id="slide-count" role="status" aria-live="polite">1 / 5</span>
+      <progress id="progress" max="5" value="1" aria-label="Положение в презентации"></progress>
+      <button id="next" type="button" aria-label="Следующий слайд">Далее →</button>
+      <button id="print" type="button">Печать / PDF</button>
+      <span class="hint">← → · Home · End</span>
+    </nav>
+    <script>
+      const slides = [...document.querySelectorAll(".slide")];
+      const previous = document.getElementById("previous");
+      const next = document.getElementById("next");
+      let current = 0;
+      function showSlide(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, position) => { slide.hidden = position !== current; });
+        previous.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+        document.getElementById("slide-count").textContent = `${current + 1} / ${slides.length}`;
+        document.getElementById("progress").value = current + 1;
+        history.replaceState(null, "", `#slide-${current + 1}`);
+      }
+      previous.addEventListener("click", () => showSlide(current - 1));
+      next.addEventListener("click", () => showSlide(current + 1));
+      document.getElementById("print").addEventListener("click", () => window.print());
+      document.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const keyToSlide = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: slides.length - 1 };
+        if (Object.hasOwn(keyToSlide, event.key)) {
+          event.preventDefault();
+          showSlide(keyToSlide[event.key]);
+        }
+      });
+      const initial = Number(location.hash.replace("#slide-", ""));
+      showSlide(Number.isInteger(initial) && initial >= 1 ? initial - 1 : 0);
+    </script>
+  </body>
+</html>

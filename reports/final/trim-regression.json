@@ -1,0 +1,8 @@
+{
+  "scenario": "length_validation_after_strip",
+  "http_status": 201,
+  "expected_status_for_this_version": 201,
+  "specification_expected_status": 201,
+  "passed": true,
+  "cleanup_status": 204
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scenario": "Create recipe, docker compose down without -v, up --no-build, read same record, delete probe",
+  "recipeId": 14,
+  "previousAppId": "deaabfa04a7545e33162625e061ac6fa79a332717b8ee2477fa166d893251de7",
+  "currentAppId": "73617042adc678325bd18c6af741d1e6717a05de2c661bfff7d65861b58698d0",
+  "previousDbId": "b05737bda785ef0bac6b9b70e7312442113f5aab57cc0fd75756d09589e8a3ed",
+  "currentDbId": "0c416a7d9f3e930f680ed01e02727b34f9d0735e237b7e0843799a05b973403d",
+  "titleMatches": true,
+  "cleanupStatus": 204,
+  "checkedAtUtc": "2026-12-16T19:42:12.0140955Z"
+}

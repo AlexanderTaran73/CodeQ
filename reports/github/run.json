@@ -1,0 +1,30 @@
+{
+  "run_id": 50008146804,
+  "run_url": "https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804",
+  "commit": "a8cc95355ddafdf7edcd1b0680bc0b15c58716ac",
+  "event": "push",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 154150688524,
+      "name": "quality",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804/job/154150688524",
+      "started_at": "2026-12-17T08:14:59Z",
+      "completed_at": "2026-12-17T08:15:55Z"
+    },
+    {
+      "id": 154151236520,
+      "name": "postgres-smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804/job/154151236520",
+      "started_at": "2026-12-17T08:15:57Z",
+      "completed_at": "2026-12-17T08:16:41Z"
+    }
+  ],
+  "tests": 61,
+  "checkstyle_violations": 0,
+  "postgres_api_checks": 13
+}
