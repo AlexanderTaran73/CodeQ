@@ -1,0 +1,413 @@
+﻿2026-12-17T08:15:00.7545920Z Current runner version: '2.338.2'
+2026-12-17T08:15:00.7572356Z ##[group]Runner Image Provisioner
+2026-12-17T08:15:00.7573210Z Hosted Compute Agent
+2026-12-17T08:15:00.7574333Z Version: 20261111.635
+2026-12-17T08:15:00.7574948Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-17T08:15:00.7575628Z Build Date: 2026-11-11T01:49:01Z
+2026-12-17T08:15:00.7576355Z Worker ID: {c3b83a81-9605-4e64-9eb7-8ae479cd7558}
+2026-12-17T08:15:00.7577032Z Region: westcentralus
+2026-12-17T08:15:00.7577615Z Cloud: Azure
+2026-12-17T08:15:00.7578122Z ##[endgroup]
+2026-12-17T08:15:00.7579567Z ##[group]Operating System
+2026-12-17T08:15:00.7580201Z Ubuntu
+2026-12-17T08:15:00.7580686Z 26.04.1
+2026-12-17T08:15:00.7581196Z LTS
+2026-12-17T08:15:00.7581693Z ##[endgroup]
+2026-12-17T08:15:00.7582204Z ##[group]Runner Image
+2026-12-17T08:15:00.7582824Z Image: ubuntu-26.04
+2026-12-17T08:15:00.7583344Z Version: 20261129.15.1
+2026-12-17T08:15:00.7584931Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-17T08:15:00.7586323Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-17T08:15:00.7587266Z ##[endgroup]
+2026-12-17T08:15:00.7588312Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T08:15:00.7590979Z Contents: read
+2026-12-17T08:15:00.7591520Z Metadata: read
+2026-12-17T08:15:00.7592050Z ##[endgroup]
+2026-12-17T08:15:00.7594411Z Secret source: Actions
+2026-12-17T08:15:00.7595367Z Cache mode: write
+2026-12-17T08:15:00.7596126Z Prepare workflow directory
+2026-12-17T08:15:00.7970040Z Prepare all required actions
+2026-12-17T08:15:00.8039306Z Getting action download info
+2026-12-17T08:15:01.1849493Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-17T08:15:01.2809882Z Download action repository 'actions/setup-java@v6' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+2026-12-17T08:15:02.0798593Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+2026-12-17T08:15:02.2056880Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-17T08:15:02.3159365Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-17T08:15:02.6415072Z Complete job name: quality
+2026-12-17T08:15:02.7412597Z ##[group]Run actions/checkout@v6
+2026-12-17T08:15:02.7414281Z with:
+2026-12-17T08:15:02.7415244Z   persist-credentials: false
+2026-12-17T08:15:02.7416747Z   repository: AlexanderTaran73/CodeQ
+2026-12-17T08:15:02.7424758Z   token: ***
+2026-12-17T08:15:02.7425674Z   ssh-strict: true
+2026-12-17T08:15:02.7426581Z   ssh-user: git
+2026-12-17T08:15:02.7427453Z   clean: true
+2026-12-17T08:15:02.7428418Z   sparse-checkout-cone-mode: true
+2026-12-17T08:15:02.7429511Z   fetch-depth: 1
+2026-12-17T08:15:02.7430388Z   fetch-tags: false
+2026-12-17T08:15:02.7431309Z   show-progress: true
+2026-12-17T08:15:02.7432224Z   lfs: false
+2026-12-17T08:15:02.7433086Z   submodules: false
+2026-12-17T08:15:02.7434180Z   set-safe-directory: true
+2026-12-17T08:15:02.7435237Z   allow-unsafe-pr-checkout: false
+2026-12-17T08:15:02.7436635Z ##[endgroup]
+2026-12-17T08:15:03.0327897Z Syncing repository: AlexanderTaran73/CodeQ
+2026-12-17T08:15:03.0331342Z ##[group]Getting Git version info
+2026-12-17T08:15:03.0332860Z Working directory is '/home/runner/work/CodeQ/CodeQ'
+2026-12-17T08:15:03.0335525Z [command]/usr/bin/git version
+2026-12-17T08:15:03.0336804Z git version 2.56.1
+2026-12-17T08:15:03.0342193Z ##[endgroup]
+2026-12-17T08:15:03.0361620Z Temporarily overriding HOME='/home/runner/work/_temp/8a2745d9-e264-4db1-9a96-d1d014094968' before making global git config changes
+2026-12-17T08:15:03.0367630Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T08:15:03.0371442Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CodeQ/CodeQ
+2026-12-17T08:15:03.0420138Z Deleting the contents of '/home/runner/work/CodeQ/CodeQ'
+2026-12-17T08:15:03.0424962Z ##[group]Determining repository object format
+2026-12-17T08:15:03.0427569Z ##[endgroup]
+2026-12-17T08:15:03.0429622Z ##[group]Initializing the repository
+2026-12-17T08:15:03.0433334Z [command]/usr/bin/git init /home/runner/work/CodeQ/CodeQ
+2026-12-17T08:15:03.0534896Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-17T08:15:03.0537947Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-17T08:15:03.0540902Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-17T08:15:03.0543270Z hint: call:
+2026-12-17T08:15:03.0546017Z hint:
+2026-12-17T08:15:03.0548004Z hint: 	git config --global init.defaultBranch <name>
+2026-12-17T08:15:03.0549832Z hint:
+2026-12-17T08:15:03.0551481Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-17T08:15:03.0554247Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-17T08:15:03.0579079Z hint:
+2026-12-17T08:15:03.0580052Z hint: 	git branch -m <name>
+2026-12-17T08:15:03.0581320Z hint:
+2026-12-17T08:15:03.0582636Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-17T08:15:03.0585038Z Initialized empty Git repository in /home/runner/work/CodeQ/CodeQ/.git/
+2026-12-17T08:15:03.0588716Z [command]/usr/bin/git remote add origin https://github.com/AlexanderTaran73/CodeQ
+2026-12-17T08:15:03.0612247Z ##[endgroup]
+2026-12-17T08:15:03.0614744Z ##[group]Disabling automatic garbage collection
+2026-12-17T08:15:03.0626002Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-17T08:15:03.0675154Z ##[endgroup]
+2026-12-17T08:15:03.0677787Z ##[group]Setting up auth
+2026-12-17T08:15:03.0679732Z Removing SSH command configuration
+2026-12-17T08:15:03.0682428Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T08:15:03.0729782Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T08:15:03.1178786Z Removing HTTP extra header
+2026-12-17T08:15:03.1188886Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T08:15:03.1239530Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T08:15:03.1481033Z Removing includeIf entries pointing to credentials config files
+2026-12-17T08:15:03.1487444Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T08:15:03.1518276Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T08:15:03.1744117Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-17T08:15:03.1781521Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/CodeQ/CodeQ/.git.path /home/runner/work/_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.1898447Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/CodeQ/CodeQ/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.1994111Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.2030788Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.2061181Z ##[endgroup]
+2026-12-17T08:15:03.2063176Z ##[group]Fetching the repository
+2026-12-17T08:15:03.2071387Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a8cc95355ddafdf7edcd1b0680bc0b15c58716ac:refs/remotes/origin/fix/api-validation
+2026-12-17T08:15:03.5817739Z From https://github.com/AlexanderTaran73/CodeQ
+2026-12-17T08:15:03.5820469Z  * [new ref]         a8cc95355ddafdf7edcd1b0680bc0b15c58716ac -> origin/fix/api-validation
+2026-12-17T08:15:03.5828700Z [command]/usr/bin/git branch --list --remote origin/fix/api-validation
+2026-12-17T08:15:03.5851316Z   origin/fix/api-validation
+2026-12-17T08:15:03.5857725Z [command]/usr/bin/git rev-parse refs/remotes/origin/fix/api-validation
+2026-12-17T08:15:03.5878058Z a8cc95355ddafdf7edcd1b0680bc0b15c58716ac
+2026-12-17T08:15:03.5883134Z ##[endgroup]
+2026-12-17T08:15:03.5885627Z ##[group]Determining the checkout info
+2026-12-17T08:15:03.5887961Z ##[endgroup]
+2026-12-17T08:15:03.5889415Z [command]/usr/bin/git sparse-checkout disable
+2026-12-17T08:15:03.5997328Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-17T08:15:03.6024614Z ##[group]Checking out the ref
+2026-12-17T08:15:03.6029199Z [command]/usr/bin/git checkout --progress --force -B fix/api-validation refs/remotes/origin/fix/api-validation
+2026-12-17T08:15:03.6112391Z Switched to a new branch 'fix/api-validation'
+2026-12-17T08:15:03.6119557Z branch 'fix/api-validation' set up to track 'origin/fix/api-validation'.
+2026-12-17T08:15:03.6124435Z ##[endgroup]
+2026-12-17T08:15:03.6163319Z [command]/usr/bin/git log -1 --format=%H
+2026-12-17T08:15:03.6185811Z a8cc95355ddafdf7edcd1b0680bc0b15c58716ac
+2026-12-17T08:15:03.6193984Z ##[group]Removing auth
+2026-12-17T08:15:03.6195048Z Removing SSH command configuration
+2026-12-17T08:15:03.6197193Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T08:15:03.6225402Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T08:15:03.6449573Z Removing HTTP extra header
+2026-12-17T08:15:03.6452419Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T08:15:03.6486095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T08:15:03.6700590Z Removing includeIf entries pointing to credentials config files
+2026-12-17T08:15:03.6705626Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T08:15:03.6728621Z includeif.gitdir:/home/runner/work/CodeQ/CodeQ/.git.path
+2026-12-17T08:15:03.6730964Z includeif.gitdir:/home/runner/work/CodeQ/CodeQ/.git/worktrees/*.path
+2026-12-17T08:15:03.6732679Z includeif.gitdir:/github/workspace/.git.path
+2026-12-17T08:15:03.6734728Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-17T08:15:03.6738632Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/CodeQ/CodeQ/.git.path
+2026-12-17T08:15:03.6758668Z /home/runner/work/_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.6771104Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/CodeQ/CodeQ/.git.path /home/runner/work/_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.6804230Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/CodeQ/CodeQ/.git/worktrees/*.path
+2026-12-17T08:15:03.6823078Z /home/runner/work/_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.6832333Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/CodeQ/CodeQ/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.6866926Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-17T08:15:03.6887159Z /github/runner_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.6897694Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.6936839Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-17T08:15:03.6954914Z /github/runner_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.6961291Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config
+2026-12-17T08:15:03.6991095Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T08:15:03.7202076Z Removing credentials config '/home/runner/work/_temp/git-credentials-9567b35f-680b-411f-8bc9-e6b344d29eba.config'
+2026-12-17T08:15:03.7211477Z ##[endgroup]
+2026-12-17T08:15:03.7666492Z ##[group]Run actions/setup-java@v6
+2026-12-17T08:15:03.7667608Z with:
+2026-12-17T08:15:03.7668554Z   distribution: temurin
+2026-12-17T08:15:03.7669815Z   java-version: 21
+2026-12-17T08:15:03.7670977Z   java-package: jdk
+2026-12-17T08:15:03.7672129Z   check-latest: false
+2026-12-17T08:15:03.7673011Z   force-download: false
+2026-12-17T08:15:03.7674130Z   set-default: true
+2026-12-17T08:15:03.7674989Z   server-id: github
+2026-12-17T08:15:03.7675940Z   mvn-repositories-include-central: true
+2026-12-17T08:15:03.7677120Z   mvn-repositories-prioritize-central: true
+2026-12-17T08:15:03.7678256Z   overwrite-settings: true
+2026-12-17T08:15:03.7679206Z   cache-read-only: false
+2026-12-17T08:15:03.7680121Z   job-status: success
+2026-12-17T08:15:03.7687626Z   token: ***
+2026-12-17T08:15:03.7688560Z   show-download-progress: false
+2026-12-17T08:15:03.7689582Z   problem-matcher: false
+2026-12-17T08:15:03.7690524Z ##[endgroup]
+2026-12-17T08:15:03.8488025Z ##[group]Installed distributions
+2026-12-17T08:15:03.8566393Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-17T08:15:03.8567534Z Setting Java 21.0.13+2 as the default
+2026-12-17T08:15:03.8571825Z 
+2026-12-17T08:15:03.8572491Z Java configuration:
+2026-12-17T08:15:03.8573909Z   Distribution: temurin
+2026-12-17T08:15:03.8575090Z   Version: 21.0.13+2
+2026-12-17T08:15:03.8576529Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:03.8577581Z 
+2026-12-17T08:15:03.8578583Z ##[endgroup]
+2026-12-17T08:15:03.8595665Z Creating settings.xml with server-id: github
+2026-12-17T08:15:03.8601125Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-17T08:15:03.8604055Z Writing to /home/runner/.m2/settings.xml
+2026-12-17T08:15:03.8616233Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-17T08:15:03.8624871Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-17T08:15:03.8916739Z ##[group]Run actions/setup-node@v6
+2026-12-17T08:15:03.8917939Z with:
+2026-12-17T08:15:03.8918718Z   node-version: 24
+2026-12-17T08:15:03.8919596Z   check-latest: false
+2026-12-17T08:15:03.8927310Z   token: ***
+2026-12-17T08:15:03.8928183Z   package-manager-cache: true
+2026-12-17T08:15:03.8929121Z env:
+2026-12-17T08:15:03.8930206Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:03.8931940Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:03.8933508Z   MAVEN_ARGS: -ntp
+2026-12-17T08:15:03.8934382Z ##[endgroup]
+2026-12-17T08:15:04.0307489Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-17T08:15:04.0309661Z ##[group]Environment details
+2026-12-17T08:15:05.9587110Z node: v24.22.3
+2026-12-17T08:15:05.9587559Z npm: 11.19.1
+2026-12-17T08:15:05.9587872Z yarn: 1.22.22
+2026-12-17T08:15:05.9589132Z ##[endgroup]
+2026-12-17T08:15:05.9753786Z ##[group]Run actions/setup-python@v6
+2026-12-17T08:15:05.9754240Z with:
+2026-12-17T08:15:05.9754483Z   python-version: 3.13
+2026-12-17T08:15:05.9754729Z   check-latest: false
+2026-12-17T08:15:05.9756803Z   token: ***
+2026-12-17T08:15:05.9757039Z   update-environment: true
+2026-12-17T08:15:05.9757305Z   allow-prereleases: false
+2026-12-17T08:15:05.9757565Z   freethreaded: false
+2026-12-17T08:15:05.9757793Z env:
+2026-12-17T08:15:05.9758105Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:05.9758577Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:05.9758980Z   MAVEN_ARGS: -ntp
+2026-12-17T08:15:05.9759202Z ##[endgroup]
+2026-12-17T08:15:06.1011545Z ##[group]Installed versions
+2026-12-17T08:15:06.1943311Z Successfully set up CPython (3.13.18)
+2026-12-17T08:15:06.1944507Z ##[endgroup]
+2026-12-17T08:15:06.2085278Z ##[group]Run python scripts/verify.py
+2026-12-17T08:15:06.2085898Z [36;1mpython scripts/verify.py[0m
+2026-12-17T08:15:06.2334655Z shell: /usr/bin/bash -e {0}
+2026-12-17T08:15:06.2335008Z env:
+2026-12-17T08:15:06.2335345Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:06.2335830Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:06.2336228Z   MAVEN_ARGS: -ntp
+2026-12-17T08:15:06.2336527Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:06.2336949Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-17T08:15:06.2337399Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:06.2337809Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:06.2338180Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:06.2338612Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-17T08:15:06.2338944Z ##[endgroup]
+2026-12-17T08:15:10.3400598Z [INFO] Scanning for projects...
+2026-12-17T08:15:13.6473322Z [INFO] 
+2026-12-17T08:15:13.6474871Z [INFO] --------------------------< ru.codeq:recipes >--------------------------
+2026-12-17T08:15:13.6476513Z [INFO] Building Что приготовить? 1.0.0-SNAPSHOT
+2026-12-17T08:15:13.6504947Z [INFO]   from pom.xml
+2026-12-17T08:15:13.6524828Z [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-17T08:15:20.8061135Z [INFO] 
+2026-12-17T08:15:20.8062175Z [INFO] --- jacoco:0.8.13:prepare-agent (default) @ recipes ---
+2026-12-17T08:15:22.0464133Z [INFO] argLine set to -javaagent:/home/runner/work/CodeQ/CodeQ/.cache/m2/org/jacoco/org.jacoco.agent/0.8.13/org.jacoco.agent-0.8.13-runtime.jar=destfile=/home/runner/work/CodeQ/CodeQ/target/jacoco.exec
+2026-12-17T08:15:22.0466129Z [INFO] 
+2026-12-17T08:15:22.0491611Z [INFO] --- resources:3.3.1:resources (default-resources) @ recipes ---
+2026-12-17T08:15:22.5465721Z [INFO] Copying 2 resources from src/main/resources to target/classes
+2026-12-17T08:15:22.5575144Z [INFO] Copying 5 resources from src/main/resources to target/classes
+2026-12-17T08:15:22.5604452Z [INFO] 
+2026-12-17T08:15:22.5634652Z [INFO] --- compiler:3.14.1:compile (default-compile) @ recipes ---
+2026-12-17T08:15:23.4633856Z [INFO] Recompiling the module because of changed source code.
+2026-12-17T08:15:23.4704227Z [INFO] Compiling 18 source files with javac [debug parameters release 21] to target/classes
+2026-12-17T08:15:24.9480567Z [INFO] 
+2026-12-17T08:15:24.9481636Z [INFO] --- resources:3.3.1:testResources (default-testResources) @ recipes ---
+2026-12-17T08:15:24.9547196Z [INFO] Copying 1 resource from src/test/resources to target/test-classes
+2026-12-17T08:15:24.9564481Z [INFO] 
+2026-12-17T08:15:24.9594663Z [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ recipes ---
+2026-12-17T08:15:24.9624622Z [INFO] Recompiling the module because of changed dependency.
+2026-12-17T08:15:24.9652411Z [INFO] Compiling 7 source files with javac [debug parameters release 21] to target/test-classes
+2026-12-17T08:15:25.6984901Z [INFO] 
+2026-12-17T08:15:25.6986351Z [INFO] --- surefire:3.5.6:test (default-test) @ recipes ---
+2026-12-17T08:15:26.4885925Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-12-17T08:15:26.4889944Z [WARNING] file.encoding cannot be set as system property, use <argLine>-Dfile.encoding=...</argLine> instead
+2026-12-17T08:15:26.7156350Z [INFO] 
+2026-12-17T08:15:26.7158022Z [INFO] -------------------------------------------------------
+2026-12-17T08:15:26.7158791Z [INFO]  T E S T S
+2026-12-17T08:15:26.7159422Z [INFO] -------------------------------------------------------
+2026-12-17T08:15:27.9095242Z [INFO] Running ru.codeq.recipes.RecipeApiTest
+2026-12-17T08:15:28.2677737Z 08:15:28.197 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ru.codeq.recipes.RecipeApiTest]: RecipeApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-17T08:15:28.4643941Z 08:15:28.431 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ru.codeq.recipes.RecipeApplication for test class ru.codeq.recipes.RecipeApiTest
+2026-12-17T08:15:29.2759897Z 
+2026-12-17T08:15:29.2784662Z   .   ____          _            __ _ _
+2026-12-17T08:15:29.2814489Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-17T08:15:29.2844380Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-17T08:15:29.2845154Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-17T08:15:29.2874282Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-17T08:15:29.2904330Z  =========|_|==============|___/=/_/_/_/
+2026-12-17T08:15:29.2904922Z 
+2026-12-17T08:15:29.2934546Z  :: Spring Boot ::               (v3.5.16)
+2026-12-17T08:15:29.2959283Z 
+2026-12-17T08:15:35.7026107Z Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+2026-12-17T08:15:35.8987911Z OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-17T08:15:35.9026096Z WARNING: A Java agent has been loaded dynamically (/home/runner/work/CodeQ/CodeQ/.cache/m2/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+2026-12-17T08:15:35.9027706Z WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+2026-12-17T08:15:35.9028821Z WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+2026-12-17T08:15:35.9029563Z WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-17T08:15:37.1995410Z [INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.240 s -- in ru.codeq.recipes.RecipeApiTest
+2026-12-17T08:15:37.2019963Z [INFO] Running ru.codeq.recipes.RecipeFetchPlanTest
+2026-12-17T08:15:37.2108026Z 
+2026-12-17T08:15:37.2124594Z   .   ____          _            __ _ _
+2026-12-17T08:15:37.2154600Z  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+2026-12-17T08:15:37.2184578Z ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+2026-12-17T08:15:37.2194202Z  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+2026-12-17T08:15:37.2214537Z   '  |____| .__|_| |_|_| |_\__, | / / / /
+2026-12-17T08:15:37.2244148Z  =========|_|==============|___/=/_/_/_/
+2026-12-17T08:15:37.2275974Z 
+2026-12-17T08:15:37.2276947Z  :: Spring Boot ::               (v3.5.16)
+2026-12-17T08:15:37.2303915Z 
+2026-12-17T08:15:37.8522718Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.705 s -- in ru.codeq.recipes.RecipeFetchPlanTest
+2026-12-17T08:15:37.8527715Z [INFO] Running ru.codeq.recipes.RecipeMapperTest
+2026-12-17T08:15:37.8669502Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in ru.codeq.recipes.RecipeMapperTest
+2026-12-17T08:15:37.8672281Z [INFO] Running ru.codeq.recipes.RecipeServiceTest
+2026-12-17T08:15:38.5525749Z [INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.678 s -- in ru.codeq.recipes.RecipeServiceTest
+2026-12-17T08:15:38.5565177Z [INFO] Running ru.codeq.recipes.RecipeTest
+2026-12-17T08:15:38.5684759Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in ru.codeq.recipes.RecipeTest
+2026-12-17T08:15:38.5685616Z [INFO] Running ru.codeq.recipes.IngredientResolverTest
+2026-12-17T08:15:38.6015732Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in ru.codeq.recipes.IngredientResolverTest
+2026-12-17T08:15:38.6044999Z [INFO] Running ru.codeq.recipes.RecipeMatcherTest
+2026-12-17T08:15:38.6305818Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in ru.codeq.recipes.RecipeMatcherTest
+2026-12-17T08:15:38.8085289Z [INFO] 
+2026-12-17T08:15:38.8085725Z [INFO] Results:
+2026-12-17T08:15:38.8085984Z [INFO] 
+2026-12-17T08:15:38.8089943Z [INFO] Tests run: 61, Failures: 0, Errors: 0, Skipped: 0
+2026-12-17T08:15:38.8090590Z [INFO] 
+2026-12-17T08:15:38.8124155Z [INFO] 
+2026-12-17T08:15:38.8125191Z [INFO] --- jar:3.4.2:jar (default-jar) @ recipes ---
+2026-12-17T08:15:39.8578570Z [INFO] Building jar: /home/runner/work/CodeQ/CodeQ/target/recipes-1.0.0-SNAPSHOT.jar
+2026-12-17T08:15:39.8913273Z [INFO] 
+2026-12-17T08:15:39.8914425Z [INFO] --- spring-boot:3.5.16:repackage (repackage) @ recipes ---
+2026-12-17T08:15:41.3245600Z [INFO] Replacing main artifact /home/runner/work/CodeQ/CodeQ/target/recipes-1.0.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+2026-12-17T08:15:41.3265698Z [INFO] The original artifact has been renamed to /home/runner/work/CodeQ/CodeQ/target/recipes-1.0.0-SNAPSHOT.jar.original
+2026-12-17T08:15:41.3295060Z [INFO] 
+2026-12-17T08:15:41.3325179Z [INFO] --- jacoco:0.8.13:report (coverage-report) @ recipes ---
+2026-12-17T08:15:41.3335020Z [INFO] Loading execution data file /home/runner/work/CodeQ/CodeQ/target/jacoco.exec
+2026-12-17T08:15:41.4201011Z [INFO] Analyzed bundle 'Что приготовить?' with 17 classes
+2026-12-17T08:15:41.6064870Z [INFO] 
+2026-12-17T08:15:41.6074800Z [INFO] --- jacoco:0.8.13:check (business-coverage) @ recipes ---
+2026-12-17T08:15:41.6121014Z [INFO] Loading execution data file /home/runner/work/CodeQ/CodeQ/target/jacoco.exec
+2026-12-17T08:15:41.6344975Z [INFO] Analyzed bundle 'recipes' with 17 classes
+2026-12-17T08:15:41.6384803Z [INFO] All coverage checks have been met.
+2026-12-17T08:15:41.6385495Z [INFO] 
+2026-12-17T08:15:41.6402855Z [INFO] --- checkstyle:3.6.0:check (static-analysis) @ recipes ---
+2026-12-17T08:15:47.2924846Z [INFO] Starting audit...
+2026-12-17T08:15:47.2954495Z Audit done.
+2026-12-17T08:15:47.3004491Z [INFO] You have 0 Checkstyle violations.
+2026-12-17T08:15:47.3014142Z [INFO] 
+2026-12-17T08:15:47.3044494Z [INFO] --- spotless:2.44.3:check (format-check) @ recipes ---
+2026-12-17T08:15:49.2169722Z [INFO] Index file does not exist. Fallback to an empty index
+2026-12-17T08:15:49.2250264Z [INFO] Spotless.Format is keeping 4 files clean - 0 needs changes to be clean, 4 were already clean, 0 were skipped because caching determined they were already clean
+2026-12-17T08:15:49.6397422Z [INFO] Spotless.Java is keeping 25 files clean - 0 needs changes to be clean, 25 were already clean, 0 were skipped because caching determined they were already clean
+2026-12-17T08:15:49.6413897Z [INFO] ------------------------------------------------------------------------
+2026-12-17T08:15:49.6414768Z [INFO] BUILD SUCCESS
+2026-12-17T08:15:49.6415567Z [INFO] ------------------------------------------------------------------------
+2026-12-17T08:15:49.6426614Z [INFO] Total time:  39.336 s
+2026-12-17T08:15:49.6427655Z [INFO] Finished at: 2026-12-17T08:15:49Z
+2026-12-17T08:15:49.6428526Z [INFO] ------------------------------------------------------------------------
+2026-12-17T08:15:49.7165767Z ##[group]Run python scripts/metrics.py --label final --output reports/ci/metrics.json --confirmed-defects 0
+2026-12-17T08:15:49.7166597Z [36;1mpython scripts/metrics.py --label final --output reports/ci/metrics.json --confirmed-defects 0[0m
+2026-12-17T08:15:49.7188095Z shell: /usr/bin/bash -e {0}
+2026-12-17T08:15:49.7188392Z env:
+2026-12-17T08:15:49.7188719Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:49.7189191Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:49.7189564Z   MAVEN_ARGS: -ntp
+2026-12-17T08:15:49.7189858Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:49.7190268Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-17T08:15:49.7190674Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:49.7191048Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:49.7191465Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:49.7191834Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-17T08:15:49.7192168Z ##[endgroup]
+2026-12-17T08:15:50.6699979Z Metrics written to reports/ci/metrics.json
+2026-12-17T08:15:50.6845947Z ##[group]Run actions/upload-artifact@v7
+2026-12-17T08:15:50.6846308Z with:
+2026-12-17T08:15:50.6846623Z   name: quality-reports
+2026-12-17T08:15:50.6847129Z   path: target/site/jacoco/
+target/surefire-reports/
+target/checkstyle-result.xml
+reports/ci/
+
+2026-12-17T08:15:50.6847646Z   if-no-files-found: warn
+2026-12-17T08:15:50.6848008Z   compression-level: 6
+2026-12-17T08:15:50.6848295Z   overwrite: false
+2026-12-17T08:15:50.6848624Z   include-hidden-files: false
+2026-12-17T08:15:50.6848964Z   archive: true
+2026-12-17T08:15:50.6849313Z env:
+2026-12-17T08:15:50.6849719Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:50.6850241Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-17T08:15:50.6850691Z   MAVEN_ARGS: -ntp
+2026-12-17T08:15:50.6851073Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:50.6851606Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-17T08:15:50.6852170Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:50.6852609Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:50.6853057Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-17T08:15:50.6853703Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-17T08:15:50.6854119Z ##[endgroup]
+2026-12-17T08:15:50.8375395Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-17T08:15:50.8378913Z The least common ancestor is /home/runner/work/CodeQ/CodeQ. This will be the root directory of the artifact
+2026-12-17T08:15:50.8380938Z With the provided path, there will be 75 files uploaded
+2026-12-17T08:15:50.8382173Z Artifact name is valid!
+2026-12-17T08:15:50.8382877Z Root directory input is valid!
+2026-12-17T08:15:51.1915339Z Uploading artifact: quality-reports.zip
+2026-12-17T08:15:51.1949258Z Beginning upload of artifact content to blob storage
+2026-12-17T08:15:51.7385800Z Uploaded bytes 280163
+2026-12-17T08:15:51.7999815Z Finished uploading artifact content to blob storage!
+2026-12-17T08:15:51.8000963Z SHA256 digest of uploaded artifact is 1b73280b793bc42c86dee0a58bc1794a7c2cc9ecfae11a7d8b999bb8a409bdd6
+2026-12-17T08:15:51.8001969Z Finalizing artifact upload
+2026-12-17T08:15:52.2692102Z Artifact quality-reports successfully finalized. Artifact ID 17094072731
+2026-12-17T08:15:52.2694305Z Artifact quality-reports has been successfully uploaded! Final size is 280163 bytes. Artifact ID is 17094072731
+2026-12-17T08:15:52.2697223Z Artifact download URL: https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804/artifacts/17094072731
+2026-12-17T08:15:52.2876358Z Post job cleanup.
+2026-12-17T08:15:52.4198380Z Post job cleanup.
+2026-12-17T08:15:52.5591681Z Post job cleanup.
+2026-12-17T08:15:52.6521803Z Post job cleanup.
+2026-12-17T08:15:52.7393147Z [command]/usr/bin/git version
+2026-12-17T08:15:52.7431449Z git version 2.56.1
+2026-12-17T08:15:52.7475664Z Temporarily overriding HOME='/home/runner/work/_temp/b62d3d71-50f0-4404-8890-269449bb271f' before making global git config changes
+2026-12-17T08:15:52.7477745Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T08:15:52.7479018Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/CodeQ/CodeQ
+2026-12-17T08:15:52.7509359Z Removing SSH command configuration
+2026-12-17T08:15:52.7516711Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T08:15:52.7550757Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T08:15:52.7800506Z Removing HTTP extra header
+2026-12-17T08:15:52.7804377Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T08:15:52.7861637Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T08:15:52.8102871Z Removing includeIf entries pointing to credentials config files
+2026-12-17T08:15:52.8115191Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T08:15:52.8160616Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T08:15:52.8565860Z Cleaning up orphan processes

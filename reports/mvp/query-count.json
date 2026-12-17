@@ -1,0 +1,22 @@
+{
+  "measured_at_utc": "2026-12-16T19:35:31.400128+00:00",
+  "status": "passed",
+  "source": "immutable MVP archive restored to an isolated directory; one diagnostic test added",
+  "snapshot_sha256": "e2221611d038388c038c3fee68371ff0102fdfcf6bf9b86e8bcb34cb83126bca",
+  "snapshot_unchanged": true,
+  "all_restored_original_files_unchanged": true,
+  "original_file_count": 39,
+  "diagnostic_test": "RecipeQueryProbeTest.measureCatalogQueryCount",
+  "original_baseline_tests_modified": false,
+  "executed_tests": 1,
+  "recipe_count": 10,
+  "prepare_statement_count": 11,
+  "expected_baseline_statement_count": 11,
+  "matches_expected_baseline": true,
+  "measurement": "EntityManager.clear(), Hibernate Statistics.clear(), RecipeService.listRecipes(), Statistics.getPrepareStatementCount()",
+  "command": ".tools\\apache-maven-3.9.9\\bin\\mvn.cmd -o -Dmaven.repo.local=[WORKSPACE]\\.cache\\m2 -Dtest=RecipeQueryProbeTest test",
+  "working_directory": ".local/mvp-query-probe",
+  "network": "offline Maven (-o), cached dependencies only",
+  "log": "reports/mvp/query-count.log",
+  "probe_source": "reports/mvp/RecipeQueryProbeTest.java"
+}

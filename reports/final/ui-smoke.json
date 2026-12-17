@@ -1,0 +1,54 @@
+{
+  "baseUrl": "http://127.0.0.1:8080",
+  "startedAt": "2026-12-16T19:42:27.345Z",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "initial catalog and empty search",
+      "status": "passed",
+      "durationMs": 258,
+      "ingredientCount": 24,
+      "recipeCount": 10
+    },
+    {
+      "name": "ingredient filter and search",
+      "status": "passed",
+      "durationMs": 388,
+      "selectedIngredient": "Банан",
+      "matchCount": 1,
+      "screenshot": "ui-desktop.png"
+    },
+    {
+      "name": "create and read recipe with safe text rendering",
+      "status": "passed",
+      "durationMs": 308,
+      "createdRecipeId": 15,
+      "persistedRead": true,
+      "escapedHtml": true
+    },
+    {
+      "name": "edit recipe",
+      "status": "passed",
+      "durationMs": 135,
+      "persistedUpdate": true
+    },
+    {
+      "name": "delete recipe and confirm",
+      "status": "passed",
+      "durationMs": 158,
+      "originalCatalogCountRestored": true
+    },
+    {
+      "name": "mobile layout and selection reset",
+      "status": "passed",
+      "durationMs": 91,
+      "width": 390,
+      "screenshot": "ui-mobile.png",
+      "horizontalOverflow": false
+    }
+  ],
+  "browserErrors": [],
+  "browserExecutable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "finishedAt": "2026-12-16T19:42:29.779Z",
+  "profileDirectory": ".local/browser-ui-EA8oSt"
+}

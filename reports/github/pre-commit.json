@@ -1,0 +1,8 @@
+{
+  "installed": true,
+  "version": "4.7.0",
+  "command": "git hook run pre-commit",
+  "result": "Passed",
+  "exit_code": 0,
+  "checks": "Java lint, formatting, tests, coverage and JavaScript syntax"
+}

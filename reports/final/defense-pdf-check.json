@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-17T08:22:28.273201+00:00",
+  "pdf": "docs/defense.pdf",
+  "page_count": 5,
+  "source_sha256": "712b3a40d3995140e73ba8c247ed14c2d43a75e459c72adc6b62df136860ff43",
+  "pdf_sha256": "0dd0b5e019eba970bd9423f0806e5187d1954c5113817bd5f05efb84b1252959",
+  "renderer": "PyMuPDF",
+  "all_slide_footnotes_present": true,
+  "pages": [
+    {
+      "page": 1,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 551,
+      "footnote_present": true
+    },
+    {
+      "page": 2,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 565,
+      "footnote_present": true
+    },
+    {
+      "page": 3,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 648,
+      "footnote_present": true
+    },
+    {
+      "page": 4,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 638,
+      "footnote_present": true
+    },
+    {
+      "page": 5,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 697,
+      "footnote_present": true
+    }
+  ]
+}

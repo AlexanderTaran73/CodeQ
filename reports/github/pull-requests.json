@@ -1,0 +1,72 @@
+{
+  "recorded_at_utc": "2026-12-17T08:32:28.960932+00:00",
+  "history": "Originally developed locally on December 16; imported through separate PRs on December 17.",
+  "merged_pull_requests": [
+    {
+      "branch": "ci/quality-checks",
+      "number": 1,
+      "url": "https://github.com/AlexanderTaran73/CodeQ/pull/1",
+      "head_sha": "af38dc25d2cc5f16672923b89857ee0d94935fbc",
+      "merge_sha": "95688f0f6c07acec8730cba5b3facbf86085d6df",
+      "run_id": 50008000975,
+      "run_url": "https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008000975",
+      "checks": {
+        "quality": "success",
+        "postgres-smoke": "success"
+      }
+    },
+    {
+      "branch": "refactor/recipe-components",
+      "number": 2,
+      "url": "https://github.com/AlexanderTaran73/CodeQ/pull/2",
+      "head_sha": "bc0fb5d7d599e45fb91787d5a925a7c127c71089",
+      "merge_sha": "3ba2e1e8170a5fba8cad6ce7fc984e157fede85c",
+      "run_id": 50008388529,
+      "run_url": "https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008388529",
+      "checks": {
+        "quality": "success",
+        "postgres-smoke": "success"
+      }
+    },
+    {
+      "branch": "test/refactoring-regressions",
+      "number": 3,
+      "url": "https://github.com/AlexanderTaran73/CodeQ/pull/3",
+      "head_sha": "8cef9e28c08b72311a51b71e31bfb002b6488bf6",
+      "merge_sha": "da6164f8d8724bc322e140974069d46d815e584d",
+      "run_id": 50008731021,
+      "run_url": "https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008731021",
+      "checks": {
+        "quality": "success",
+        "postgres-smoke": "success"
+      }
+    },
+    {
+      "branch": "fix/api-validation",
+      "number": 4,
+      "url": "https://github.com/AlexanderTaran73/CodeQ/pull/4",
+      "head_sha": "a8cc95355ddafdf7edcd1b0680bc0b15c58716ac",
+      "merge_sha": "7b74391d8cfa6be6f445e34f2c52ff308ad2d0f1",
+      "run_id": 50009750551,
+      "run_url": "https://github.com/AlexanderTaran73/CodeQ/actions/runs/50009750551",
+      "checks": {
+        "quality": "success",
+        "postgres-smoke": "success"
+      }
+    },
+    {
+      "branch": "ci/maven-runner",
+      "number": 6,
+      "url": "https://github.com/AlexanderTaran73/CodeQ/pull/6",
+      "head_sha": "d97eda98839b24f9823592f95c89039b32fe53cd",
+      "merge_sha": "b0241956b1e9ac481fc4ec1d4211c1225611d9be",
+      "run_id": 50010695356,
+      "run_url": "https://github.com/AlexanderTaran73/CodeQ/actions/runs/50010695356",
+      "checks": {
+        "quality": "success",
+        "postgres-smoke": "success"
+      }
+    }
+  ],
+  "documentation_pr": "https://github.com/AlexanderTaran73/CodeQ/pull/5"
+}
