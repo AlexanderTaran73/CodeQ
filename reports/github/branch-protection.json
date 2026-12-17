@@ -1,0 +1,12 @@
+{
+  "required_status_checks": [
+    "quality",
+    "postgres-smoke"
+  ],
+  "enforce_admins": true,
+  "requires_pull_request": true,
+  "force_pushes_allowed": false,
+  "branch_deletion_allowed": false,
+  "mvp_locked": true,
+  "mvp_sha": "f21304d5531a477eecfa646e323f245fb3d41e24"
+}

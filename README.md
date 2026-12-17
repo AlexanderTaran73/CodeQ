@@ -34,7 +34,7 @@ node --check src/main/resources/static/app.js
 
 Отчёт покрытия: `target/site/jacoco/index.html`. JaCoCo проверяет минимум 60% строк каждой компоненты `*Service`/`*Matcher`/`*Resolver`/`*Mapper`. Checkstyle проверяет Java-код, Spotless — форматирование; обе проверки входят в `verify`. Исправить форматирование: `.\mvnw.cmd spotless:apply`. Python нужен для вспомогательных скриптов, Node — для проверки JavaScript и необязательного браузерного smoke.
 
-Общая команда локально и в CI: `python scripts/verify.py` (нужны JDK 21, Python 3 и Node 24). Для нового клона установите `pre-commit` в виртуальное окружение и выполните `pre-commit install`; конфигурация [.pre-commit-config.yaml](.pre-commit-config.yaml) запускает ту же команду.
+Общая команда локально и в CI: `python scripts/verify.py` (нужны JDK 21, Python 3 и Node 24). В рабочем клоне hook установлен и [проверен через Git](reports/github/pre-commit.json). Для нового клона установите `pre-commit` в виртуальное окружение и выполните `pre-commit install`; конфигурация [.pre-commit-config.yaml](.pre-commit-config.yaml) запускает ту же команду.
 
 ## REST API
 
@@ -81,8 +81,10 @@ curl -H "Content-Type: application/json" -d '{"ingredientIds":[1,2,3]}' http://l
 
 [![Quality](https://github.com/AlexanderTaran73/CodeQ/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AlexanderTaran73/CodeQ/actions/workflows/ci.yml)
 
-Исходный MVP сохранён в [ветка mvp](https://github.com/AlexanderTaran73/CodeQ/tree/mvp), [история PR](https://github.com/AlexanderTaran73/CodeQ/pulls?q=is%3Apr+is%3Amerged). Репозиторий создан 17 декабря после локальной разработки 16 декабря. История импортирована из сохранённого снимка и разделена на PR по задачам. `main` защищена обязательными проверками `quality` и `postgres-smoke`; прямые изменения и принудительные push запрещены.
+Исходный MVP сохранён в [ветка mvp](https://github.com/AlexanderTaran73/CodeQ/tree/mvp), [история PR](https://github.com/AlexanderTaran73/CodeQ/pulls?q=is%3Apr+is%3Amerged). Репозиторий создан 17 декабря после локальной разработки 16 декабря. История импортирована из сохранённого снимка и разделена на PR по задачам. `main` защищена обязательными проверками `quality` и `postgres-smoke`; прямые изменения и принудительные push запрещены. Ветка `mvp` заблокирована для изменений. [Настройки защиты](reports/github/branch-protection.json) и [история проверенных PR](reports/github/pull-requests.json) сохранены.
 
 [Успешный запуск GitHub Actions итогового кода](https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804) — 61 тест, Checkstyle без ошибок, покрытие выше порога, 13 проверок API PostgreSQL. Сохранены [логи quality](reports/github/quality.log), [логи PostgreSQL](reports/github/postgres-smoke.log) и [результат запуска](reports/github/run.json).
+
+После двух сбоев загрузки Maven Wrapper на GitHub Runner CI использует предустановленный Maven с выводом его версии и кэшем зависимостей. Локальный запуск по-прежнему использует Maven Wrapper 3.9.9. Оба режима выполняют `verify` и проверку JavaScript, а Docker использует закреплённые образы.
 
 В опубликованных локальных отчётах обезличены пути и идентификаторы рабочей машины. [Манифест публикации](reports/publication.json) сохраняет исходные и опубликованные контрольные суммы. Все численные показатели сохранены; архив исходного MVP неизменен. Git нормализует окончания строк в соответствии с `.gitattributes`.
