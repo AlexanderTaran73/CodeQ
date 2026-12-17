@@ -13,4 +13,9 @@ public record RecipeRequest(
     @NotBlank @Size(max = 120) String title,
     @NotBlank @Size(max = 5000) String instructions,
     @NotNull @Min(1) @Max(1440) Integer cookingMinutes,
-    @NotEmpty @Size(max = 30) List<@NotNull @Positive Long> ingredientIds) {}
+    @NotEmpty @Size(max = 30) List<@NotNull @Positive Long> ingredientIds) {
+  public RecipeRequest {
+    title = title == null ? null : title.strip();
+    instructions = instructions == null ? null : instructions.strip();
+  }
+}
