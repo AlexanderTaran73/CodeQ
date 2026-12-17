@@ -28,7 +28,14 @@ class RecipeServiceTest {
   void setUp() {
     ingredients = mock(IngredientRepository.class);
     recipes = mock(RecipeRepository.class);
-    service = new RecipeService(ingredients, recipes);
+    RecipeMapper mapper = new RecipeMapper();
+    service =
+        new RecipeService(
+            ingredients,
+            recipes,
+            new IngredientResolver(ingredients),
+            mapper,
+            new RecipeMatcher(mapper));
     egg = ingredient(1, "Яйцо");
     milk = ingredient(2, "Молоко");
     flour = ingredient(3, "Мука");

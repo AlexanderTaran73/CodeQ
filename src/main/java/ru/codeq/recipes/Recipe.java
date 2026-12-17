@@ -10,6 +10,7 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Entity
@@ -44,11 +45,12 @@ public class Recipe {
 
   public void update(
       String title, String instructions, int cookingMinutes, List<Ingredient> ingredients) {
+    List<Ingredient> nextIngredients = List.copyOf(ingredients);
     this.title = title;
     this.instructions = instructions;
     this.cookingMinutes = cookingMinutes;
     this.ingredients.clear();
-    this.ingredients.addAll(ingredients);
+    this.ingredients.addAll(nextIngredients);
   }
 
   public Long getId() {
@@ -68,6 +70,6 @@ public class Recipe {
   }
 
   public List<Ingredient> getIngredients() {
-    return ingredients;
+    return Collections.unmodifiableList(ingredients);
   }
 }
