@@ -1,14 +1,20 @@
 """One portable entry point for local, pre-commit and CI quality checks."""
 
+import argparse
 import os
 import subprocess
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--system-maven", action="store_true", help="Use Maven already installed on the CI runner")
+args = parser.parse_args()
 if os.name == "nt":
-    command = ["cmd.exe", "/d", "/c", ".\\mvnw.cmd", "-B", "-ntp", "verify"]
+    launcher = ["cmd.exe", "/d", "/c", "mvn.cmd" if args.system_maven else ".\\mvnw.cmd"]
 else:
-    command = ["sh", "mvnw", "-B", "-ntp", "verify"]
-subprocess.run(command, cwd=root, check=True)
+    launcher = ["mvn"] if args.system_maven else ["sh", "mvnw"]
+if args.system_maven:
+    subprocess.run([*launcher, "--version"], cwd=root, check=True)
+subprocess.run([*launcher, "-B", "-ntp", "verify"], cwd=root, check=True)
 subprocess.run(["node", "--check", "src/main/resources/static/app.js"], cwd=root, check=True)
 
