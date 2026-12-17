@@ -2,7 +2,7 @@
 
 Проверена версия из [неизменяемого архива MVP](snapshots/mvp-source.zip). Для проверки происхождения сохранены [SHA-256 архива](snapshots/mvp-source.sha256) и [манифест файлов](snapshots/mvp-source.manifest.json). Проверка выполнена 16 декабря 2026 года.
 
-Все номера строк ниже относятся **к файлам внутри архива**, после первоначального форматирования и до исправлений и рефакторинга. Ссылки «Текущий код» открывают соответствующие файлы рабочей версии; их номера строк могут отличаться. Исходный код доступен в [ветка mvp](https://github.com/AlexanderTaran73/CodeQ/tree/mvp), [история PR](https://github.com/AlexanderTaran73/CodeQ/pulls?q=is%3Apr+is%3Amerged).
+Все номера строк ниже относятся **к файлам внутри архива**, после первоначального форматирования и до исправлений и рефакторинга. Ссылки «Текущий код» открывают соответствующие файлы рабочей версии; их номера строк могут отличаться. Исходный код доступен в [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp), [история PR](https://github.com/AlexanderTaran73/recipe-matcher/pulls?q=is%3Apr+is%3Amerged).
 
 Найдено 10 замечаний: критических — 0, важных — 5, рекомендательных — 5. Подтверждённый поведенческий дефект исходной метрики — **один, R01**. Проблемы сопровождения, проверок и воспроизводимости не приравниваются к дефектам при расчёте плотности. R08 классифицирован в исходном подсчёте как пробел контракта, а не второй воспроизведённый дефект.
 
@@ -25,7 +25,7 @@
 
 Приоритет обозначает порядок работы в этом проекте. P1 у проверки PostgreSQL означает необходимость подтвердить выбранный способ запуска до сдачи; наличие дефекта PostgreSQL не утверждается.
 
-Итоговые свидетельства: [общий журнал проверок](reports/final/quality.log), [Surefire XML](reports/final/surefire), [PostgreSQL API](reports/final/postgres-smoke.json), [регрессия R01](reports/final/trim-regression.json), [сохранение данных](reports/final/persistence.json), [Compose](reports/final/compose.log), [образы Docker](reports/final/docker-images.json). Все локальные решения R01–R10 проверены. Облачная проверка итоговой версии также [прошла успешно](https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804).
+Итоговые свидетельства: [общий журнал проверок](reports/final/quality.log), [Surefire XML](reports/final/surefire), [PostgreSQL API](reports/final/postgres-smoke.json), [регрессия R01](reports/final/trim-regression.json), [сохранение данных](reports/final/persistence.json), [Compose](reports/final/compose.log), [образы Docker](reports/final/docker-images.json). Все локальные решения R01–R10 проверены. Облачная проверка итоговой версии также [прошла успешно](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804).
 
 ## Важные замечания
 

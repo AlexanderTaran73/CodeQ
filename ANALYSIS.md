@@ -2,7 +2,7 @@
 
 Сравниваются исходный работающий MVP из [архива](snapshots/mvp-source.zip) и текущая версия после исправления R01 и рефакторинга. Источники чисел: [исходные метрики](reports/mvp/metrics.json), [итоговые метрики](reports/final/metrics.json), исходный [JaCoCo XML](reports/mvp/jacoco.xml) и результаты тестов. Замечания с исходными местами и решениями приведены в [REVIEW.md](REVIEW.md).
 
-Полная локальная проверка `python scripts/verify.py` завершилась с кодом 0: 61 тест без падений, ошибок и пропусков, Checkstyle без ошибок, Spotless и проверка синтаксиса JavaScript прошли. Сохранён [quality.log](reports/final/quality.log). Сборка и запуск закреплённых образов Compose, 13 API-проверок настоящего PostgreSQL, HTTP-регрессия и сохранение записи после пересоздания контейнеров также прошли. [Облачный CI итогового кода](https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804) подтвердил успех обеих проверок. См. [реальные логи](reports/github/run.json).
+Полная локальная проверка `python scripts/verify.py` завершилась с кодом 0: 61 тест без падений, ошибок и пропусков, Checkstyle без ошибок, Spotless и проверка синтаксиса JavaScript прошли. Сохранён [quality.log](reports/final/quality.log). Сборка и запуск закреплённых образов Compose, 13 API-проверок настоящего PostgreSQL, HTTP-регрессия и сохранение записи после пересоздания контейнеров также прошли. [Облачный CI итогового кода](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) подтвердил успех обеих проверок. См. [реальные логи](reports/github/run.json).
 
 ## Методика и границы измерений
 
@@ -145,4 +145,4 @@ try {
 | Браузер на финальном PostgreSQL | 6/6 проверок прошли, `browserErrors` пуст; тестовая запись удалена | [UI JSON](reports/final/ui-smoke.json), [desktop](reports/final/ui-desktop.png), [mobile](reports/final/ui-mobile.png) |
 | Презентация | PDF, 5 страниц | [defense.pdf](docs/defense.pdf), [проверка PDF](reports/final/defense-pdf-check.json) |
 
-Эти результаты подтверждают локальные проверки и контейнерный запуск. Отдельно проверен [облачный запуск GitHub Actions](https://github.com/AlexanderTaran73/CodeQ/actions/runs/50008146804). Исходная версия размещена в [ветка mvp](https://github.com/AlexanderTaran73/CodeQ/tree/mvp), [история PR](https://github.com/AlexanderTaran73/CodeQ/pulls?q=is%3Apr+is%3Amerged); правила защиты main требуют успешных проверок. Ссылка на репозиторий предназначена для передачи преподавателю.
+Эти результаты подтверждают локальные проверки и контейнерный запуск. Отдельно проверен [облачный запуск GitHub Actions](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804). Исходная версия размещена в [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp), [история PR](https://github.com/AlexanderTaran73/recipe-matcher/pulls?q=is%3Apr+is%3Amerged); правила защиты main требуют успешных проверок. Ссылка на репозиторий предназначена для передачи преподавателю.
