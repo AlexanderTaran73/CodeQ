@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "checked_at_utc": "2026-12-17T08:20:33.064344+00:00",
+  "checked_at_utc": "2026-12-17T08:22:28.273201+00:00",
   "pdf": "docs/defense.pdf",
   "page_count": 5,
-  "source_sha256": "642b572006929e42031257a3353160d2b18662fe11d3fb87752f0488e906b223",
-  "pdf_sha256": "ab401dcacf984c5be36dcff21da75308f8a3b71ca5fca8a5373d61d2f3887ffd",
+  "source_sha256": "712b3a40d3995140e73ba8c247ed14c2d43a75e459c72adc6b62df136860ff43",
+  "pdf_sha256": "0dd0b5e019eba970bd9423f0806e5187d1954c5113817bd5f05efb84b1252959",
   "renderer": "PyMuPDF",
   "all_slide_footnotes_present": true,
   "pages": [

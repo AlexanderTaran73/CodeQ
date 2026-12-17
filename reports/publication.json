@@ -4,87 +4,105 @@
     {
       "path": "reports/final/docker-images.json",
       "original_sha256": "1d0b5d7d6d54c422c0705e2df14b3ccd0051a121b8a83a9d71ef5ec6db3d5c90",
-      "public_sha256": "b86aae0a68d83885f5e66f627a76a52f971dc2a60d027079122e9b3a0279a4c2"
+      "public_worktree_sha256": "b86aae0a68d83885f5e66f627a76a52f971dc2a60d027079122e9b3a0279a4c2",
+      "git_blob_sha256": "2c44032d6b5554241d5260c00d6761da266950d9493610e28a004f49aef4a24f"
     },
     {
       "path": "reports/final/jacoco.xml",
       "original_sha256": "99c7ccf6bdd91f030c6bb15fb261fdb9f763c768fb8709c0fafbd46b34d13cc2",
-      "public_sha256": "8024d0d1a8e7812b0d6794dec1f66c4fa3034d5c14027aa0a7ebdc94c2a859c3"
+      "public_worktree_sha256": "8024d0d1a8e7812b0d6794dec1f66c4fa3034d5c14027aa0a7ebdc94c2a859c3",
+      "git_blob_sha256": "8024d0d1a8e7812b0d6794dec1f66c4fa3034d5c14027aa0a7ebdc94c2a859c3"
     },
     {
       "path": "reports/final/quality.log",
       "original_sha256": "e9521e0b7a9e63488848517493cc122ffb63c6ea39230d24f63f371074bd58a1",
-      "public_sha256": "893fab0a3509b399ce6f4e20cec5474c6d7410ef59f27e4e9aa8902576c90112"
+      "public_worktree_sha256": "893fab0a3509b399ce6f4e20cec5474c6d7410ef59f27e4e9aa8902576c90112",
+      "git_blob_sha256": "6d6036840c87b30792a091ec8e0ffcf15466374812565ea32fd18c7090c1ec1a"
     },
     {
       "path": "reports/mvp/build.log",
       "original_sha256": "729abecfcae77d35514691ef3c082a1c95c369759c512f8a223d62643226ca85",
-      "public_sha256": "7da51d5218b2da20dcec6c1b5f972932793dbfcc26047a198b63d16b344f315b"
+      "public_worktree_sha256": "7da51d5218b2da20dcec6c1b5f972932793dbfcc26047a198b63d16b344f315b",
+      "git_blob_sha256": "b40e4a8720be1f193b525f1482754237df39c35cf897666dfb7bc0eed69ad016"
     },
     {
       "path": "reports/mvp/jacoco.xml",
       "original_sha256": "a41c86c0600adacae086b0fd14b78c21831bfe137e6fcf6c2c974b26ecfd5777",
-      "public_sha256": "a71b950b9eb350915f1a46734793c78423b25dee855fe142706bf29d00233474"
+      "public_worktree_sha256": "a71b950b9eb350915f1a46734793c78423b25dee855fe142706bf29d00233474",
+      "git_blob_sha256": "a71b950b9eb350915f1a46734793c78423b25dee855fe142706bf29d00233474"
     },
     {
       "path": "reports/mvp/query-count-test.xml",
       "original_sha256": "4c118adaed1bcc51d899e41e77aac2256ea4e9f46a9a41f597917c44fbba8a18",
-      "public_sha256": "18603012b35d7d15cab91063dd4ebfc6392db3fc358dc1f964b759b53bdb3394"
+      "public_worktree_sha256": "18603012b35d7d15cab91063dd4ebfc6392db3fc358dc1f964b759b53bdb3394",
+      "git_blob_sha256": "1332f1d5f2b5fc45ca97fd14a66265bb7989fc6efac8f48aabfb8970b40a099e"
     },
     {
       "path": "reports/mvp/query-count.json",
       "original_sha256": "813edfd36d3007f43d8cb15205c4a6d7bb6a4ea894e7130416a9c18317399290",
-      "public_sha256": "538471f72c3413eca64f433ca7f2f0396134f8031f28fef395343a98935d4370"
+      "public_worktree_sha256": "538471f72c3413eca64f433ca7f2f0396134f8031f28fef395343a98935d4370",
+      "git_blob_sha256": "5eb304f6a95a66d28dcb80a5b5005d0fdfab8279897a2932b970d30caf900ef4"
     },
     {
       "path": "reports/mvp/query-count.log",
       "original_sha256": "5fbdcc00bce6c502d641da586bab6a4ef87084c7e7a6ab4f4a08c7be6ef50824",
-      "public_sha256": "9c54f3ada2fd9116988be9fb6af79579e3a6e7b55ab6356fef6712da2fb52479"
+      "public_worktree_sha256": "9c54f3ada2fd9116988be9fb6af79579e3a6e7b55ab6356fef6712da2fb52479",
+      "git_blob_sha256": "9c54f3ada2fd9116988be9fb6af79579e3a6e7b55ab6356fef6712da2fb52479"
     },
     {
       "path": "reports/mvp/surefire/TEST-ru.codeq.recipes.RecipeApiTest.xml",
       "original_sha256": "3fa205b1be2fa9a63c146c8dd817d429dca4ee644c89e5bf9506d2445799b23b",
-      "public_sha256": "58825684c0a081e0f87a4c00eb628fb907feff970e83be8550e1b06179f2258d"
+      "public_worktree_sha256": "58825684c0a081e0f87a4c00eb628fb907feff970e83be8550e1b06179f2258d",
+      "git_blob_sha256": "dae9a3f79f6772fd470d57659c691081ca5b96c2891552389c3d5afb9cdce044"
     },
     {
       "path": "reports/mvp/surefire/TEST-ru.codeq.recipes.RecipeServiceTest.xml",
       "original_sha256": "7d2283729be92e853cbdbfc0cb42da47daa5d0af445c5adabf07edebb3d2c42d",
-      "public_sha256": "4e0b13df3a6f57f189fd83685aa342083f4fe5074106b1026f0894a05ef8133c"
+      "public_worktree_sha256": "4e0b13df3a6f57f189fd83685aa342083f4fe5074106b1026f0894a05ef8133c",
+      "git_blob_sha256": "4e0b13df3a6f57f189fd83685aa342083f4fe5074106b1026f0894a05ef8133c"
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.IngredientResolverTest.xml",
       "original_sha256": "c492daa3fb48e815e129bd82447a153bab50810defb2179fbe451271e811dc54",
-      "public_sha256": "4401f61ee4f0b8cc4cb53490602a4963e06e43ecb5b27cc69674e644f4ac8861"
+      "public_worktree_sha256": "4401f61ee4f0b8cc4cb53490602a4963e06e43ecb5b27cc69674e644f4ac8861",
+      "git_blob_sha256": "2f32b04fd330cc9f7dca39a381e3e48437f2af4ab6e45138d5e85c69f5d83ff9"
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeApiTest.xml",
       "original_sha256": "5fecbbd6e1c0385963c3982059acd74e23e17d7f767a4c8fa0b275f1eec357b0",
-      "public_sha256": "25aca10ff1076174fe1fdfc620798291d0779d42770057f753947c9ff0a9d08b"
+      "public_worktree_sha256": "25aca10ff1076174fe1fdfc620798291d0779d42770057f753947c9ff0a9d08b",
+      "git_blob_sha256": "adb01c836050f9b469e61c6f383ba2f2859c783296fce02c2ebb53c27dd29059"
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeFetchPlanTest.xml",
       "original_sha256": "5ea6b034c848deb271cdad704343a726602100c3f69fa7c10b2d8868cc81541c",
-      "public_sha256": "8e92995a02c1b83afbe740c6fecfb74b47e23eb6bcfff11ac878ce21e6bfcd13"
+      "public_worktree_sha256": "8e92995a02c1b83afbe740c6fecfb74b47e23eb6bcfff11ac878ce21e6bfcd13",
+      "git_blob_sha256": "cc6b72dbb6fae36953f8ac7cc170f568192d37fd26885d41d641e248e857d192"
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeMapperTest.xml",
       "original_sha256": "b9ebb32332af4cfe2813657a5829e07dbabc5ccba3b504dd2d22a61f232c8868",
-      "public_sha256": "2ba14432aa8a12fd47f45caecd8a5b1fb7bec10635e86d5257707a55913b4dd9"
+      "public_worktree_sha256": "2ba14432aa8a12fd47f45caecd8a5b1fb7bec10635e86d5257707a55913b4dd9",
+      "git_blob_sha256": "2ba14432aa8a12fd47f45caecd8a5b1fb7bec10635e86d5257707a55913b4dd9"
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeMatcherTest.xml",
       "original_sha256": "64e53587d3b433fd066c64f77e14ff2cf4ee083f7623522dd1a7e3b93c9c22af",
-      "public_sha256": "6f56b99f283eb177bf71eef43ce93d6183cb6db34c8601e52dcd6ce789941a44"
+      "public_worktree_sha256": "6f56b99f283eb177bf71eef43ce93d6183cb6db34c8601e52dcd6ce789941a44",
+      "git_blob_sha256": "6f56b99f283eb177bf71eef43ce93d6183cb6db34c8601e52dcd6ce789941a44"
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeServiceTest.xml",
       "original_sha256": "ce27aeba6fd55bbe5eadba48ff65f521d72db3ce530275b07f19272186c23e29",
-      "public_sha256": "5513b135a9633d81143bcfde365cb97db01e8b24aa3554d11df916e045e9fe14"
+      "public_worktree_sha256": "5513b135a9633d81143bcfde365cb97db01e8b24aa3554d11df916e045e9fe14",
+      "git_blob_sha256": "5513b135a9633d81143bcfde365cb97db01e8b24aa3554d11df916e045e9fe14"
     },
     {
       "path": "reports/final/surefire/TEST-ru.codeq.recipes.RecipeTest.xml",
       "original_sha256": "59f07cca4aa41b0b520ba3cd5b96ba05ddd4f81d6e7f58bb21465b817b5c2bdf",
-      "public_sha256": "bd56a23c2428f5b00740cffeb82fe3b53162ca3f6f39348d5691193dd8e02bb2"
+      "public_worktree_sha256": "bd56a23c2428f5b00740cffeb82fe3b53162ca3f6f39348d5691193dd8e02bb2",
+      "git_blob_sha256": "bd56a23c2428f5b00740cffeb82fe3b53162ca3f6f39348d5691193dd8e02bb2"
     }
-  ]
+  ],
+  "git_line_endings": "Git normalizes text line endings according to .gitattributes. git_blob_sha256 identifies the public repository bytes; public_worktree_sha256 identifies the sanitized local export."
 }
