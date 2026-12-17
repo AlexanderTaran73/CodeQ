@@ -7,5 +7,6 @@ target
 data
 reports
 snapshots
+docs
 __pycache__
 .env

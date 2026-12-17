@@ -143,6 +143,6 @@ try {
 | Регрессия R01 | Внешний POST получил 201; удаление probe — 204 | [trim-regression.json](reports/final/trim-regression.json) |
 | Сохранение данных | Запись прочитана после `down` без `-v` и нового `up`; идентификаторы app и db изменились, содержимое сохранилось | [persistence.json](reports/final/persistence.json) |
 | Браузер на финальном PostgreSQL | 6/6 проверок прошли, `browserErrors` пуст; тестовая запись удалена | [UI JSON](reports/final/ui-smoke.json), [desktop](reports/final/ui-desktop.png), [mobile](reports/final/ui-mobile.png) |
-| Презентация | PDF, 5 страниц | [defense.pdf](docs/defense.pdf), [проверка PDF](reports/final/defense-pdf-check.json) |
+| Презентация | PDF, 5 страниц | [presentation.pdf](presentation.pdf), [проверка PDF](reports/final/defense-pdf-check.json) |
 
 Эти результаты подтверждают локальные проверки и контейнерный запуск. Отдельно проверен [облачный запуск GitHub Actions](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804). Исходная версия размещена в [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp), [история PR](https://github.com/AlexanderTaran73/recipe-matcher/pulls?q=is%3Apr+is%3Amerged); правила защиты main требуют успешных проверок. Ссылка на репозиторий предназначена для передачи преподавателю.
