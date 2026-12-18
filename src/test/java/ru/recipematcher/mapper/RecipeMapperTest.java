@@ -2,14 +2,17 @@ package ru.recipematcher.mapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 import ru.recipematcher.dto.IngredientDto;
+import ru.recipematcher.dto.MatchDto;
 import ru.recipematcher.dto.RecipeDto;
 import ru.recipematcher.model.Ingredient;
 import ru.recipematcher.model.Recipe;
+import ru.recipematcher.model.RecipeMatch;
 
 class RecipeMapperTest {
   private final RecipeMapper mapper = new RecipeMapper();
@@ -46,9 +49,25 @@ class RecipeMapperTest {
     List<Recipe> recipes = new ArrayList<>(List.of(third, second, first));
     List<RecipeDto> result = mapper.toRecipeDtos(recipes);
     assertThat(result).extracting(RecipeDto::id).containsExactly(1L, 2L, 3L);
-    assertThat(mapper.compareRecipes(result.get(0), result.get(1))).isNegative();
-    assertThat(mapper.compareRecipes(result.get(1), result.get(2))).isNegative();
     assertThat(recipes).containsExactly(third, second, first);
+  }
+
+  @Test
+  void matchMappingSortsMissingIngredients() {
+    Ingredient egg = ingredient(1, "Яйцо");
+    Ingredient flour = ingredient(2, "Мука");
+    Ingredient milk = ingredient(3, "Молоко");
+    Recipe recipe = new Recipe("Блины", "Приготовьте.", 15, List.of(egg, flour, milk));
+    ReflectionTestUtils.setField(recipe, "id", 1L);
+    RecipeMatch match = new RecipeMatch(recipe, 1, 3, new BigDecimal("33.3"), List.of(flour, milk));
+    MatchDto dto = mapper.toMatchDtos(List.of(match)).getFirst();
+    assertThat(dto.recipe().id()).isEqualTo(1L);
+    assertThat(dto.matchedCount()).isEqualTo(1);
+    assertThat(dto.totalCount()).isEqualTo(3);
+    assertThat(dto.matchPercentage()).isEqualByComparingTo("33.3");
+    assertThat(dto.missingIngredients())
+        .extracting(IngredientDto::name)
+        .containsExactly("Молоко", "Мука");
   }
 
   @Test

@@ -78,7 +78,7 @@ public class RecipeService {
     if (availableIds.isEmpty()) {
       return List.of();
     }
-    return recipeMatcher.match(recipeRepository.findAll(), availableIds);
+    return recipeMapper.toMatchDtos(recipeMatcher.match(recipeRepository.findAll(), availableIds));
   }
 
   private Recipe findRecipe(long id) {

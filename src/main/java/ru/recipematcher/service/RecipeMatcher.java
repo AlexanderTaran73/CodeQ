@@ -7,24 +7,18 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import org.springframework.stereotype.Component;
-import ru.recipematcher.dto.MatchDto;
-import ru.recipematcher.mapper.RecipeMapper;
 import ru.recipematcher.model.Ingredient;
 import ru.recipematcher.model.Recipe;
+import ru.recipematcher.model.RecipeMatch;
+import ru.recipematcher.model.RecipeOrder;
 
 @Component
 public class RecipeMatcher {
-  private final RecipeMapper recipeMapper;
-
-  public RecipeMatcher(RecipeMapper recipeMapper) {
-    this.recipeMapper = recipeMapper;
-  }
-
-  public List<MatchDto> match(List<Recipe> recipes, Set<Long> availableIds) {
+  public List<RecipeMatch> match(List<Recipe> recipes, Set<Long> availableIds) {
     if (availableIds.isEmpty()) {
       return List.of();
     }
-    List<MatchDto> matches = new ArrayList<>();
+    List<RecipeMatch> matches = new ArrayList<>();
     for (Recipe recipe : recipes) {
       matchRecipe(recipe, availableIds).ifPresent(matches::add);
     }
@@ -32,38 +26,31 @@ public class RecipeMatcher {
     return List.copyOf(matches);
   }
 
-  private Optional<MatchDto> matchRecipe(Recipe recipe, Set<Long> availableIds) {
+  private Optional<RecipeMatch> matchRecipe(Recipe recipe, Set<Long> availableIds) {
+    List<Ingredient> ingredients = recipe.getIngredients();
     List<Ingredient> missing =
-        recipe.getIngredients().stream()
+        ingredients.stream()
             .filter(ingredient -> !availableIds.contains(ingredient.getId()))
             .toList();
-    int total = recipe.getIngredients().size();
+    int total = ingredients.size();
     int matched = total - missing.size();
     if (matched == 0) {
       return Optional.empty();
     }
-    return Optional.of(
-        new MatchDto(
-            recipeMapper.toDto(recipe),
-            matched,
-            total,
-            percentage(matched, total),
-            recipeMapper.toIngredientDtos(missing)));
+    BigDecimal percentage =
+        BigDecimal.valueOf(matched)
+            .multiply(BigDecimal.valueOf(100))
+            .divide(BigDecimal.valueOf(total), 1, RoundingMode.HALF_UP);
+    return Optional.of(new RecipeMatch(recipe, matched, total, percentage, missing));
   }
 
-  private BigDecimal percentage(int matched, int total) {
-    return BigDecimal.valueOf(matched)
-        .multiply(BigDecimal.valueOf(100))
-        .divide(BigDecimal.valueOf(total), 1, RoundingMode.HALF_UP);
-  }
-
-  private int compareMatches(MatchDto first, MatchDto second) {
+  private int compareMatches(RecipeMatch first, RecipeMatch second) {
     int ratioOrder =
         Long.compare(
             (long) second.matchedCount() * first.totalCount(),
             (long) first.matchedCount() * second.totalCount());
     return ratioOrder != 0
         ? ratioOrder
-        : recipeMapper.compareRecipes(first.recipe(), second.recipe());
+        : RecipeOrder.BY_TITLE_THEN_ID.compare(first.recipe(), second.recipe());
   }
 }

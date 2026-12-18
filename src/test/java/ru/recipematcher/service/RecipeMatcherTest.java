@@ -8,14 +8,12 @@ import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
-import ru.recipematcher.dto.IngredientDto;
-import ru.recipematcher.dto.MatchDto;
-import ru.recipematcher.mapper.RecipeMapper;
 import ru.recipematcher.model.Ingredient;
 import ru.recipematcher.model.Recipe;
+import ru.recipematcher.model.RecipeMatch;
 
 class RecipeMatcherTest {
-  private final RecipeMatcher matcher = new RecipeMatcher(new RecipeMapper());
+  private final RecipeMatcher matcher = new RecipeMatcher();
 
   @Test
   void emptyPantryAndRecipesProduceNoMatches() {
@@ -27,7 +25,7 @@ class RecipeMatcherTest {
   @Test
   void fullMatchHasAllIngredientsAndNoMissingProducts() {
     Recipe recipe = recipe(1, "Омлет", ingredient(1, "Яйцо"), ingredient(2, "Молоко"));
-    MatchDto match = matcher.match(List.of(recipe), Set.of(1L, 2L)).getFirst();
+    RecipeMatch match = matcher.match(List.of(recipe), Set.of(1L, 2L)).getFirst();
     assertThat(match.matchedCount()).isEqualTo(2);
     assertThat(match.totalCount()).isEqualTo(2);
     assertThat(match.matchPercentage()).isEqualByComparingTo("100.0");
@@ -44,21 +42,21 @@ class RecipeMatcherTest {
   }
 
   @Test
-  void partialMatchUsesHalfUpRoundingAndAlphabeticalMissingIngredients() {
+  void partialMatchUsesHalfUpRoundingAndIdentifiesMissingIngredients() {
     Recipe recipe =
         recipe(1, "Выпечка", ingredient(1, "Яйцо"), ingredient(2, "Мука"), ingredient(3, "Молоко"));
-    MatchDto match = matcher.match(List.of(recipe), Set.of(1L, 2L)).getFirst();
+    RecipeMatch match = matcher.match(List.of(recipe), Set.of(1L, 2L)).getFirst();
     assertThat(match.matchPercentage()).isEqualByComparingTo("66.7");
     assertThat(match.matchedCount()).isEqualTo(2);
     assertThat(match.missingIngredients())
-        .extracting(IngredientDto::name)
+        .extracting(Ingredient::getName)
         .containsExactly("Молоко");
 
-    MatchDto oneOfThree = matcher.match(List.of(recipe), Set.of(1L)).getFirst();
+    RecipeMatch oneOfThree = matcher.match(List.of(recipe), Set.of(1L)).getFirst();
     assertThat(oneOfThree.matchPercentage()).isEqualByComparingTo("33.3");
     assertThat(oneOfThree.missingIngredients())
-        .extracting(IngredientDto::name)
-        .containsExactly("Молоко", "Мука");
+        .extracting(Ingredient::getName)
+        .containsExactlyInAnyOrder("Молоко", "Мука");
   }
 
   @Test
@@ -74,7 +72,7 @@ class RecipeMatcherTest {
             recipe(2, "альфа", egg, flour),
             recipe(1, "Альфа", egg, flour));
     assertThat(matcher.match(recipes, Set.of(1L, 2L)))
-        .extracting(match -> match.recipe().id())
+        .extracting(match -> match.recipe().getId())
         .containsExactly(3L, 4L, 1L, 2L, 5L);
   }
 
@@ -87,7 +85,7 @@ class RecipeMatcherTest {
     List<Recipe> recipes =
         List.of(recipe(1, "Б", egg, milk, flour, salt), recipe(2, "А", egg, flour));
     assertThat(matcher.match(recipes, Set.of(1L, 2L)))
-        .extracting(match -> match.recipe().id())
+        .extracting(match -> match.recipe().getId())
         .containsExactly(2L, 1L);
   }
 
@@ -96,9 +94,11 @@ class RecipeMatcherTest {
     Recipe second = recipe(2, "Б", ingredient(1, "Яйцо"));
     Recipe first = recipe(1, "А", ingredient(1, "Яйцо"));
     List<Recipe> recipes = new ArrayList<>(List.of(second, first));
-    List<MatchDto> result = matcher.match(recipes, Set.of(1L));
+    List<RecipeMatch> result = matcher.match(recipes, Set.of(1L));
     assertThat(recipes).containsExactly(second, first);
     assertThatThrownBy(result::clear).isInstanceOf(UnsupportedOperationException.class);
+    assertThatThrownBy(result.getFirst().missingIngredients()::clear)
+        .isInstanceOf(UnsupportedOperationException.class);
   }
 
   private static Ingredient ingredient(long id, String name) {
