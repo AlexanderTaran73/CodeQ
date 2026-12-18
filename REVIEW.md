@@ -49,7 +49,7 @@ MVC-валидация выполняется до вызова сервиса. 
 
 **Результат:** API-тесты прошли; [внешний HTTP-прогон на PostgreSQL](reports/final/trim-regression.json) получил ожидаемый статус 201, тестовая запись удалена с HTTP 204.
 
-**Текущий код:** [RecipeRequest](src/main/java/ru/codeq/recipes/RecipeRequest.java), [API-тесты](src/test/java/ru/codeq/recipes/RecipeApiTest.java).
+**Текущий код:** [RecipeRequest](src/main/java/ru/recipematcher/dto/RecipeRequest.java), [API-тесты](src/test/java/ru/recipematcher/integration/RecipeApiTest.java).
 
 ### R02. Не задан fetch-план для списка рецептов с ингредиентами
 
@@ -74,7 +74,7 @@ for (Recipe recipe : recipeRepository.findAll()) {
 
 **Решение:** определить `@EntityGraph(attributePaths = "ingredients")` для необходимых чтений. Проверять число SQL-запросов в отдельном свежем persistence context без предварительного прогрева коллекций; сохранить одинаковый функциональный результат. Глобальный перевод связи в EAGER не требуется.
 
-**Текущий код:** [RecipeRepository](src/main/java/ru/codeq/recipes/RecipeRepository.java), [интеграционные тесты](src/test/java/ru/codeq/recipes/RecipeApiTest.java).
+**Текущий код:** [RecipeRepository](src/main/java/ru/recipematcher/repository/RecipeRepository.java), [интеграционные тесты](src/test/java/ru/recipematcher/integration/RecipeApiTest.java).
 
 ### R03. Сервис объединяет координацию БД и несколько независимых правил
 
@@ -90,7 +90,7 @@ public class RecipeService {
 
 **Решение:** оставить координацию операций в сервисе; выделить `RecipeMatcher` для вычисления и ранжирования, `IngredientResolver` для разрешения идентификаторов и `RecipeMapper` для представления. Размер приложения не требует внедрения дополнительных архитектурных слоёв без конкретной обязанности.
 
-**Текущий код:** [RecipeService](src/main/java/ru/codeq/recipes/RecipeService.java), [RecipeMatcher](src/main/java/ru/codeq/recipes/RecipeMatcher.java), [IngredientResolver](src/main/java/ru/codeq/recipes/IngredientResolver.java), [RecipeMapper](src/main/java/ru/codeq/recipes/RecipeMapper.java).
+**Текущий код:** [RecipeService](src/main/java/ru/recipematcher/service/RecipeService.java), [RecipeMatcher](src/main/java/ru/recipematcher/service/RecipeMatcher.java), [IngredientResolver](src/main/java/ru/recipematcher/service/IngredientResolver.java), [RecipeMapper](src/main/java/ru/recipematcher/mapper/RecipeMapper.java).
 
 ### R06. Getter открывает изменяемую коллекцию JPA-сущности
 
@@ -106,7 +106,7 @@ public List<Ingredient> getIngredients() {
 
 **Решение:** возвращать неизменяемое представление, а входную коллекцию сначала копировать и только затем изменять внутреннюю. Проверить запрет внешней модификации, независимость от последующих изменений входного списка и замену состава аргументом, полученным из getter.
 
-**Текущий код:** [Recipe](src/main/java/ru/codeq/recipes/Recipe.java).
+**Текущий код:** [Recipe](src/main/java/ru/recipematcher/model/Recipe.java).
 
 ### R07. В исходном verify есть форматтер, но отсутствует линтер
 
@@ -144,7 +144,7 @@ matches.sort(
 
 **Решение:** разделить координацию, `matchRecipe`, `percentage` и именованный `compareMatches`. Сохранить сравнение точных дробей, сортировку названия без учёта регистра и последний tie-break по id. R03 относится к обязанностям классов, R04 — к структуре отдельной операции.
 
-**Текущий код:** [RecipeMatcher](src/main/java/ru/codeq/recipes/RecipeMatcher.java), [RecipeService](src/main/java/ru/codeq/recipes/RecipeService.java).
+**Текущий код:** [RecipeMatcher](src/main/java/ru/recipematcher/service/RecipeMatcher.java), [RecipeService](src/main/java/ru/recipematcher/service/RecipeService.java).
 
 ### R05. Порядок и преобразование ингредиентов повторяются
 
@@ -163,7 +163,7 @@ Comparator.comparing(Ingredient::getName, String.CASE_INSENSITIVE_ORDER)
 
 **Решение:** использовать единый компаратор и метод преобразования коллекции. Проверить, что полный состав и недостающие продукты сохраняют тот же порядок.
 
-**Текущий код:** [RecipeMapper](src/main/java/ru/codeq/recipes/RecipeMapper.java).
+**Текущий код:** [RecipeMapper](src/main/java/ru/recipematcher/mapper/RecipeMapper.java).
 
 ### R08. Единый формат API-ошибки не охватывает неверный тип path id
 
@@ -177,7 +177,7 @@ Advice исходной версии охватывает ошибки вали�
 
 **Решение:** добавлены явный обработчик неверного path id с HTTP 400 и контрактный API-тест. Тест прошёл; сценарий также проверен внешним запросом в [PostgreSQL API-прогоне](reports/final/postgres-smoke.json). Классификация исходной метрики не менялась задним числом.
 
-**Текущий код:** [ApiExceptionHandler](src/main/java/ru/codeq/recipes/ApiExceptionHandler.java), [RecipeApiTest](src/test/java/ru/codeq/recipes/RecipeApiTest.java).
+**Текущий код:** [ApiExceptionHandler](src/main/java/ru/recipematcher/exception/ApiExceptionHandler.java), [RecipeApiTest](src/test/java/ru/recipematcher/integration/RecipeApiTest.java).
 
 ### R09. H2-тесты не проверяют выбранный запуск на PostgreSQL
 
