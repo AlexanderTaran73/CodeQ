@@ -83,7 +83,7 @@ class RecipeMapperTest {
   }
 
   private static Recipe recipe(long id, String title) {
-    Recipe recipe = new Recipe(title, "Приготовьте блюдо.", 15, List.of());
+    Recipe recipe = new Recipe(title, "Приготовьте блюдо.", 15, List.of(ingredient(1, "Соль")));
     ReflectionTestUtils.setField(recipe, "id", id);
     return recipe;
   }

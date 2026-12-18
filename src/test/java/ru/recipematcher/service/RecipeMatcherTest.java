@@ -36,7 +36,7 @@ class RecipeMatcherTest {
   void noOverlapAndEmptyRecipeAreExcluded() {
     assertThat(
             matcher.match(
-                List.of(recipe(1, "Молоко", ingredient(2, "Молоко")), recipe(2, "Пустой")),
+                List.of(recipe(1, "Молоко", ingredient(2, "Молоко")), emptyLegacyRecipe()),
                 Set.of(1L)))
         .isEmpty();
   }
@@ -99,6 +99,12 @@ class RecipeMatcherTest {
     assertThatThrownBy(result::clear).isInstanceOf(UnsupportedOperationException.class);
     assertThatThrownBy(result.getFirst().missingIngredients()::clear)
         .isInstanceOf(UnsupportedOperationException.class);
+  }
+
+  private static Recipe emptyLegacyRecipe() {
+    Recipe recipe = recipe(2, "Пустой", ingredient(3, "Соль"));
+    ReflectionTestUtils.setField(recipe, "ingredients", new ArrayList<Ingredient>());
+    return recipe;
   }
 
   private static Ingredient ingredient(long id, String name) {
