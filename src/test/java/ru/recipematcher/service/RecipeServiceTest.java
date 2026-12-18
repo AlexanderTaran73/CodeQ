@@ -16,10 +16,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 import ru.recipematcher.dto.IngredientDto;
-import ru.recipematcher.dto.MatchDto;
 import ru.recipematcher.dto.RecipeDto;
 import ru.recipematcher.dto.RecipeRequest;
-import ru.recipematcher.dto.SearchRequest;
 import ru.recipematcher.exception.InvalidRequestException;
 import ru.recipematcher.exception.RecipeNotFoundException;
 import ru.recipematcher.mapper.RecipeMapper;
@@ -41,99 +39,10 @@ class RecipeServiceTest {
     ingredients = mock(IngredientRepository.class);
     recipes = mock(RecipeRepository.class);
     RecipeMapper mapper = new RecipeMapper();
-    service =
-        new RecipeService(
-            ingredients, recipes, new IngredientResolver(ingredients), mapper, new RecipeMatcher());
+    service = new RecipeService(recipes, new IngredientResolver(ingredients), mapper);
     egg = ingredient(1, "Яйцо");
     milk = ingredient(2, "Молоко");
     flour = ingredient(3, "Мука");
-  }
-
-  @Test
-  void emptyPantryDoesNotQueryDatabase() {
-    assertThat(service.search(new SearchRequest(List.of()))).isEmpty();
-    verifyNoInteractions(ingredients, recipes);
-  }
-
-  @Test
-  void fullMatchHasNoMissingIngredients() {
-    available(egg, milk);
-    when(recipes.findAll()).thenReturn(List.of(recipe(1, "Омлет", egg, milk)));
-    MatchDto result = service.search(new SearchRequest(List.of(1L, 2L))).getFirst();
-    assertThat(result.matchPercentage()).isEqualByComparingTo("100.0");
-    assertThat(result.matchedCount()).isEqualTo(2);
-    assertThat(result.totalCount()).isEqualTo(2);
-    assertThat(result.missingIngredients()).isEmpty();
-  }
-
-  @Test
-  void partialMatchRoundsForDisplayAndListsMissingProducts() {
-    available(egg);
-    when(recipes.findAll()).thenReturn(List.of(recipe(1, "Блины", egg, milk, flour)));
-    MatchDto result = service.search(new SearchRequest(List.of(1L))).getFirst();
-    assertThat(result.matchPercentage()).isEqualByComparingTo("33.3");
-    assertThat(result.missingIngredients())
-        .extracting(IngredientDto::name)
-        .containsExactly("Молоко", "Мука");
-  }
-
-  @Test
-  void repeatedPantryIdsDoNotIncreaseMatch() {
-    available(egg);
-    when(recipes.findAll()).thenReturn(List.of(recipe(1, "Омлет", egg, milk)));
-    MatchDto result = service.search(new SearchRequest(List.of(1L, 1L, 1L))).getFirst();
-    assertThat(result.matchPercentage()).isEqualByComparingTo("50.0");
-    assertThat(result.matchedCount()).isEqualTo(1);
-  }
-
-  @Test
-  void recipesWithoutMatchesAreExcluded() {
-    available(egg);
-    when(recipes.findAll()).thenReturn(List.of(recipe(1, "Каша", milk, flour)));
-    assertThat(service.search(new SearchRequest(List.of(1L)))).isEmpty();
-  }
-
-  @Test
-  void unknownPantryIngredientIsRejectedBeforeLoadingRecipes() {
-    when(ingredients.findAllById(any())).thenReturn(List.of());
-    assertThatThrownBy(() -> service.search(new SearchRequest(List.of(999L))))
-        .isInstanceOf(InvalidRequestException.class);
-    verifyNoInteractions(recipes);
-  }
-
-  @Test
-  void rankingUsesFractionThenTitleThenId() {
-    available(egg, milk);
-    when(recipes.findAll())
-        .thenReturn(
-            List.of(
-                recipe(5, "Яичный", egg, flour),
-                recipe(4, "Блины", egg, milk, flour),
-                recipe(3, "Омлет", egg),
-                recipe(2, "альфа", egg, flour),
-                recipe(1, "Альфа", egg, flour)));
-    assertThat(service.search(new SearchRequest(List.of(1L, 2L))))
-        .extracting(match -> match.recipe().id())
-        .containsExactly(3L, 4L, 1L, 2L, 5L);
-  }
-
-  @Test
-  void equalFractionsUseTitleRegardlessOfIngredientCount() {
-    available(egg, milk);
-    Ingredient salt = ingredient(4, "Соль");
-    when(recipes.findAll())
-        .thenReturn(List.of(recipe(1, "Б", egg, flour), recipe(2, "А", egg, milk, flour, salt)));
-    assertThat(service.search(new SearchRequest(List.of(1L, 2L))))
-        .extracting(match -> match.recipe().id())
-        .containsExactly(2L, 1L);
-  }
-
-  @Test
-  void listIngredientsHasStableAlphabeticalOrder() {
-    when(ingredients.findAll()).thenReturn(List.of(egg, flour, milk));
-    assertThat(service.listIngredients())
-        .extracting(IngredientDto::name)
-        .containsExactly("Молоко", "Мука", "Яйцо");
   }
 
   @Test
