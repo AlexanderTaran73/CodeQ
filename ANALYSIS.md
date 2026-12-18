@@ -1,6 +1,6 @@
 # Анализ качества кода
 
-Сравниваются исходный работающий MVP из [архива](snapshots/mvp-source.zip) и текущая версия после исправления R01 и рефакторинга. Источники чисел: [исходные метрики](reports/mvp/metrics.json), [итоговые метрики](reports/final/metrics.json), исходный [JaCoCo XML](reports/mvp/jacoco.xml) и результаты тестов. Замечания с исходными местами и решениями приведены в [REVIEW.md](REVIEW.md).
+Сравниваются исходный работающий MVP из [архива](snapshots/mvp-source.zip) и первая версия после исправления R01 и рефакторинга. Источники чисел: [исходные метрики](reports/mvp/metrics.json), [итоговые метрики](reports/final/metrics.json), исходный [JaCoCo XML](reports/mvp/jacoco.xml) и результаты тестов. Замечания с исходными местами и решениями приведены в [REVIEW.md](REVIEW.md).
 
 Полная локальная проверка `python scripts/verify.py` завершилась с кодом 0: 61 тест без падений, ошибок и пропусков, Checkstyle без ошибок, Spotless и проверка синтаксиса JavaScript прошли. Сохранён [quality.log](reports/final/quality.log). Сборка и запуск закреплённых образов Compose, 13 API-проверок настоящего PostgreSQL, HTTP-регрессия и сохранение записи после пересоздания контейнеров также прошли. [Облачный CI итогового кода](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) подтвердил успех обеих проверок. См. [реальные логи](reports/github/run.json).
 
@@ -8,7 +8,7 @@
 
 Измеряется production Java в `src/main/java`, пакет `ru.codeq.recipes` и подпакеты. Тесты, HTML/CSS/JavaScript и инструменты измерения не входят в Java SLOC и граф зависимостей. В общем покрытии и сложности DTO не исключались вручную.
 
-Использован один и тот же [scripts/metrics.py](scripts/metrics.py), SHA-256 в обоих JSON: `cc872863399abcceafe06c2dba474f43262a94be8e802344b272df0813ba80b0`. `jdeps --version` в обоих измерениях — `21.0.11`; проект компилируется для Java 21, Maven Wrapper фиксирует Maven, JaCoCo — `0.8.13` в обоих POM.
+Использован один и тот же [scripts/metrics.py](https://github.com/AlexanderTaran73/recipe-matcher/blob/6e0a286216e04ca086fc0d660732b7f9d9601a4d/scripts/metrics.py), SHA-256 в обоих JSON: `cc872863399abcceafe06c2dba474f43262a94be8e802344b272df0813ba80b0`. `jdeps --version` в обоих измерениях — `21.0.11`; проект компилируется для Java 21, Maven Wrapper фиксирует Maven, JaCoCo — `0.8.13` в обоих POM.
 
 | Показатель | Определение и ограничения |
 | --- | --- |
@@ -143,6 +143,36 @@ try {
 | Регрессия R01 | Внешний POST получил 201; удаление probe — 204 | [trim-regression.json](reports/final/trim-regression.json) |
 | Сохранение данных | Запись прочитана после `down` без `-v` и нового `up`; идентификаторы app и db изменились, содержимое сохранилось | [persistence.json](reports/final/persistence.json) |
 | Браузер на финальном PostgreSQL | 6/6 проверок прошли, `browserErrors` пуст; тестовая запись удалена | [UI JSON](reports/final/ui-smoke.json), [desktop](reports/final/ui-desktop.png), [mobile](reports/final/ui-mobile.png) |
-| Презентация | PDF, 5 страниц | [presentation.pdf](presentation.pdf), [проверка PDF](reports/final/defense-pdf-check.json) |
+| Презентация | PDF, 5 страниц | [presentation.pdf](presentation.pdf), [проверка PDF](reports/architecture/presentation-check.json) |
 
 Эти результаты подтверждают локальные проверки и контейнерный запуск. Отдельно проверен [облачный запуск GitHub Actions](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804). Исходная версия размещена в [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp), [история PR](https://github.com/AlexanderTaran73/recipe-matcher/pulls?q=is%3Apr+is%3Amerged); правила защиты main требуют успешных проверок. Ссылка на репозиторий предназначена для передачи преподавателю.
+
+
+## Повторное измерение после R11 и R12
+
+[Метрики текущей архитектуры](reports/architecture/metrics.json) получены после чистой сборки и 62 успешных тестов. Ранее приведённые таблицы и reports/final относятся к [первой версии рефакторинга](https://github.com/AlexanderTaran73/recipe-matcher/tree/6e0a286216e04ca086fc0d660732b7f9d9601a4d). В новом измерении область production Java переименована в ru.recipematcher и её подпакеты. Формулы JaCoCo и jdeps остались прежними, поэтому сравнение сохраняет смысл. Хеш скрипта изменился из-за нового имени пакета.
+
+| Метрика | MVP | Первая версия рефакторинга | Текущая версия |
+| --- | ---: | ---: | ---: |
+| Успешные тесты | 38 | 61 | 62 |
+| Приблизительный Java SLOC | 404 | 473 | 523 |
+| Максимальная CC обычного метода | 5 | 3 | 3 |
+| Внутренние направленные зависимости | 27 | 40 | 45 |
+| Общее покрытие строк | 95,57% | 95,76% | 95,95% |
+| Подтверждённые неустранённые дефекты | 1 | 0 | 0 |
+| Плотность дефектов на KLOC | 2,475 | 0 | 0 |
+| SQL-запросы каталога на H2 | 11 | 1 | 1 |
+
+Fan-out RecipeMatcher снизился с 5 до 4: исчезли зависимости от mapper и двух DTO, появились доменный результат и компаратор. Все четыре оставшиеся зависимости принадлежат model. Fan-out RecipeService сохранился на уровне 12. Общее число рёбер выросло на 5 из-за явного представления доменного результата и преобразования в DTO. Перенос пакетов сам по себе не уменьшает цикломатическую сложность.
+
+Покрытие строк RecipeService — 27/27, RecipeMatcher — 30/30, IngredientResolver — 15/15, RecipeMapper — 24/24. Известных воспроизводимых поведенческих дефектов в проверенных сценариях не осталось.
+
+Сохранены [JaCoCo XML](reports/architecture/jacoco.xml), [результаты тестов](reports/architecture/tests.json) и [выдержка журнала сборки](reports/architecture/quality.log). Проверка PostgreSQL и отчёты CI доступны в [PR #9, CI](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50244924031) и [PR #10, CI](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50245348096).
+
+### Проверка SOLID
+
+- SRP. Controller отвечает за HTTP и валидацию, service координирует транзакции, matcher вычисляет совпадения, mapper формирует представление. Устранён обнаруженный конфликт обязанностей R12.
+- OCP. Добавление нового правила ранжирования потребует изменения matcher. ТЗ предусматривает один фиксированный алгоритм, поэтому отдельная система стратегий пока не нужна.
+- LSP. Прикладной код не вводит иерархию взаимозаменяемых реализаций. Нарушений контракта подтипов не выявлено.
+- ISP. Репозитории представлены отдельными интерфейсами Spring Data, сервисы не требуют общих избыточных интерфейсов.
+- DIP. Service использует интерфейсы репозиториев и внедрение зависимостей через конструктор. Matcher зависит только от доменных типов, а не от репозитория и HTTP-представления.

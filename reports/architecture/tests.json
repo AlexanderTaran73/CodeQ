@@ -1,0 +1,319 @@
+{
+  "total": 62,
+  "passed": 62,
+  "original_scenarios_retained": 38,
+  "previous_scenarios_retained": 61,
+  "comparison": "Simple test class name and method name; one matcher test renamed after presentation ordering moved to mapper.",
+  "cases": [
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "createReadUpdateSearchAndDeleteWorkAgainstDatabase",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidRecipeInputIsRejected(String)[1]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidRecipeInputIsRejected(String)[2]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidRecipeInputIsRejected(String)[3]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidRecipeInputIsRejected(String)[4]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidRecipeInputIsRejected(String)[5]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidRecipeInputIsRejected(String)[6]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidRecipeInputIsRejected(String)[7]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidSearchIsRejected(String)[1]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidSearchIsRejected(String)[2]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidSearchIsRejected(String)[3]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidSearchIsRejected(String)[4]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidSearchIsRejected(String)[5]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidSearchIsRejected(String)[6]",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "emptySearchReturnsAnEmptyArray",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "missingUpdateAndDeleteReturnNotFound",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "seedCatalogContainsUsableRecipesAndIngredients",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "overlongNormalizedTextIsRejected",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "webInterfaceAndHealthAreServed",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "validatesLengthAfterRemovingOuterWhitespace",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "duplicateAndUnknownIngredientsAreRejected",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeApiTest",
+      "name": "invalidPathVariableUsesTheApiErrorContract",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.integration.RecipeFetchPlanTest",
+      "name": "catalogLoadsRecipesAndIngredientsInOneQuery",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.mapper.RecipeMapperTest",
+      "name": "matchMappingSortsMissingIngredients",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.mapper.RecipeMapperTest",
+      "name": "recipeOrderUsesSameTitleComparatorAsMatching",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.mapper.RecipeMapperTest",
+      "name": "emptyCollectionsMapToEmptyCollections",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.mapper.RecipeMapperTest",
+      "name": "ingredientOrderUsesCaseInsensitiveNameThenIdentifier",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.mapper.RecipeMapperTest",
+      "name": "mapsAllRecipeFieldsWithoutReorderingEntityCollection",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.model.RecipeTest",
+      "name": "ingredientsCannotBeChangedThroughTheGetter",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.model.RecipeTest",
+      "name": "updatingWithItsOwnIngredientsPreservesThem",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.IngredientResolverTest",
+      "name": "pantryDuplicatesAreDeduplicatedBeforeValidation",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.IngredientResolverTest",
+      "name": "emptyPantryDoesNotAccessDatabase",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.IngredientResolverTest",
+      "name": "unknownPantryIngredientsUsePantryErrorMessage",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.IngredientResolverTest",
+      "name": "knownRecipeIngredientsAreResolvedOnce",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.IngredientResolverTest",
+      "name": "duplicateRecipeIngredientsAreRejectedBeforeDatabaseAccess",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.IngredientResolverTest",
+      "name": "partiallyUnknownRecipeIngredientsAreRejected",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeMatcherTest",
+      "name": "rankingUsesFractionThenCaseInsensitiveTitleThenId",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeMatcherTest",
+      "name": "equalFractionsUseRecipeTitleInsteadOfMatchedCount",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeMatcherTest",
+      "name": "fullMatchHasAllIngredientsAndNoMissingProducts",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeMatcherTest",
+      "name": "emptyPantryAndRecipesProduceNoMatches",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeMatcherTest",
+      "name": "partialMatchUsesHalfUpRoundingAndIdentifiesMissingIngredients",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeMatcherTest",
+      "name": "noOverlapAndEmptyRecipeAreExcluded",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeMatcherTest",
+      "name": "resultIsReadOnlyAndInputOrderIsUnchanged",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "recipesWithoutMatchesAreExcluded",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "deleteMissingRecipeDoesNotWrite",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "unknownPantryIngredientIsRejectedBeforeLoadingRecipes",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "rankingUsesFractionThenTitleThenId",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "duplicateRecipeIngredientsAreRejected",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "listIngredientsHasStableAlphabeticalOrder",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "emptyPantryDoesNotQueryDatabase",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "failedUpdateDoesNotMutateRecipe",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "unknownRecipeIngredientsAreRejected",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "recipeListAndItsIngredientsHaveStableOrder",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "missingRecipeIsReported",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "deleteRemovesOnlyFoundRecipe",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "updateChangesExistingRecipe",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "createTrimsTextAndPersistsRecipe",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "equalFractionsUseTitleRegardlessOfIngredientCount",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "repeatedPantryIdsDoNotIncreaseMatch",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "fullMatchHasNoMissingIngredients",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "partialMatchRoundsForDisplayAndListsMissingProducts",
+      "status": "passed"
+    },
+    {
+      "class": "ru.recipematcher.service.RecipeServiceTest",
+      "name": "getRecipeMapsAllFields",
+      "status": "passed"
+    }
+  ]
+}
