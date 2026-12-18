@@ -1,0 +1,12 @@
+
+> recipe-matcher@1.0.0 lint
+> eslint src/main/resources/static/app.js scripts/ui-smoke.mjs
+
+
+> recipe-matcher@1.0.0 format:check
+> prettier --check src/main/resources/static/app.js src/main/resources/static/index.html src/main/resources/static/styles.css scripts/ui-smoke.mjs
+
+Checking formatting...
+All matched files use Prettier code style!
+
+Both commands exited with code 0.

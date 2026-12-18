@@ -1,0 +1,77 @@
+{
+  "base_url": "http://127.0.0.1:8080",
+  "checked_at_utc": "2026-12-18T07:59:19.604663+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "name": "health",
+      "passed": true
+    },
+    {
+      "name": "ingredient migrations and seed",
+      "passed": true
+    },
+    {
+      "name": "recipe migrations and seed",
+      "passed": true
+    },
+    {
+      "name": "create Smoke ZZ full",
+      "passed": true
+    },
+    {
+      "name": "create Smoke AA partial",
+      "passed": true
+    },
+    {
+      "name": "exact ranking and duplicate pantry ids",
+      "passed": true
+    },
+    {
+      "name": "missing ingredients",
+      "passed": true
+    },
+    {
+      "name": "empty search",
+      "passed": true
+    },
+    {
+      "name": "unknown ingredient rejected",
+      "passed": true
+    },
+    {
+      "name": "fractional ingredient rejected",
+      "passed": true
+    },
+    {
+      "name": "string ingredient rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid path id rejected",
+      "passed": true
+    },
+    {
+      "name": "update",
+      "passed": true
+    },
+    {
+      "name": "read persisted change",
+      "passed": true
+    },
+    {
+      "name": "invalid update rejected",
+      "passed": true
+    },
+    {
+      "name": "committed recipe unchanged after rejection",
+      "passed": true
+    },
+    {
+      "name": "cleanup created recipes",
+      "passed": true
+    }
+  ],
+  "failure": null,
+  "cleanup_failures": []
+}

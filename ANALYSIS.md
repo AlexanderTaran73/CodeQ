@@ -1,5 +1,7 @@
 # Анализ качества кода
 
+Актуальное сравнение и выводы приведены в [итоговом разделе](#итог-после-повторного-ревью). Предыдущие измерения относятся к сохранённым этапам проекта.
+
 Сравниваются исходный работающий MVP из [архива](snapshots/mvp-source.zip) и первая версия после исправления R01 и рефакторинга. Источники чисел: [исходные метрики](reports/mvp/metrics.json), [итоговые метрики](reports/final/metrics.json), исходный [JaCoCo XML](reports/mvp/jacoco.xml) и результаты тестов. Замечания с исходными местами и решениями приведены в [REVIEW.md](REVIEW.md).
 
 Полная локальная проверка `python scripts/verify.py` завершилась с кодом 0: 61 тест без падений, ошибок и пропусков, Checkstyle без ошибок, Spotless и проверка синтаксиса JavaScript прошли. Сохранён [quality.log](reports/final/quality.log). Сборка и запуск закреплённых образов Compose, 13 API-проверок настоящего PostgreSQL, HTTP-регрессия и сохранение записи после пересоздания контейнеров также прошли. [Облачный CI итогового кода](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) подтвердил успех обеих проверок. См. [реальные логи](reports/github/run.json).
@@ -143,7 +145,7 @@ try {
 | Регрессия R01 | Внешний POST получил 201; удаление probe — 204 | [trim-regression.json](reports/final/trim-regression.json) |
 | Сохранение данных | Запись прочитана после `down` без `-v` и нового `up`; идентификаторы app и db изменились, содержимое сохранилось | [persistence.json](reports/final/persistence.json) |
 | Браузер на финальном PostgreSQL | 6/6 проверок прошли, `browserErrors` пуст; тестовая запись удалена | [UI JSON](reports/final/ui-smoke.json), [desktop](reports/final/ui-desktop.png), [mobile](reports/final/ui-mobile.png) |
-| Презентация | PDF, 5 страниц | [presentation.pdf](presentation.pdf), [проверка PDF](reports/architecture/presentation-check.json) |
+| Презентация | PDF, 5 страниц | [presentation.pdf](presentation.pdf), [проверка PDF](reports/review/presentation-check.json) |
 
 Эти результаты подтверждают локальные проверки и контейнерный запуск. Отдельно проверен [облачный запуск GitHub Actions](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804). Исходная версия размещена в [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp), [история PR](https://github.com/AlexanderTaran73/recipe-matcher/pulls?q=is%3Apr+is%3Amerged); правила защиты main требуют успешных проверок. Ссылка на репозиторий предназначена для передачи преподавателю.
 
@@ -176,3 +178,26 @@ Fan-out RecipeMatcher снизился с 5 до 4: исчезли зависи�
 - LSP. Прикладной код не вводит иерархию взаимозаменяемых реализаций. Нарушений контракта подтипов не выявлено.
 - ISP. Репозитории представлены отдельными интерфейсами Spring Data, сервисы не требуют общих избыточных интерфейсов.
 - DIP. Service использует интерфейсы репозиториев и внедрение зависимостей через конструктор. Matcher зависит только от доменных типов, а не от репозитория и HTTP-представления.
+
+## Итог после повторного ревью
+
+| Метрика | MVP | До повторного ревью | После R13–R19 |
+| --- | ---: | ---: | ---: |
+| Успешные тесты | 38 | 62 | 72 |
+| Java SLOC | 404 | 523 | 652 |
+| Максимальная CC обычного метода | 5 | 3 | 8 |
+| Средняя CC обычного метода | 1,231 | 1,196 | 1,420 |
+| Внутренние направленные зависимости | 27 | 45 | 51 |
+| Fan-out RecipeService | 11 | 12 | 7 |
+| Общее покрытие строк Java | 95,57% | 95,95% | 95,79% |
+| SQL-запросы каталога на H2 | 11 | 1 | 1 |
+| Выявленные неустранённые дефекты backend на момент измерения | 1 | 1 | 0 |
+| Плотность дефектов backend на KLOC | 2,475 | 1,912 | 0 |
+
+R13 подтверждён повторным ревью текущего API. R14 относится к JavaScript и учитывается отдельно от плотности дефектов backend с знаменателем Java SLOC. В предыдущем отчёте количество известных дефектов составляло 0 на дату предыдущей проверки; повторное ревью обнаружило дополнительные дефекты. Методика плотности основана на подтверждённых дефектах, а не на количестве замечаний или статических предупреждений.
+
+Максимальная CC выросла из-за проверок инвариантов Recipe.validateIngredients (8 при пороге Checkstyle 10). Это отдельная проверка состава, не усложнение ранжирования. Fan-out RecipeService уменьшился с 12 до 7 после выделения IngredientService (3) и RecipeSearchService (5); RecipeMatcher сохраняет fan-out 4. Общее число рёбер выросло вследствие появления явных границ use case. Все шесть компонентов сервиса, resolver, matcher и mapper покрыты по строкам на 100%; Recipe — 36/38 (94,74%). Анализ отражает рост объёма проверок, уменьшение зависимостей центрального сервиса и увеличение сложности в доменной валидации.
+
+Сценарии исходного MVP сохранены, тесты каталога и поиска перенесены в соответствующие тестовые классы, параметризованные проверки дополнены. Тест пустого исторического рецепта оставлен как защитный сценарий matcher с имитацией некорректной записи.
+
+[Метрики](reports/review/metrics.json), [JaCoCo](reports/review/jacoco.xml), [72 теста](reports/review/tests.json), [журнал](reports/review/quality.log), [17 проверок PostgreSQL](reports/review/postgres-smoke.json), [7 браузерных сценариев](reports/review/ui-smoke.json). CI: [PR #12](https://github.com/AlexanderTaran73/recipe-matcher/pull/12), [PR #13](https://github.com/AlexanderTaran73/recipe-matcher/pull/13), [PR #14](https://github.com/AlexanderTaran73/recipe-matcher/pull/14). ESLint и Prettier входят в единый gate; браузер проверяется на реальном PostgreSQL.

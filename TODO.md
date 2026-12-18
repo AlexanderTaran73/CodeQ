@@ -17,7 +17,7 @@
 | P2 | R12: отделение расчёта от представления | Matcher возвращает доменный результат и не зависит от DTO или mapper | Выполнено, [PR #10](https://github.com/AlexanderTaran73/recipe-matcher/pull/10); 62 теста |
 | P3 | R10: зафиксировать проверенное окружение Docker | Dockerfile и Compose используют закреплённые digest; повторная сборка и проверка подтверждены манифестом `reports/final/docker-images.json` | Выполнено; три ссылки закреплены, сборка/Compose прошли, манифест сохранён |
 
-Свидетельства: [quality.log](reports/final/quality.log), [PostgreSQL API](reports/final/postgres-smoke.json), [регрессия нормализации](reports/final/trim-regression.json), [сохранение данных](reports/final/persistence.json), [Compose](reports/final/compose.log), [манифест образов](reports/final/docker-images.json). На финальном PostgreSQL также прошли [6 браузерных проверок](reports/final/ui-smoke.json), `browserErrors` пуст. [Презентация PDF](presentation.pdf) содержит 5 страниц, [проверка PDF](reports/architecture/presentation-check.json) сохранена.
+Свидетельства: [quality.log](reports/final/quality.log), [PostgreSQL API](reports/final/postgres-smoke.json), [регрессия нормализации](reports/final/trim-regression.json), [сохранение данных](reports/final/persistence.json), [Compose](reports/final/compose.log), [манифест образов](reports/final/docker-images.json). На финальном PostgreSQL также прошли [6 браузерных проверок](reports/final/ui-smoke.json), `browserErrors` пуст. [Презентация PDF](presentation.pdf) содержит 5 страниц, [проверка PDF](reports/review/presentation-check.json) сохранена.
 
 Gate покрытия относится к ключевым компонентам `*Service`, `*Matcher`, `*Resolver` и `*Mapper`. Скрипт метрик отдельно сообщает исторически заданный срез `*Service`/`*Matcher`; показатели resolver/mapper доступны в полном списке классов JaCoCo. Эти области не подменяют друг друга.
 
@@ -43,3 +43,16 @@ Gate покрытия относится к ключевым компонент�
 При обновлении образов нужно сохранить старые и новые ссылки, выполнить `verify` и проверку Compose, затем обновить журнал окружения. Автоматическое обновление digest и публикация образов сейчас не настраиваются.
 
 Технический долг фиксирует границы и условия дальнейшей работы. Подтверждённые дефекты, замечания сопровождения и дополнительные функции учитываются раздельно; наличие десяти review-замечаний не означает десять дефектов.
+
+
+## Повторное ревью
+
+| Приоритет | Замечание | Статус |
+| --- | --- | --- |
+| P1 | R13: Строгий контракт API | Выполнено, [PR #12](https://github.com/AlexanderTaran73/recipe-matcher/pull/12) |
+| P1 | R14: Актуальность состояния UI | Выполнено, [PR #12](https://github.com/AlexanderTaran73/recipe-matcher/pull/12) |
+| P2 | R15: Связность use case | Выполнено, [PR #13](https://github.com/AlexanderTaran73/recipe-matcher/pull/13) |
+| P2 | R16: Инварианты модели | Выполнено, [PR #13](https://github.com/AlexanderTaran73/recipe-matcher/pull/13) |
+| P2 | R17: Транзакционные границы тестов | Выполнено, [PR #14](https://github.com/AlexanderTaran73/recipe-matcher/pull/14) |
+| P2 | R18: Автоматическое качество frontend | Выполнено, [PR #14](https://github.com/AlexanderTaran73/recipe-matcher/pull/14) |
+| P3 | R19: Актуальность отчётов | Выполнено, [PR #15](https://github.com/AlexanderTaran73/recipe-matcher/pull/15) |

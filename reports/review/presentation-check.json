@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-12-18T08:01:50.072659+00:00",
+  "pdf": "presentation.pdf",
+  "page_count": 5,
+  "source_sha256": "8ad00739d3d8f6a71341e52489aa92edce9861a05df2a4f78c529fe2c5365c6b",
+  "pdf_sha256": "3965799dd5bf023c76b954dc1100063fa19501965fea0525dc8c2f74137645cf",
+  "renderer": "PyMuPDF",
+  "all_slide_footnotes_present": true,
+  "pages": [
+    {
+      "page": 1,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 551,
+      "footnote_present": true
+    },
+    {
+      "page": 2,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 583,
+      "footnote_present": true
+    },
+    {
+      "page": 3,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 647,
+      "footnote_present": true
+    },
+    {
+      "page": 4,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 632,
+      "footnote_present": true
+    },
+    {
+      "page": 5,
+      "width_pt": 841.9199829101562,
+      "height_pt": 594.9599609375,
+      "text_characters": 642,
+      "footnote_present": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "baseUrl": "http://127.0.0.1:8080",
+  "startedAt": "2026-12-18T07:59:19.698Z",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "initial catalog and empty search",
+      "status": "passed",
+      "durationMs": 252,
+      "ingredientCount": 24,
+      "recipeCount": 10
+    },
+    {
+      "name": "ingredient filter and search",
+      "status": "passed",
+      "durationMs": 318,
+      "selectedIngredient": "Банан",
+      "matchCount": 1,
+      "screenshot": "ui-desktop.png"
+    },
+    {
+      "name": "search opens a recipe absent from the cached catalog",
+      "status": "passed",
+      "durationMs": 274,
+      "freshDetails": true
+    },
+    {
+      "name": "create and read recipe with safe text rendering",
+      "status": "passed",
+      "durationMs": 280,
+      "createdRecipeId": 26,
+      "persistedRead": true,
+      "escapedHtml": true
+    },
+    {
+      "name": "edit recipe",
+      "status": "passed",
+      "durationMs": 131,
+      "persistedUpdate": true
+    },
+    {
+      "name": "delete recipe and confirm",
+      "status": "passed",
+      "durationMs": 146,
+      "originalCatalogCountRestored": true
+    },
+    {
+      "name": "mobile layout and selection reset",
+      "status": "passed",
+      "durationMs": 101,
+      "width": 390,
+      "screenshot": "ui-mobile.png",
+      "horizontalOverflow": false
+    }
+  ],
+  "browserErrors": [],
+  "finishedAt": "2026-12-18T07:59:21.962Z"
+}

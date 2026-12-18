@@ -4,11 +4,11 @@
 
 Java 21 · Spring Boot · Maven · PostgreSQL · Flyway · HTML/CSS/JavaScript. Приложение и API работают на одном адресе. В демонстрационной БД 24 ингредиента и 10 рецептов.
 
-Текущая версия: 62 теста без ошибок, 100% покрытия строк четырёх проверяемых компонентов, Checkstyle и форматирование пройдены. [Метрики](reports/architecture/metrics.json), [тесты](reports/architecture/tests.json), [журнал](reports/architecture/quality.log). Проверки PostgreSQL и CI доступны в [PR #9](https://github.com/AlexanderTaran73/recipe-matcher/pull/9) и [PR #10](https://github.com/AlexanderTaran73/recipe-matcher/pull/10). Для предыдущей версии сохранены [6 браузерных сценариев](reports/final/ui-smoke.json) и [проверка сохранности данных](reports/final/persistence.json).
+Текущая версия: 72 теста без ошибок, 100% покрытия строк шести проверяемых компонентов, 95,79% строк Java. Checkstyle, Spotless, ESLint и Prettier пройдены. [Метрики](reports/review/metrics.json), [тесты](reports/review/tests.json), [PostgreSQL — 17 проверок](reports/review/postgres-smoke.json), [браузер — 7 проверок](reports/review/ui-smoke.json).
 
 ## Архитектура
 
-Пакеты Java разделены по ответственности: controller, service, repository, model, dto, mapper и exception. RecipeMatcher вычисляет совпадения на доменной модели, RecipeMapper формирует ответы API, RecipeService координирует транзакции.
+Пакеты Java разделены по ответственности: controller, service, repository, model, dto, mapper и exception. RecipeMatcher вычисляет совпадения на доменной модели, RecipeMapper формирует ответы API, RecipeService отвечает за CRUD, IngredientService — за каталог ингредиентов, RecipeSearchService — за поиск. Контроллеры разделены по соответствующим сценариям.
 
 ## Запуск
 
@@ -33,7 +33,9 @@ docker compose up --build -d
 ```powershell
 .\mvnw.cmd -B -ntp verify
 python scripts/metrics.py --label final --output reports/local/metrics.json --confirmed-defects 0
-node --check src/main/resources/static/app.js
+npm ci
+npm run lint
+npm run format:check
 ```
 
 Отчёт покрытия: `target/site/jacoco/index.html`. JaCoCo проверяет минимум 60% строк каждой компоненты `*Service`/`*Matcher`/`*Resolver`/`*Mapper`. Checkstyle проверяет Java-код, Spotless — форматирование; обе проверки входят в `verify`. Исправить форматирование: `.\mvnw.cmd spotless:apply`. Python нужен для вспомогательных скриптов, Node 24 — для ESLint, Prettier и браузерного smoke. Перед первой проверкой выполните `npm ci`. Исправление форматирования frontend: `npm run format`.
@@ -72,7 +74,7 @@ curl -H "Content-Type: application/json" -d '{"ingredientIds":[1,2,3]}' http://l
 ## Отчёты и защита
 
 - [Метрики и методика измерения](ANALYSIS.md).
-- [Code review: 12 замечаний](REVIEW.md).
+- [Code review: 19 замечаний](REVIEW.md).
 - [Рефакторинг и отдельные исправления](REFACTORING.md).
 - [Приоритетный бэклог и оставшиеся шаги сдачи](TODO.md).
 - [Презентация к защите: 5 слайдов в PDF](presentation.pdf).

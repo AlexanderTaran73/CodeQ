@@ -1,0 +1,2379 @@
+{
+  "format_version": 1,
+  "label": "final",
+  "methodology": {
+    "production_scope": "ru.recipematcher and subpackages; tests and measurement scripts excluded",
+    "complexity": "JaCoCo bytecode COMPLEXITY: covered + missed per concrete method; exception handlers do not add branches",
+    "ordinary_methods": "All JaCoCo-reported production methods except <init> and <clinit>; DTOs are not manually excluded",
+    "business_scope": "Production classes whose outer simple name ends with Service or Matcher; nested classes included",
+    "coverage": "Overall counters are summed at package level; business counters are summed at class level and may double-count shared source lines of nested classes",
+    "coupling": "Unique directed references between compiled production classes from jdeps; self references excluded, nested classes are separate nodes",
+    "coupling_limitations": "Static bytecode dependencies only; external libraries excluded from the metric; runtime reflection/DI behavior and cohesion are not measured",
+    "source_size": "Approximate physical nonblank Java code lines after string-aware comment removal; Unicode-escape preprocessing is not emulated; nonblank text-block lines count",
+    "defects": "Caller-supplied count of unresolved confirmed behavioral defects at this version; justify in REVIEW.md; lint and maintainability findings are not automatically defects",
+    "comparison": "Use identical JDK/compiler/JaCoCo/script versions and test scenarios; run a fresh build before each measurement; report added tests and behavior-changing bug fixes separately",
+    "sources": {
+      "jacoco_counters": "https://www.jacoco.org/jacoco/trunk/doc/counters.html",
+      "jacoco_xml_format": "https://github.com/jacoco/jacoco/blob/master/org.jacoco.report/src/org/jacoco/report/xml/report.dtd",
+      "jdeps": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/jdeps.html"
+    }
+  },
+  "inputs": {
+    "jacoco_xml": "target/site/jacoco/jacoco.xml",
+    "jacoco_xml_sha256": "2b1b84d8ca0a77a47af7d616c34d08509594c6b7a1b78eff7b8634e665a494cf",
+    "classes_root": "target/classes",
+    "compiled_classes_manifest_sha256": "a471d7d7a47990849620f835c9e46148309930a98462353576154e61ba9d495a",
+    "sources_root": "src/main/java",
+    "metrics_script_sha256": "f8b95d1690f3c05d9c1a64d95b6b208978fa8a2037e25bb6f959a14773218622"
+  },
+  "source_size": {
+    "source_file_count": 24,
+    "physical_lines": 760,
+    "approximate_sloc": 652,
+    "source_manifest_sha256": "9f19883eec44e4001b9ec34ce87219c01581e2ea25b4c41d0b0cc9a6ab1e4a43",
+    "files": [
+      {
+        "file": "ru/recipematcher/controller/IngredientController.java",
+        "physical_lines": 23,
+        "approximate_sloc": 19,
+        "sha256": "591b6ebe321a02ea66599adb18f2b7c761107639f9d4243f3004bbf5e84285a3"
+      },
+      {
+        "file": "ru/recipematcher/controller/RecipeController.java",
+        "physical_lines": 58,
+        "approximate_sloc": 50,
+        "sha256": "779ad5e58dd7d7a4fa944e0569c8d31f042937e89705d9bceac665da1b0047d7"
+      },
+      {
+        "file": "ru/recipematcher/controller/RecipeSearchController.java",
+        "physical_lines": 26,
+        "approximate_sloc": 22,
+        "sha256": "af4ffc4acf537d0a76e1527d082da1aaef516092d60e9db91a356f5703f9bc49"
+      },
+      {
+        "file": "ru/recipematcher/dto/IngredientDto.java",
+        "physical_lines": 3,
+        "approximate_sloc": 2,
+        "sha256": "61bf64ebc58355e7bd3f81330bcccc156473f499b472f3a730b49b02ba7afb8f"
+      },
+      {
+        "file": "ru/recipematcher/dto/MatchDto.java",
+        "physical_lines": 11,
+        "approximate_sloc": 9,
+        "sha256": "37dd4afb81f110f758304407d3c07e35ef19f1659b6fea1252e6913edc20c020"
+      },
+      {
+        "file": "ru/recipematcher/dto/RecipeDto.java",
+        "physical_lines": 10,
+        "approximate_sloc": 8,
+        "sha256": "1339b37ea207dee097ff25664e89101b859edba1135eb9d80f9a59f0d0347de4"
+      },
+      {
+        "file": "ru/recipematcher/dto/RecipeRequest.java",
+        "physical_lines": 33,
+        "approximate_sloc": 31,
+        "sha256": "63651af2e22353097879d0158b4f4b06f1bb09b68054ce55f8ca96b08dc8b701"
+      },
+      {
+        "file": "ru/recipematcher/dto/SearchRequest.java",
+        "physical_lines": 14,
+        "approximate_sloc": 12,
+        "sha256": "575d4ea584dca6d2c643abcdbb3f137c9e6afd4db5b93faa90770d479be63277"
+      },
+      {
+        "file": "ru/recipematcher/exception/ApiExceptionHandler.java",
+        "physical_lines": 87,
+        "approximate_sloc": 75,
+        "sha256": "9c088ddf4e1675d5f0651be2f62f65bbc44b239f6c7cddc7f2aaec1b19a9915c"
+      },
+      {
+        "file": "ru/recipematcher/exception/InvalidRequestException.java",
+        "physical_lines": 7,
+        "approximate_sloc": 6,
+        "sha256": "52700fc4d7989a951827c7efa0d8ff17058939ca266d2636b8c66fc29a9a604a"
+      },
+      {
+        "file": "ru/recipematcher/exception/RecipeNotFoundException.java",
+        "physical_lines": 7,
+        "approximate_sloc": 6,
+        "sha256": "ce6a4a329d951354bdc9851c30157ef446dc310aed31b34992599583eb532b93"
+      },
+      {
+        "file": "ru/recipematcher/mapper/RecipeMapper.java",
+        "physical_lines": 53,
+        "approximate_sloc": 47,
+        "sha256": "5cba53de2eb3118b88e29029029fa7f2a823b3954b7818be7dd4fe5c8bedeab0"
+      },
+      {
+        "file": "ru/recipematcher/model/Ingredient.java",
+        "physical_lines": 33,
+        "approximate_sloc": 26,
+        "sha256": "d01b1bbd2e92af7bcb46f8228446a4e734112abced07cede394f4e926b7dee17"
+      },
+      {
+        "file": "ru/recipematcher/model/Recipe.java",
+        "physical_lines": 111,
+        "approximate_sloc": 95,
+        "sha256": "8027740187338c84c90f5a4d7020ed4361a7d404409cc2f19091a16c1ba90115"
+      },
+      {
+        "file": "ru/recipematcher/model/RecipeMatch.java",
+        "physical_lines": 16,
+        "approximate_sloc": 13,
+        "sha256": "b0498539a3eb6081bf3a53abd5132051704088f545c9790fba22d809ec807a1b"
+      },
+      {
+        "file": "ru/recipematcher/model/RecipeOrder.java",
+        "physical_lines": 11,
+        "approximate_sloc": 8,
+        "sha256": "73943f5e1d7cdb86fb5d0b078590cece90456e8f2cd7d1f61ef24e783adef8cf"
+      },
+      {
+        "file": "ru/recipematcher/RecipeApplication.java",
+        "physical_lines": 11,
+        "approximate_sloc": 9,
+        "sha256": "365431ba45513e019e9f0a0b8ed08bdcbcf174a9215ba31aa5000e4220ada2fd"
+      },
+      {
+        "file": "ru/recipematcher/repository/IngredientRepository.java",
+        "physical_lines": 6,
+        "approximate_sloc": 4,
+        "sha256": "35e92ef1152c5f3d2b1996b4d6066c89d2ad8cf7905c036f87bc32559af10df9"
+      },
+      {
+        "file": "ru/recipematcher/repository/RecipeRepository.java",
+        "physical_lines": 17,
+        "approximate_sloc": 14,
+        "sha256": "8a3882d940544e61fd6b60c0b65b138f3d4bda2f95e9c94a653e5f4dba56d43c"
+      },
+      {
+        "file": "ru/recipematcher/service/IngredientResolver.java",
+        "physical_lines": 42,
+        "approximate_sloc": 36,
+        "sha256": "b4b1772c5e68fb86de87239239230e90be0d8d0cefce8581ea01728d04c81f8f"
+      },
+      {
+        "file": "ru/recipematcher/service/IngredientService.java",
+        "physical_lines": 24,
+        "approximate_sloc": 20,
+        "sha256": "bdc5be606453839fb7bf8c0b57b736e5923112a0eef7c92866757b6f31efde52"
+      },
+      {
+        "file": "ru/recipematcher/service/RecipeMatcher.java",
+        "physical_lines": 56,
+        "approximate_sloc": 52,
+        "sha256": "fd7b52a9a9923a8f44775c4501ab90a455c1ba98d18a1786a7dc83781bc5b2a3"
+      },
+      {
+        "file": "ru/recipematcher/service/RecipeSearchService.java",
+        "physical_lines": 37,
+        "approximate_sloc": 33,
+        "sha256": "9e8de13b55a9fe4069f472ef7f8d0862cce2d2537ddef767c4b629242a63a60b"
+      },
+      {
+        "file": "ru/recipematcher/service/RecipeService.java",
+        "physical_lines": 64,
+        "approximate_sloc": 55,
+        "sha256": "4623b44150e9bb71e81572b1979abffb45813c0393c00109944f13581ffb5cc9"
+      }
+    ]
+  },
+  "jacoco": {
+    "coverage": {
+      "INSTRUCTION": {
+        "covered": 868,
+        "missed": 37,
+        "total": 905,
+        "covered_ratio": 0.959116
+      },
+      "BRANCH": {
+        "covered": 40,
+        "missed": 6,
+        "total": 46,
+        "covered_ratio": 0.869565
+      },
+      "LINE": {
+        "covered": 205,
+        "missed": 9,
+        "total": 214,
+        "covered_ratio": 0.957944
+      },
+      "COMPLEXITY": {
+        "covered": 91,
+        "missed": 9,
+        "total": 100,
+        "covered_ratio": 0.91
+      },
+      "METHOD": {
+        "covered": 74,
+        "missed": 3,
+        "total": 77,
+        "covered_ratio": 0.961039
+      },
+      "CLASS": {
+        "covered": 23,
+        "missed": 0,
+        "total": 23,
+        "covered_ratio": 1.0
+      }
+    },
+    "complexity_all_methods": {
+      "method_count": 77,
+      "sum": 100,
+      "mean": 1.298701,
+      "median": 1,
+      "max": 8
+    },
+    "complexity_ordinary_methods": {
+      "method_count": 50,
+      "sum": 71,
+      "mean": 1.42,
+      "median": 1.0,
+      "max": 8
+    },
+    "business": {
+      "class_names": [
+        "ru.recipematcher.service.IngredientService",
+        "ru.recipematcher.service.RecipeMatcher",
+        "ru.recipematcher.service.RecipeSearchService",
+        "ru.recipematcher.service.RecipeService"
+      ],
+      "coverage_sum_of_class_counters": {
+        "INSTRUCTION": {
+          "covered": 277,
+          "missed": 0,
+          "total": 277,
+          "covered_ratio": 1.0
+        },
+        "BRANCH": {
+          "covered": 12,
+          "missed": 0,
+          "total": 12,
+          "covered_ratio": 1.0
+        },
+        "LINE": {
+          "covered": 65,
+          "missed": 0,
+          "total": 65,
+          "covered_ratio": 1.0
+        },
+        "COMPLEXITY": {
+          "covered": 23,
+          "missed": 0,
+          "total": 23,
+          "covered_ratio": 1.0
+        },
+        "METHOD": {
+          "covered": 17,
+          "missed": 0,
+          "total": 17,
+          "covered_ratio": 1.0
+        },
+        "CLASS": {
+          "covered": 4,
+          "missed": 0,
+          "total": 4,
+          "covered_ratio": 1.0
+        }
+      },
+      "complexity_ordinary_methods": {
+        "method_count": 13,
+        "sum": 19,
+        "mean": 1.461538,
+        "median": 1,
+        "max": 3
+      }
+    },
+    "classes": [
+      {
+        "class": "ru.recipematcher.RecipeApplication",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 3,
+            "missed": 5,
+            "total": 8,
+            "covered_ratio": 0.375
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 1,
+            "missed": 2,
+            "total": 3,
+            "covered_ratio": 0.333333
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 1,
+            "total": 2,
+            "covered_ratio": 0.5
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 1,
+            "total": 2,
+            "covered_ratio": 0.5
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "()V",
+            "source_line": 7,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "main",
+            "descriptor": "([Ljava/lang/String;)V",
+            "source_line": 9,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.controller.IngredientController",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 10,
+            "missed": 0,
+            "total": 10,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 4,
+            "missed": 0,
+            "total": 4,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Lru/recipematcher/service/IngredientService;)V",
+            "source_line": 15,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "ingredients",
+            "descriptor": "()Ljava/util/List;",
+            "source_line": 21,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.controller.RecipeController",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 41,
+            "missed": 0,
+            "total": 41,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 10,
+            "missed": 0,
+            "total": 10,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 6,
+            "missed": 0,
+            "total": 6,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 6,
+            "missed": 0,
+            "total": 6,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Lru/recipematcher/service/RecipeService;)V",
+            "source_line": 27,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "create",
+            "descriptor": "(Lru/recipematcher/dto/RecipeRequest;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 43,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "delete",
+            "descriptor": "(J)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 55,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "recipe",
+            "descriptor": "(J)Lru/recipematcher/dto/RecipeDto;",
+            "source_line": 38,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "recipes",
+            "descriptor": "()Ljava/util/List;",
+            "source_line": 33,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "update",
+            "descriptor": "(JLru/recipematcher/dto/RecipeRequest;)Lru/recipematcher/dto/RecipeDto;",
+            "source_line": 50,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.controller.RecipeSearchController",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 12,
+            "missed": 0,
+            "total": 12,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 4,
+            "missed": 0,
+            "total": 4,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Lru/recipematcher/service/RecipeSearchService;)V",
+            "source_line": 18,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "search",
+            "descriptor": "(Lru/recipematcher/dto/SearchRequest;)Ljava/util/List;",
+            "source_line": 24,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.dto.IngredientDto",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 9,
+            "missed": 0,
+            "total": 9,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(JLjava/lang/String;)V",
+            "source_line": 3,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.dto.MatchDto",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 18,
+            "missed": 0,
+            "total": 18,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Lru/recipematcher/dto/RecipeDto;IILjava/math/BigDecimal;Ljava/util/List;)V",
+            "source_line": 6,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.dto.RecipeDto",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 18,
+            "missed": 0,
+            "total": 18,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(JLjava/lang/String;Ljava/lang/String;ILjava/util/List;)V",
+            "source_line": 5,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.dto.RecipeRequest",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 29,
+            "missed": 0,
+            "total": 29,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 4,
+            "missed": 0,
+            "total": 4,
+            "covered_ratio": 1.0
+          },
+          "LINE": {
+            "covered": 4,
+            "missed": 0,
+            "total": 4,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 3,
+            "missed": 0,
+            "total": 3,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/util/List;)V",
+            "source_line": 29,
+            "complexity": 3,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.dto.SearchRequest",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 6,
+            "missed": 0,
+            "total": 6,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Ljava/util/List;)V",
+            "source_line": 8,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.exception.ApiExceptionHandler",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 96,
+            "missed": 21,
+            "total": 117,
+            "covered_ratio": 0.820513
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 21,
+            "missed": 5,
+            "total": 26,
+            "covered_ratio": 0.807692
+          },
+          "COMPLEXITY": {
+            "covered": 10,
+            "missed": 2,
+            "total": 12,
+            "covered_ratio": 0.833333
+          },
+          "METHOD": {
+            "covered": 10,
+            "missed": 2,
+            "total": 12,
+            "covered_ratio": 0.833333
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<clinit>",
+            "descriptor": "()V",
+            "source_line": 21,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "<init>",
+            "descriptor": "()V",
+            "source_line": 20,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "constraintViolation",
+            "descriptor": "(Ljakarta/validation/ConstraintViolationException;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 46,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "dataConflict",
+            "descriptor": "(Lorg/springframework/dao/DataIntegrityViolationException;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 58,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "invalidPathVariable",
+            "descriptor": "(Lorg/springframework/web/method/annotation/MethodArgumentTypeMismatchException;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 84,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "invalidRequest",
+            "descriptor": "(Lru/recipematcher/exception/InvalidRequestException;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 25,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "lambda$validation$0",
+            "descriptor": "(Ljava/util/Map;Lorg/springframework/validation/FieldError;)V",
+            "source_line": 40,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "malformedJson",
+            "descriptor": "(Lorg/springframework/http/converter/HttpMessageNotReadableException;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 52,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "notFound",
+            "descriptor": "(Lru/recipematcher/exception/RecipeNotFoundException;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 30,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "unsupportedMediaType",
+            "descriptor": "(Lorg/springframework/web/HttpMediaTypeNotSupportedException;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 66,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "unsupportedMethod",
+            "descriptor": "(Lorg/springframework/web/HttpRequestMethodNotSupportedException;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 74,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "validation",
+            "descriptor": "(Lorg/springframework/web/bind/MethodArgumentNotValidException;)Lorg/springframework/http/ResponseEntity;",
+            "source_line": 36,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.exception.ApiExceptionHandler$ApiError",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 9,
+            "missed": 0,
+            "total": 9,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Ljava/lang/String;Ljava/util/Map;)V",
+            "source_line": 79,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.exception.InvalidRequestException",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 4,
+            "missed": 0,
+            "total": 4,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Ljava/lang/String;)V",
+            "source_line": 5,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.exception.RecipeNotFoundException",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 5,
+            "missed": 0,
+            "total": 5,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(J)V",
+            "source_line": 5,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.mapper.RecipeMapper",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 78,
+            "missed": 0,
+            "total": 78,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 24,
+            "missed": 0,
+            "total": 24,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 8,
+            "missed": 0,
+            "total": 8,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 8,
+            "missed": 0,
+            "total": 8,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<clinit>",
+            "descriptor": "()V",
+            "source_line": 17,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "<init>",
+            "descriptor": "()V",
+            "source_line": 16,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "lambda$toIngredientDtos$0",
+            "descriptor": "(Lru/recipematcher/model/Ingredient;)Lru/recipematcher/dto/IngredientDto;",
+            "source_line": 24,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "lambda$toMatchDtos$1",
+            "descriptor": "(Lru/recipematcher/model/RecipeMatch;)Lru/recipematcher/dto/MatchDto;",
+            "source_line": 45,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "toDto",
+            "descriptor": "(Lru/recipematcher/model/Recipe;)Lru/recipematcher/dto/RecipeDto;",
+            "source_line": 29,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "toIngredientDtos",
+            "descriptor": "(Ljava/util/Collection;)Ljava/util/List;",
+            "source_line": 22,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "toMatchDtos",
+            "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+            "source_line": 42,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "toRecipeDtos",
+            "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+            "source_line": 38,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.model.Ingredient",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 15,
+            "missed": 0,
+            "total": 15,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 6,
+            "missed": 0,
+            "total": 6,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 4,
+            "missed": 0,
+            "total": 4,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 4,
+            "missed": 0,
+            "total": 4,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "()V",
+            "source_line": 20,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "<init>",
+            "descriptor": "(Ljava/lang/String;)V",
+            "source_line": 22,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "getId",
+            "descriptor": "()Ljava/lang/Long;",
+            "source_line": 27,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "getName",
+            "descriptor": "()Ljava/lang/String;",
+            "source_line": 31,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.model.Recipe",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 151,
+            "missed": 11,
+            "total": 162,
+            "covered_ratio": 0.932099
+          },
+          "BRANCH": {
+            "covered": 18,
+            "missed": 6,
+            "total": 24,
+            "covered_ratio": 0.75
+          },
+          "LINE": {
+            "covered": 36,
+            "missed": 2,
+            "total": 38,
+            "covered_ratio": 0.947368
+          },
+          "COMPLEXITY": {
+            "covered": 16,
+            "missed": 6,
+            "total": 22,
+            "covered_ratio": 0.727273
+          },
+          "METHOD": {
+            "covered": 10,
+            "missed": 0,
+            "total": 10,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "()V",
+            "source_line": 35,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "<init>",
+            "descriptor": "(Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)V",
+            "source_line": 35,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "getCookingMinutes",
+            "descriptor": "()I",
+            "source_line": 105,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "getId",
+            "descriptor": "()Ljava/lang/Long;",
+            "source_line": 93,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "getIngredients",
+            "descriptor": "()Ljava/util/List;",
+            "source_line": 109,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "getInstructions",
+            "descriptor": "()Ljava/lang/String;",
+            "source_line": 101,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "getTitle",
+            "descriptor": "()Ljava/lang/String;",
+            "source_line": 97,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "normalizeText",
+            "descriptor": "(Ljava/lang/String;ILjava/lang/String;)Ljava/lang/String;",
+            "source_line": 65,
+            "complexity": 4,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "update",
+            "descriptor": "(Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)V",
+            "source_line": 51,
+            "complexity": 3,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "validateIngredients",
+            "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+            "source_line": 76,
+            "complexity": 8,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.model.RecipeMatch",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 21,
+            "missed": 0,
+            "total": 21,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 3,
+            "missed": 0,
+            "total": 3,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Lru/recipematcher/model/Recipe;IILjava/math/BigDecimal;Ljava/util/List;)V",
+            "source_line": 13,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.model.RecipeOrder",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 7,
+            "missed": 0,
+            "total": 7,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 3,
+            "missed": 0,
+            "total": 3,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<clinit>",
+            "descriptor": "()V",
+            "source_line": 6,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.repository.IngredientRepository",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "COMPLEXITY": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "METHOD": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "CLASS": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          }
+        },
+        "methods": []
+      },
+      {
+        "class": "ru.recipematcher.repository.RecipeRepository",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "COMPLEXITY": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "METHOD": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "CLASS": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          }
+        },
+        "methods": []
+      },
+      {
+        "class": "ru.recipematcher.service.IngredientResolver",
+        "business_scope": false,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 59,
+            "missed": 0,
+            "total": 59,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 6,
+            "missed": 0,
+            "total": 6,
+            "covered_ratio": 1.0
+          },
+          "LINE": {
+            "covered": 15,
+            "missed": 0,
+            "total": 15,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 7,
+            "missed": 0,
+            "total": 7,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 4,
+            "missed": 0,
+            "total": 4,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Lru/recipematcher/repository/IngredientRepository;)V",
+            "source_line": 15,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "findKnownIngredients",
+            "descriptor": "(Ljava/util/Set;Ljava/lang/String;)Ljava/util/List;",
+            "source_line": 36,
+            "complexity": 2,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "resolveAvailableIds",
+            "descriptor": "(Ljava/util/List;)Ljava/util/Set;",
+            "source_line": 28,
+            "complexity": 2,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "resolveRecipeIngredients",
+            "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+            "source_line": 20,
+            "complexity": 2,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.service.IngredientService",
+        "business_scope": true,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 16,
+            "missed": 0,
+            "total": 16,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 5,
+            "missed": 0,
+            "total": 5,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Lru/recipematcher/repository/IngredientRepository;Lru/recipematcher/mapper/RecipeMapper;)V",
+            "source_line": 16,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "listIngredients",
+            "descriptor": "()Ljava/util/List;",
+            "source_line": 22,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.service.RecipeMatcher",
+        "business_scope": true,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 121,
+            "missed": 0,
+            "total": 121,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 10,
+            "missed": 0,
+            "total": 10,
+            "covered_ratio": 1.0
+          },
+          "LINE": {
+            "covered": 30,
+            "missed": 0,
+            "total": 30,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 10,
+            "missed": 0,
+            "total": 10,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 5,
+            "missed": 0,
+            "total": 5,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "()V",
+            "source_line": 16,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "compareMatches",
+            "descriptor": "(Lru/recipematcher/model/RecipeMatch;Lru/recipematcher/model/RecipeMatch;)I",
+            "source_line": 48,
+            "complexity": 2,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "lambda$matchRecipe$0",
+            "descriptor": "(Ljava/util/Set;Lru/recipematcher/model/Ingredient;)Z",
+            "source_line": 33,
+            "complexity": 2,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "match",
+            "descriptor": "(Ljava/util/List;Ljava/util/Set;)Ljava/util/List;",
+            "source_line": 18,
+            "complexity": 3,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "matchRecipe",
+            "descriptor": "(Lru/recipematcher/model/Recipe;Ljava/util/Set;)Ljava/util/Optional;",
+            "source_line": 30,
+            "complexity": 2,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.service.RecipeSearchService",
+        "business_scope": true,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 36,
+            "missed": 0,
+            "total": 36,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "LINE": {
+            "covered": 10,
+            "missed": 0,
+            "total": 10,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 3,
+            "missed": 0,
+            "total": 3,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 2,
+            "missed": 0,
+            "total": 2,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Lru/recipematcher/repository/RecipeRepository;Lru/recipematcher/service/IngredientResolver;Lru/recipematcher/service/RecipeMatcher;Lru/recipematcher/mapper/RecipeMapper;)V",
+            "source_line": 23,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "search",
+            "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+            "source_line": 31,
+            "complexity": 2,
+            "constructor_or_initializer": false
+          }
+        ]
+      },
+      {
+        "class": "ru.recipematcher.service.RecipeService",
+        "business_scope": true,
+        "counters": {
+          "INSTRUCTION": {
+            "covered": 104,
+            "missed": 0,
+            "total": 104,
+            "covered_ratio": 1.0
+          },
+          "BRANCH": {
+            "covered": 0,
+            "missed": 0,
+            "total": 0,
+            "covered_ratio": null
+          },
+          "LINE": {
+            "covered": 20,
+            "missed": 0,
+            "total": 20,
+            "covered_ratio": 1.0
+          },
+          "COMPLEXITY": {
+            "covered": 8,
+            "missed": 0,
+            "total": 8,
+            "covered_ratio": 1.0
+          },
+          "METHOD": {
+            "covered": 8,
+            "missed": 0,
+            "total": 8,
+            "covered_ratio": 1.0
+          },
+          "CLASS": {
+            "covered": 1,
+            "missed": 0,
+            "total": 1,
+            "covered_ratio": 1.0
+          }
+        },
+        "methods": [
+          {
+            "name": "<init>",
+            "descriptor": "(Lru/recipematcher/repository/RecipeRepository;Lru/recipematcher/service/IngredientResolver;Lru/recipematcher/mapper/RecipeMapper;)V",
+            "source_line": 24,
+            "complexity": 1,
+            "constructor_or_initializer": true
+          },
+          {
+            "name": "createRecipe",
+            "descriptor": "(Lru/recipematcher/dto/RecipeRequest;)Lru/recipematcher/dto/RecipeDto;",
+            "source_line": 40,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "deleteRecipe",
+            "descriptor": "(J)V",
+            "source_line": 58,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "findRecipe",
+            "descriptor": "(J)Lru/recipematcher/model/Recipe;",
+            "source_line": 62,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "getRecipe",
+            "descriptor": "(J)Lru/recipematcher/dto/RecipeDto;",
+            "source_line": 35,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "lambda$findRecipe$0",
+            "descriptor": "(J)Lru/recipematcher/exception/RecipeNotFoundException;",
+            "source_line": 62,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "listRecipes",
+            "descriptor": "()Ljava/util/List;",
+            "source_line": 31,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          },
+          {
+            "name": "updateRecipe",
+            "descriptor": "(JLru/recipematcher/dto/RecipeRequest;)Lru/recipematcher/dto/RecipeDto;",
+            "source_line": 49,
+            "complexity": 1,
+            "constructor_or_initializer": false
+          }
+        ]
+      }
+    ]
+  },
+  "coupling": {
+    "jdeps_version": "21.0.11",
+    "options": [
+      "--multi-release",
+      "21",
+      "-verbose:class",
+      "-filter:none",
+      "--ignore-missing-deps",
+      "--class-path",
+      "target\\classes",
+      "target\\classes"
+    ],
+    "class_count_including_nested_classes": 25,
+    "dependency_rows_read": 344,
+    "unresolved_external_dependency_rows": 76,
+    "internal_directed_edge_count": 51,
+    "mean_internal_fan_out": 2.04,
+    "max_internal_fan_out": 7,
+    "max_internal_fan_in": 6,
+    "classes": [
+      {
+        "class": "ru.recipematcher.RecipeApplication",
+        "internal_fan_out": 0,
+        "internal_fan_in": 0,
+        "depends_on": []
+      },
+      {
+        "class": "ru.recipematcher.controller.IngredientController",
+        "internal_fan_out": 2,
+        "internal_fan_in": 0,
+        "depends_on": [
+          "ru.recipematcher.dto.IngredientDto",
+          "ru.recipematcher.service.IngredientService"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.controller.RecipeController",
+        "internal_fan_out": 3,
+        "internal_fan_in": 0,
+        "depends_on": [
+          "ru.recipematcher.dto.RecipeDto",
+          "ru.recipematcher.dto.RecipeRequest",
+          "ru.recipematcher.service.RecipeService"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.controller.RecipeSearchController",
+        "internal_fan_out": 3,
+        "internal_fan_in": 0,
+        "depends_on": [
+          "ru.recipematcher.dto.MatchDto",
+          "ru.recipematcher.dto.SearchRequest",
+          "ru.recipematcher.service.RecipeSearchService"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.dto.IngredientDto",
+        "internal_fan_out": 0,
+        "internal_fan_in": 5,
+        "depends_on": []
+      },
+      {
+        "class": "ru.recipematcher.dto.MatchDto",
+        "internal_fan_out": 2,
+        "internal_fan_in": 3,
+        "depends_on": [
+          "ru.recipematcher.dto.IngredientDto",
+          "ru.recipematcher.dto.RecipeDto"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.dto.RecipeDto",
+        "internal_fan_out": 1,
+        "internal_fan_in": 4,
+        "depends_on": [
+          "ru.recipematcher.dto.IngredientDto"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.dto.RecipeRequest",
+        "internal_fan_out": 0,
+        "internal_fan_in": 2,
+        "depends_on": []
+      },
+      {
+        "class": "ru.recipematcher.dto.SearchRequest",
+        "internal_fan_out": 0,
+        "internal_fan_in": 1,
+        "depends_on": []
+      },
+      {
+        "class": "ru.recipematcher.exception.ApiExceptionHandler",
+        "internal_fan_out": 3,
+        "internal_fan_in": 1,
+        "depends_on": [
+          "ru.recipematcher.exception.ApiExceptionHandler$ApiError",
+          "ru.recipematcher.exception.InvalidRequestException",
+          "ru.recipematcher.exception.RecipeNotFoundException"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.exception.ApiExceptionHandler$ApiError",
+        "internal_fan_out": 1,
+        "internal_fan_in": 1,
+        "depends_on": [
+          "ru.recipematcher.exception.ApiExceptionHandler"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.exception.InvalidRequestException",
+        "internal_fan_out": 0,
+        "internal_fan_in": 3,
+        "depends_on": []
+      },
+      {
+        "class": "ru.recipematcher.exception.RecipeNotFoundException",
+        "internal_fan_out": 0,
+        "internal_fan_in": 2,
+        "depends_on": []
+      },
+      {
+        "class": "ru.recipematcher.mapper.RecipeMapper",
+        "internal_fan_out": 7,
+        "internal_fan_in": 3,
+        "depends_on": [
+          "ru.recipematcher.dto.IngredientDto",
+          "ru.recipematcher.dto.MatchDto",
+          "ru.recipematcher.dto.RecipeDto",
+          "ru.recipematcher.model.Ingredient",
+          "ru.recipematcher.model.Recipe",
+          "ru.recipematcher.model.RecipeMatch",
+          "ru.recipematcher.model.RecipeOrder"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.model.Ingredient",
+        "internal_fan_out": 0,
+        "internal_fan_in": 6,
+        "depends_on": []
+      },
+      {
+        "class": "ru.recipematcher.model.Recipe",
+        "internal_fan_out": 2,
+        "internal_fan_in": 6,
+        "depends_on": [
+          "ru.recipematcher.exception.InvalidRequestException",
+          "ru.recipematcher.model.Ingredient"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.model.RecipeMatch",
+        "internal_fan_out": 2,
+        "internal_fan_in": 2,
+        "depends_on": [
+          "ru.recipematcher.model.Ingredient",
+          "ru.recipematcher.model.Recipe"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.model.RecipeOrder",
+        "internal_fan_out": 1,
+        "internal_fan_in": 2,
+        "depends_on": [
+          "ru.recipematcher.model.Recipe"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.repository.IngredientRepository",
+        "internal_fan_out": 1,
+        "internal_fan_in": 2,
+        "depends_on": [
+          "ru.recipematcher.model.Ingredient"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.repository.RecipeRepository",
+        "internal_fan_out": 1,
+        "internal_fan_in": 2,
+        "depends_on": [
+          "ru.recipematcher.model.Recipe"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.service.IngredientResolver",
+        "internal_fan_out": 3,
+        "internal_fan_in": 2,
+        "depends_on": [
+          "ru.recipematcher.exception.InvalidRequestException",
+          "ru.recipematcher.model.Ingredient",
+          "ru.recipematcher.repository.IngredientRepository"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.service.IngredientService",
+        "internal_fan_out": 3,
+        "internal_fan_in": 1,
+        "depends_on": [
+          "ru.recipematcher.dto.IngredientDto",
+          "ru.recipematcher.mapper.RecipeMapper",
+          "ru.recipematcher.repository.IngredientRepository"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.service.RecipeMatcher",
+        "internal_fan_out": 4,
+        "internal_fan_in": 1,
+        "depends_on": [
+          "ru.recipematcher.model.Ingredient",
+          "ru.recipematcher.model.Recipe",
+          "ru.recipematcher.model.RecipeMatch",
+          "ru.recipematcher.model.RecipeOrder"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.service.RecipeSearchService",
+        "internal_fan_out": 5,
+        "internal_fan_in": 1,
+        "depends_on": [
+          "ru.recipematcher.dto.MatchDto",
+          "ru.recipematcher.mapper.RecipeMapper",
+          "ru.recipematcher.repository.RecipeRepository",
+          "ru.recipematcher.service.IngredientResolver",
+          "ru.recipematcher.service.RecipeMatcher"
+        ]
+      },
+      {
+        "class": "ru.recipematcher.service.RecipeService",
+        "internal_fan_out": 7,
+        "internal_fan_in": 1,
+        "depends_on": [
+          "ru.recipematcher.dto.RecipeDto",
+          "ru.recipematcher.dto.RecipeRequest",
+          "ru.recipematcher.exception.RecipeNotFoundException",
+          "ru.recipematcher.mapper.RecipeMapper",
+          "ru.recipematcher.model.Recipe",
+          "ru.recipematcher.repository.RecipeRepository",
+          "ru.recipematcher.service.IngredientResolver"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "ru.recipematcher.controller.IngredientController",
+        "to": "ru.recipematcher.dto.IngredientDto"
+      },
+      {
+        "from": "ru.recipematcher.controller.IngredientController",
+        "to": "ru.recipematcher.service.IngredientService"
+      },
+      {
+        "from": "ru.recipematcher.controller.RecipeController",
+        "to": "ru.recipematcher.dto.RecipeDto"
+      },
+      {
+        "from": "ru.recipematcher.controller.RecipeController",
+        "to": "ru.recipematcher.dto.RecipeRequest"
+      },
+      {
+        "from": "ru.recipematcher.controller.RecipeController",
+        "to": "ru.recipematcher.service.RecipeService"
+      },
+      {
+        "from": "ru.recipematcher.controller.RecipeSearchController",
+        "to": "ru.recipematcher.dto.MatchDto"
+      },
+      {
+        "from": "ru.recipematcher.controller.RecipeSearchController",
+        "to": "ru.recipematcher.dto.SearchRequest"
+      },
+      {
+        "from": "ru.recipematcher.controller.RecipeSearchController",
+        "to": "ru.recipematcher.service.RecipeSearchService"
+      },
+      {
+        "from": "ru.recipematcher.dto.MatchDto",
+        "to": "ru.recipematcher.dto.IngredientDto"
+      },
+      {
+        "from": "ru.recipematcher.dto.MatchDto",
+        "to": "ru.recipematcher.dto.RecipeDto"
+      },
+      {
+        "from": "ru.recipematcher.dto.RecipeDto",
+        "to": "ru.recipematcher.dto.IngredientDto"
+      },
+      {
+        "from": "ru.recipematcher.exception.ApiExceptionHandler",
+        "to": "ru.recipematcher.exception.ApiExceptionHandler$ApiError"
+      },
+      {
+        "from": "ru.recipematcher.exception.ApiExceptionHandler",
+        "to": "ru.recipematcher.exception.InvalidRequestException"
+      },
+      {
+        "from": "ru.recipematcher.exception.ApiExceptionHandler",
+        "to": "ru.recipematcher.exception.RecipeNotFoundException"
+      },
+      {
+        "from": "ru.recipematcher.exception.ApiExceptionHandler$ApiError",
+        "to": "ru.recipematcher.exception.ApiExceptionHandler"
+      },
+      {
+        "from": "ru.recipematcher.mapper.RecipeMapper",
+        "to": "ru.recipematcher.dto.IngredientDto"
+      },
+      {
+        "from": "ru.recipematcher.mapper.RecipeMapper",
+        "to": "ru.recipematcher.dto.MatchDto"
+      },
+      {
+        "from": "ru.recipematcher.mapper.RecipeMapper",
+        "to": "ru.recipematcher.dto.RecipeDto"
+      },
+      {
+        "from": "ru.recipematcher.mapper.RecipeMapper",
+        "to": "ru.recipematcher.model.Ingredient"
+      },
+      {
+        "from": "ru.recipematcher.mapper.RecipeMapper",
+        "to": "ru.recipematcher.model.Recipe"
+      },
+      {
+        "from": "ru.recipematcher.mapper.RecipeMapper",
+        "to": "ru.recipematcher.model.RecipeMatch"
+      },
+      {
+        "from": "ru.recipematcher.mapper.RecipeMapper",
+        "to": "ru.recipematcher.model.RecipeOrder"
+      },
+      {
+        "from": "ru.recipematcher.model.Recipe",
+        "to": "ru.recipematcher.exception.InvalidRequestException"
+      },
+      {
+        "from": "ru.recipematcher.model.Recipe",
+        "to": "ru.recipematcher.model.Ingredient"
+      },
+      {
+        "from": "ru.recipematcher.model.RecipeMatch",
+        "to": "ru.recipematcher.model.Ingredient"
+      },
+      {
+        "from": "ru.recipematcher.model.RecipeMatch",
+        "to": "ru.recipematcher.model.Recipe"
+      },
+      {
+        "from": "ru.recipematcher.model.RecipeOrder",
+        "to": "ru.recipematcher.model.Recipe"
+      },
+      {
+        "from": "ru.recipematcher.repository.IngredientRepository",
+        "to": "ru.recipematcher.model.Ingredient"
+      },
+      {
+        "from": "ru.recipematcher.repository.RecipeRepository",
+        "to": "ru.recipematcher.model.Recipe"
+      },
+      {
+        "from": "ru.recipematcher.service.IngredientResolver",
+        "to": "ru.recipematcher.exception.InvalidRequestException"
+      },
+      {
+        "from": "ru.recipematcher.service.IngredientResolver",
+        "to": "ru.recipematcher.model.Ingredient"
+      },
+      {
+        "from": "ru.recipematcher.service.IngredientResolver",
+        "to": "ru.recipematcher.repository.IngredientRepository"
+      },
+      {
+        "from": "ru.recipematcher.service.IngredientService",
+        "to": "ru.recipematcher.dto.IngredientDto"
+      },
+      {
+        "from": "ru.recipematcher.service.IngredientService",
+        "to": "ru.recipematcher.mapper.RecipeMapper"
+      },
+      {
+        "from": "ru.recipematcher.service.IngredientService",
+        "to": "ru.recipematcher.repository.IngredientRepository"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeMatcher",
+        "to": "ru.recipematcher.model.Ingredient"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeMatcher",
+        "to": "ru.recipematcher.model.Recipe"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeMatcher",
+        "to": "ru.recipematcher.model.RecipeMatch"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeMatcher",
+        "to": "ru.recipematcher.model.RecipeOrder"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeSearchService",
+        "to": "ru.recipematcher.dto.MatchDto"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeSearchService",
+        "to": "ru.recipematcher.mapper.RecipeMapper"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeSearchService",
+        "to": "ru.recipematcher.repository.RecipeRepository"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeSearchService",
+        "to": "ru.recipematcher.service.IngredientResolver"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeSearchService",
+        "to": "ru.recipematcher.service.RecipeMatcher"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeService",
+        "to": "ru.recipematcher.dto.RecipeDto"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeService",
+        "to": "ru.recipematcher.dto.RecipeRequest"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeService",
+        "to": "ru.recipematcher.exception.RecipeNotFoundException"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeService",
+        "to": "ru.recipematcher.mapper.RecipeMapper"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeService",
+        "to": "ru.recipematcher.model.Recipe"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeService",
+        "to": "ru.recipematcher.repository.RecipeRepository"
+      },
+      {
+        "from": "ru.recipematcher.service.RecipeService",
+        "to": "ru.recipematcher.service.IngredientResolver"
+      }
+    ]
+  },
+  "confirmed_defects": {
+    "count": 0,
+    "denominator_approximate_production_sloc": 652,
+    "density_per_kloc": 0.0
+  }
+}
