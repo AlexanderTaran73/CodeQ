@@ -10,10 +10,22 @@ import jakarta.validation.constraints.Size;
 import java.util.List;
 
 public record RecipeRequest(
-    @NotBlank @Size(max = 120) String title,
-    @NotBlank @Size(max = 5000) String instructions,
-    @NotNull @Min(1) @Max(1440) Integer cookingMinutes,
-    @NotEmpty @Size(max = 30) List<@NotNull @Positive Long> ingredientIds) {
+    @NotBlank(message = "Укажите название")
+        @Size(max = 120, message = "Название не должно превышать 120 символов")
+        String title,
+    @NotBlank(message = "Укажите инструкцию")
+        @Size(max = 5000, message = "Инструкция не должна превышать 5000 символов")
+        String instructions,
+    @NotNull(message = "Укажите время приготовления")
+        @Min(value = 1, message = "Минимальное время — 1 минута")
+        @Max(value = 1440, message = "Максимальное время — 1440 минут")
+        Integer cookingMinutes,
+    @NotEmpty(message = "Выберите ингредиенты")
+        @Size(max = 30, message = "Не более 30 ингредиентов")
+        List<
+                @NotNull(message = "Укажите идентификатор ингредиента")
+                @Positive(message = "Идентификатор должен быть положительным") Long>
+            ingredientIds) {
   public RecipeRequest {
     title = title == null ? null : title.strip();
     instructions = instructions == null ? null : instructions.strip();

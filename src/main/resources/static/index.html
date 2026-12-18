@@ -12,28 +12,74 @@
     <header class="site-header">
       <a class="brand" href="/" aria-label="Что приготовить? На главную">
         <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none"><path d="M5 15h22c0 8-4 12-11 12S5 23 5 15Z" stroke="currentColor" stroke-width="2"/><path d="M3 15h26M12 10c-3-3 3-4 0-7m8 7c-3-3 3-4 0-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 32 32" fill="none">
+            <path
+              d="M5 15h22c0 8-4 12-11 12S5 23 5 15Z"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M3 15h26M12 10c-3-3 3-4 0-7m8 7c-3-3 3-4 0-7"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
         </span>
         <span>Что приготовить<span class="brand-question">?</span></span>
       </a>
       <nav class="tabs" aria-label="Разделы" role="tablist">
-        <button id="search-tab" class="tab active" role="tab" type="button" aria-selected="true" aria-controls="search-panel">Подобрать блюдо</button>
-        <button id="catalog-tab" class="tab" role="tab" type="button" aria-selected="false" aria-controls="catalog-panel" tabindex="-1">Все рецепты</button>
+        <button
+          id="search-tab"
+          class="tab active"
+          role="tab"
+          type="button"
+          aria-selected="true"
+          aria-controls="search-panel"
+        >
+          Подобрать блюдо
+        </button>
+        <button
+          id="catalog-tab"
+          class="tab"
+          role="tab"
+          type="button"
+          aria-selected="false"
+          aria-controls="catalog-panel"
+          tabindex="-1"
+        >
+          Все рецепты
+        </button>
       </nav>
     </header>
 
     <main class="page">
       <div id="global-error" class="notice notice-error" role="alert" hidden>
         <span id="global-error-text"></span>
-        <button id="reload-button" class="button button-small button-secondary" type="button">Повторить</button>
+        <button
+          id="reload-button"
+          class="button button-small button-secondary"
+          type="button"
+        >
+          Повторить
+        </button>
       </div>
-      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+      <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
 
       <section id="search-panel" role="tabpanel" aria-labelledby="search-tab">
         <div class="hero">
           <p class="eyebrow">Меньше поисков — больше вкуса</p>
           <h1>Вкусное уже есть<br />в вашем холодильнике.</h1>
-          <p class="hero-description">Выберите продукты, а мы подберём рецепты и подскажем, чего не хватает.</p>
+          <p class="hero-description">
+            Выберите продукты, а мы подберём рецепты и подскажем, чего не
+            хватает.
+          </p>
         </div>
 
         <div class="workspace">
@@ -42,25 +88,64 @@
               <h2 id="pantry-title">Что у вас есть?</h2>
               <span id="selection-count" class="count-badge">0</span>
             </div>
-            <label class="visually-hidden" for="ingredient-filter">Найти продукт</label>
-            <input id="ingredient-filter" class="search-input" type="search" placeholder="Найти продукт…" autocomplete="off" />
-            <div id="ingredient-list" class="ingredient-list" aria-label="Имеющиеся продукты">
+            <label class="visually-hidden" for="ingredient-filter"
+              >Найти продукт</label
+            >
+            <input
+              id="ingredient-filter"
+              class="search-input"
+              type="search"
+              placeholder="Найти продукт…"
+              autocomplete="off"
+            />
+            <div
+              id="ingredient-list"
+              class="ingredient-list"
+              aria-label="Имеющиеся продукты"
+            >
               <p class="muted">Загружаем продукты…</p>
             </div>
-            <p id="filter-empty" class="muted" hidden>Такого продукта нет в каталоге.</p>
+            <p id="filter-empty" class="muted" hidden>
+              Такого продукта нет в каталоге.
+            </p>
             <div class="pantry-actions">
-              <button id="find-button" class="button button-primary" type="button" disabled>Найти рецепты <span aria-hidden="true">→</span></button>
-              <button id="reset-button" class="text-button" type="button" disabled>Сбросить выбор</button>
+              <button
+                id="find-button"
+                class="button button-primary"
+                type="button"
+                disabled
+              >
+                Найти рецепты <span aria-hidden="true">→</span>
+              </button>
+              <button
+                id="reset-button"
+                class="text-button"
+                type="button"
+                disabled
+              >
+                Сбросить выбор
+              </button>
             </div>
-            <p class="fine-print">Считаем совпадения по продуктам, без учёта их количества.</p>
+            <p class="fine-print">
+              Считаем совпадения по продуктам, без учёта их количества.
+            </p>
           </aside>
 
-          <section class="results-panel" aria-labelledby="results-title" aria-busy="false">
+          <section
+            class="results-panel"
+            aria-labelledby="results-title"
+            aria-busy="false"
+          >
             <div class="results-heading">
-              <div><p class="eyebrow">Подборка для вас</p><h2 id="results-title">С чего начнём?</h2></div>
+              <div>
+                <p class="eyebrow">Подборка для вас</p>
+                <h2 id="results-title">С чего начнём?</h2>
+              </div>
               <span id="results-count" class="result-count" hidden></span>
             </div>
-            <p id="results-description" class="muted">Сначала отметьте продукты слева.</p>
+            <p id="results-description" class="muted">
+              Сначала отметьте продукты слева.
+            </p>
             <div id="search-status" class="empty-state" role="status">
               <div class="empty-symbol" aria-hidden="true">✦</div>
               <h3>Загляните в холодильник</h3>
@@ -71,48 +156,144 @@
         </div>
       </section>
 
-      <section id="catalog-panel" role="tabpanel" aria-labelledby="catalog-tab" hidden>
+      <section
+        id="catalog-panel"
+        role="tabpanel"
+        aria-labelledby="catalog-tab"
+        hidden
+      >
         <div class="catalog-header">
-          <div><p class="eyebrow">Ваша кулинарная коллекция</p><h1>Все рецепты</h1><p class="muted">Сохраняйте любимые блюда и находите новые сочетания.</p></div>
-          <button id="add-recipe-button" class="button button-primary" type="button" disabled><span aria-hidden="true">+</span> Добавить рецепт</button>
+          <div>
+            <p class="eyebrow">Ваша кулинарная коллекция</p>
+            <h1>Все рецепты</h1>
+            <p class="muted">
+              Сохраняйте любимые блюда и находите новые сочетания.
+            </p>
+          </div>
+          <button
+            id="add-recipe-button"
+            class="button button-primary"
+            type="button"
+            disabled
+          >
+            <span aria-hidden="true">+</span> Добавить рецепт
+          </button>
         </div>
-        <p id="catalog-count" class="catalog-count muted" role="status">Загружаем рецепты…</p>
+        <p id="catalog-count" class="catalog-count muted" role="status">
+          Загружаем рецепты…
+        </p>
         <div id="catalog-list" class="recipe-grid catalog-grid"></div>
       </section>
     </main>
 
-    <footer class="site-footer">Простые продукты. Хорошие сочетания. Домашняя кухня.</footer>
+    <footer class="site-footer">
+      Простые продукты. Хорошие сочетания. Домашняя кухня.
+    </footer>
 
-    <dialog id="recipe-dialog" class="dialog detail-dialog" aria-labelledby="detail-title">
-      <div class="dialog-header"><p class="eyebrow">Готовим дома</p><button class="icon-button" type="button" data-close-dialog="recipe-dialog" aria-label="Закрыть рецепт">×</button></div>
+    <dialog
+      id="recipe-dialog"
+      class="dialog detail-dialog"
+      aria-labelledby="detail-title"
+    >
+      <div class="dialog-header">
+        <p class="eyebrow">Готовим дома</p>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-dialog="recipe-dialog"
+          aria-label="Закрыть рецепт"
+        >
+          ×
+        </button>
+      </div>
       <h2 id="detail-title"></h2>
       <p id="detail-time" class="muted"></p>
       <h3>Ингредиенты</h3>
       <ul id="detail-ingredients" class="detail-ingredients"></ul>
       <h3>Как приготовить</h3>
       <p id="detail-instructions" class="instructions"></p>
-      <button class="button button-secondary" type="button" data-close-dialog="recipe-dialog">Понятно, готовим!</button>
+      <button
+        class="button button-secondary"
+        type="button"
+        data-close-dialog="recipe-dialog"
+      >
+        Понятно, готовим!
+      </button>
     </dialog>
 
-    <dialog id="editor-dialog" class="dialog editor-dialog" aria-labelledby="editor-title">
-      <div class="dialog-header"><p class="eyebrow">Ваш рецепт</p><button class="icon-button" type="button" data-close-dialog="editor-dialog" aria-label="Закрыть форму">×</button></div>
+    <dialog
+      id="editor-dialog"
+      class="dialog editor-dialog"
+      aria-labelledby="editor-title"
+    >
+      <div class="dialog-header">
+        <p class="eyebrow">Ваш рецепт</p>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-dialog="editor-dialog"
+          aria-label="Закрыть форму"
+        >
+          ×
+        </button>
+      </div>
       <h2 id="editor-title">Добавить рецепт</h2>
       <form id="recipe-form">
         <label class="field-label" for="recipe-title">Название блюда</label>
-        <input id="recipe-title" name="title" type="text" required placeholder="Например, омлет с помидорами" />
-        <label class="field-label" for="recipe-minutes">Время приготовления, минут</label>
-        <input id="recipe-minutes" name="cookingMinutes" type="number" required min="1" max="1440" step="1" value="20" />
+        <input
+          id="recipe-title"
+          name="title"
+          type="text"
+          required
+          placeholder="Например, омлет с помидорами"
+        />
+        <label class="field-label" for="recipe-minutes"
+          >Время приготовления, минут</label
+        >
+        <input
+          id="recipe-minutes"
+          name="cookingMinutes"
+          type="number"
+          required
+          min="1"
+          max="1440"
+          step="1"
+          value="20"
+        />
         <fieldset class="editor-fieldset">
           <legend class="field-label">Ингредиенты</legend>
           <p class="field-help">Выберите от 1 до 30 продуктов.</p>
-          <div id="editor-ingredients" class="ingredient-list editor-ingredient-list"></div>
+          <div
+            id="editor-ingredients"
+            class="ingredient-list editor-ingredient-list"
+          ></div>
         </fieldset>
-        <label class="field-label" for="recipe-instructions">Как приготовить</label>
-        <textarea id="recipe-instructions" name="instructions" rows="6" required placeholder="Опишите шаги приготовления"></textarea>
+        <label class="field-label" for="recipe-instructions"
+          >Как приготовить</label
+        >
+        <textarea
+          id="recipe-instructions"
+          name="instructions"
+          rows="6"
+          required
+          placeholder="Опишите шаги приготовления"
+        ></textarea>
         <p id="form-error" class="form-error" role="alert" hidden></p>
         <div class="dialog-actions">
-          <button class="button button-secondary" type="button" data-close-dialog="editor-dialog">Отмена</button>
-          <button id="save-recipe-button" class="button button-primary" type="submit">Сохранить рецепт</button>
+          <button
+            class="button button-secondary"
+            type="button"
+            data-close-dialog="editor-dialog"
+          >
+            Отмена
+          </button>
+          <button
+            id="save-recipe-button"
+            class="button button-primary"
+            type="submit"
+          >
+            Сохранить рецепт
+          </button>
         </div>
       </form>
     </dialog>

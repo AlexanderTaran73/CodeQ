@@ -69,6 +69,10 @@ def main():
         check("empty search", status == 200 and result == [])
         status, _ = request("POST", "/api/search", {"ingredientIds": [999999999]})
         check("unknown ingredient rejected", status == 400)
+        status, _ = request("POST", "/api/search", {"ingredientIds": [first + 0.9]})
+        check("fractional ingredient rejected", status == 400)
+        status, _ = request("POST", "/api/search", {"ingredientIds": [str(first)]})
+        check("string ingredient rejected", status == 400)
         status, _ = request("GET", "/api/recipes/not-a-number")
         check("invalid path id rejected", status == 400)
         status, recipe = request("PUT", f"/api/recipes/{created[0]}", {
@@ -78,6 +82,15 @@ def main():
         check("update", status == 200 and recipe["cookingMinutes"] == 11)
         status, recipe = request("GET", f"/api/recipes/{created[0]}")
         check("read persisted change", status == 200 and recipe["title"] == "Smoke updated")
+        status, _ = request("PUT", f"/api/recipes/{created[0]}", {
+            "title": "Invalid change", "instructions": "Invalid", "cookingMinutes": 20,
+            "ingredientIds": [999999999],
+        })
+        check("invalid update rejected", status == 400)
+        status, recipe = request("GET", f"/api/recipes/{created[0]}")
+        check("committed recipe unchanged after rejection", status == 200 and
+              recipe["title"] == "Smoke updated" and recipe["cookingMinutes"] == 11 and
+              [item["id"] for item in recipe["ingredients"]] == [second])
     except Exception as error:
         failure = f"{type(error).__name__}: {error}"
     finally:

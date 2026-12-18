@@ -1,0 +1,16 @@
+{
+  "name": "recipe-matcher",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "lint": "eslint src/main/resources/static/app.js scripts/ui-smoke.mjs",
+    "format:check": "prettier --check src/main/resources/static/app.js src/main/resources/static/index.html src/main/resources/static/styles.css scripts/ui-smoke.mjs",
+    "format": "prettier --write src/main/resources/static/app.js src/main/resources/static/index.html src/main/resources/static/styles.css scripts/ui-smoke.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3"
+  }
+}
