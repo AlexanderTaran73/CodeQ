@@ -20,12 +20,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import ru.recipematcher.dto.RecipeRequest;
 import ru.recipematcher.dto.SearchRequest;
 
 @SpringBootTest
+@ActiveProfiles("test")
 @AutoConfigureMockMvc
 @Transactional
 class RecipeApiTest {
@@ -101,6 +103,9 @@ class RecipeApiTest {
         "{}",
         "{\"title\":\" \",\"instructions\":\"Text\",\"cookingMinutes\":1,\"ingredientIds\":[1]}",
         "{\"title\":\"Name\",\"instructions\":\"Text\",\"cookingMinutes\":0,\"ingredientIds\":[1]}",
+        "{\"title\":\"Name\",\"instructions\":\"Text\",\"cookingMinutes\":1.9,\"ingredientIds\":[1]}",
+        "{\"title\":\"Name\",\"instructions\":\"Text\",\"cookingMinutes\":\"1\",\"ingredientIds\":[1]}",
+        "{\"title\":\"Name\",\"instructions\":\"Text\",\"cookingMinutes\":1,\"ingredientIds\":[1.9]}",
         "{\"title\":\"Name\",\"instructions\":\"Text\",\"cookingMinutes\":1441,\"ingredientIds\":[1]}",
         "{\"title\":\"Name\",\"instructions\":\"Text\",\"cookingMinutes\":1,\"ingredientIds\":[]}",
         "{\"title\":\"Name\",\"instructions\":\"Text\",\"cookingMinutes\":1,\"ingredientIds\":[null]}",
@@ -141,6 +146,9 @@ class RecipeApiTest {
         "{\"ingredientIds\":[null]}",
         "{\"ingredientIds\":[0]}",
         "{\"ingredientIds\":[999999]}",
+        "{\"ingredientIds\":[1.9]}",
+        "{\"ingredientIds\":[\"1\"]}",
+        "{\"ingredientIds\":[1]} {\"ingredientIds\":[0]}",
         "{broken",
         "{\"ingredientIds\":[],\"extra\":true}"
       })
@@ -168,6 +176,19 @@ class RecipeApiTest {
     mvc.perform(get("/actuator/health"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.status").value("UP"));
+  }
+
+  @Test
+  void unsupportedHttpRequestsUseApiErrorContract() throws Exception {
+    mvc.perform(post("/api/search").contentType(MediaType.TEXT_PLAIN).content("{}"))
+        .andExpect(status().isUnsupportedMediaType())
+        .andExpect(jsonPath("$.message").isString())
+        .andExpect(jsonPath("$.errors").isMap());
+    mvc.perform(get("/api/search"))
+        .andExpect(status().isMethodNotAllowed())
+        .andExpect(header().exists("Allow"))
+        .andExpect(jsonPath("$.message").isString())
+        .andExpect(jsonPath("$.errors").isMap());
   }
 
   private long firstIngredientId() throws Exception {

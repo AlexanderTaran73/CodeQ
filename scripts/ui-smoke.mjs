@@ -170,7 +170,7 @@ try {
     const count = await cdp.evaluate("document.querySelectorAll('#search-results .recipe-card').length");
     assert((await cdp.evaluate("document.getElementById('search-results').textContent")).includes("%"));
     await cdp.evaluate("document.querySelector('#search-results [data-action=details]').click()");
-    assert.equal(await cdp.evaluate("document.getElementById('recipe-dialog').open"), true);
+    await cdp.until("document.getElementById('recipe-dialog').open");
     assert((await cdp.evaluate("document.getElementById('detail-instructions').textContent.length")) > 0);
     await cdp.evaluate("document.getElementById('recipe-dialog').close()");
     const image = await cdp.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
@@ -181,6 +181,28 @@ try {
   const uniqueTitle = `UI smoke <b>recipe</b> ${Date.now()}`;
   const updatedTitle = `${uniqueTitle} updated`;
   const instructions = "First step.\nSecond step: <script>window.unexpected = true</script>";
+  await check("search opens a recipe absent from the cached catalog", async () => {
+    const ingredient = initialRecipes[0].ingredients[0];
+    const title = "Fresh recipe from another request";
+    const created = await api("/api/recipes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, instructions: "Fresh details", cookingMinutes: 5, ingredientIds: [ingredient.id] }),
+    });
+    createdRecipeId = created.id;
+    await cdp.evaluate("document.getElementById('search-tab').click(); document.getElementById('find-button').click()");
+    const selector = `#search-results [data-action=details][data-recipe-id="${createdRecipeId}"]`;
+    await cdp.until(`document.querySelector(${JSON.stringify(selector)}) !== null`);
+    await cdp.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+    await cdp.until("document.getElementById('recipe-dialog').open");
+    assert.equal(await cdp.evaluate("document.getElementById('detail-title').textContent"), title);
+    await cdp.evaluate("document.getElementById('recipe-dialog').close()");
+    await api(`/api/recipes/${createdRecipeId}`, { method: "DELETE" });
+    createdRecipeId = undefined;
+    await cdp.evaluate("document.getElementById('catalog-tab').click()");
+    return { freshDetails: true };
+  });
+
   await check("create and read recipe with safe text rendering", async () => {
     await cdp.evaluate("document.getElementById('catalog-tab').click(); document.getElementById('add-recipe-button').click();");
     await cdp.evaluate(`document.getElementById('recipe-title').value = ${JSON.stringify(uniqueTitle)}; document.getElementById('recipe-minutes').value = '17'; document.getElementById('recipe-instructions').value = ${JSON.stringify(instructions)}; document.querySelector('#editor-ingredients input').click(); document.getElementById('recipe-form').requestSubmit();`);
@@ -194,6 +216,7 @@ try {
     assert.equal(read.cookingMinutes, 17);
     assert.equal(await cdp.evaluate("document.querySelectorAll('#catalog-list b').length"), 0);
     await cdp.evaluate(`document.querySelector('#catalog-list [data-action=details][data-recipe-id="${createdRecipeId}"]').click()`);
+    await cdp.until("document.getElementById('recipe-dialog').open");
     assert.equal(await cdp.evaluate("document.getElementById('detail-instructions').textContent"), instructions);
     assert.equal(await cdp.evaluate("document.querySelectorAll('#detail-instructions script').length"), 0);
     assert.equal(await cdp.evaluate("window.unexpected === true"), false);

@@ -9,6 +9,8 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -56,6 +58,22 @@ public class ApiExceptionHandler {
     LOG.warn("Database constraint rejected recipe change", exception);
     return ResponseEntity.status(HttpStatus.CONFLICT)
         .body(new ApiError("Изменение нарушает целостность данных", Map.of()));
+  }
+
+  @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+  public ResponseEntity<ApiError> unsupportedMediaType(
+      HttpMediaTypeNotSupportedException exception) {
+    return ResponseEntity.status(exception.getStatusCode())
+        .headers(exception.getHeaders())
+        .body(new ApiError("Неподдерживаемый тип содержимого запроса", Map.of()));
+  }
+
+  @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+  public ResponseEntity<ApiError> unsupportedMethod(
+      HttpRequestMethodNotSupportedException exception) {
+    return ResponseEntity.status(exception.getStatusCode())
+        .headers(exception.getHeaders())
+        .body(new ApiError("Метод запроса не поддерживается", Map.of()));
   }
 
   public record ApiError(String message, Map<String, String> errors) {}
