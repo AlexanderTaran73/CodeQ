@@ -43,11 +43,7 @@ class RecipeServiceTest {
     RecipeMapper mapper = new RecipeMapper();
     service =
         new RecipeService(
-            ingredients,
-            recipes,
-            new IngredientResolver(ingredients),
-            mapper,
-            new RecipeMatcher(mapper));
+            ingredients, recipes, new IngredientResolver(ingredients), mapper, new RecipeMatcher());
     egg = ingredient(1, "Яйцо");
     milk = ingredient(2, "Молоко");
     flour = ingredient(3, "Мука");
