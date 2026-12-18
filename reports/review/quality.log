@@ -1,0 +1,17 @@
+Maven clean verify, selected summary lines
+[INFO] Spotless.Java is keeping 33 files clean - 3 were changed to be clean, 13 were already clean, 17 were skipped because caching determined they were already clean
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.12 s -- in ru.recipematcher.integration.RecipeApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.239 s -- in ru.recipematcher.integration.RecipeFetchPlanTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in ru.recipematcher.mapper.RecipeMapperTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in ru.recipematcher.model.RecipeTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.902 s -- in ru.recipematcher.service.IngredientResolverTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in ru.recipematcher.service.IngredientServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in ru.recipematcher.service.RecipeMatcherTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.216 s -- in ru.recipematcher.service.RecipeSearchServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in ru.recipematcher.service.RecipeServiceTest
+[INFO] Tests run: 72, Failures: 0, Errors: 0, Skipped: 0
+[INFO] All coverage checks have been met.
+[INFO] You have 0 Checkstyle violations.
+[INFO] Spotless.Java is keeping 33 files clean - 0 needs changes to be clean, 33 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] BUILD SUCCESS
+[INFO] Total time:  32.325 s

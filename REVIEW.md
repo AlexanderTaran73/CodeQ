@@ -1,5 +1,7 @@
 # Code review исходного MVP
 
+Всего по трём этапам ревью зафиксировано 19 замечаний. Последние семь приведены в [повторном ревью](#повторное-ревью-текущей-реализации-r13r19).
+
 Проверена версия из [неизменяемого архива MVP](snapshots/mvp-source.zip). Для проверки происхождения сохранены [SHA-256 архива](snapshots/mvp-source.sha256) и [манифест файлов](snapshots/mvp-source.manifest.json). Проверка выполнена 16 декабря 2026 года.
 
 Все номера строк ниже относятся **к файлам внутри архива**, после первоначального форматирования и до исправлений и рефакторинга. Ссылки «Текущий код» открывают соответствующие файлы рабочей версии; их номера строк могут отличаться. Исходный код доступен в [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp), [история PR](https://github.com/AlexanderTaran73/recipe-matcher/pulls?q=is%3Apr+is%3Amerged).
@@ -197,7 +199,7 @@ image: postgres:17-alpine
 
 **Результат:** [сборка и запуск Compose](reports/final/compose.log) завершились успешно. На настоящем PostgreSQL прошли [13 API-проверок](reports/final/postgres-smoke.json), включая seed, CRUD, поиск и ошибки. [Отдельная проверка сохранения данных](reports/final/persistence.json) создала запись, выполнила `down` без удаления volume и новый `up`, прочитала ту же запись при новых идентификаторах обоих контейнеров и удалила probe.
 
-**Текущий код:** [compose.yaml](compose.yaml), [тестовая конфигурация H2](src/test/resources/application.yaml).
+**Текущий код:** [compose.yaml](compose.yaml), [тестовая конфигурация H2](src/test/resources/application-test.yaml).
 
 ### R10. Теги контейнеров не фиксируют точное содержимое образов
 
@@ -255,3 +257,76 @@ image: postgres:17-alpine
 **Решение.** Ввести доменный результат RecipeMatch и общий компаратор RecipeOrder. RecipeMatcher работает с сущностями и возвращает доменный результат, RecipeMapper преобразует его в HTTP DTO, RecipeService координирует вызовы. Отдельно проверять порядок недостающих ингредиентов в маппере.
 
 **Результат:** [matcher](src/main/java/ru/recipematcher/service/RecipeMatcher.java), [mapper](src/main/java/ru/recipematcher/mapper/RecipeMapper.java), [PR #10](https://github.com/AlexanderTaran73/recipe-matcher/pull/10). 62 теста проходят, покрытие каждого из четырёх проверяемых компонентов составляет 100% строк.
+
+
+## Повторное ревью текущей реализации (R13–R19)
+
+Проверена [версия после R11–R12](https://github.com/AlexanderTaran73/recipe-matcher/tree/a9ee6fbab94f02f9e29f3e9f2ac21af9fed3f087). Дефекты R13 и R14 воспроизведены на работающем API и на JavaScript с подставленными ответами API соответственно. Остальные замечания относятся к сопровождаемости, тестам и отчётности.
+
+| ID | Приоритет | Тип | Статус |
+| --- | --- | --- | --- |
+| R13 | P1, важное | Строгий контракт API | Устранено, [PR #12](https://github.com/AlexanderTaran73/recipe-matcher/pull/12) |
+| R14 | P1, важное | Актуальность состояния UI | Устранено, [PR #12](https://github.com/AlexanderTaran73/recipe-matcher/pull/12) |
+| R15 | P2, важное | Связность use case | Устранено, [PR #13](https://github.com/AlexanderTaran73/recipe-matcher/pull/13) |
+| R16 | P2, важное | Инварианты модели | Устранено, [PR #13](https://github.com/AlexanderTaran73/recipe-matcher/pull/13) |
+| R17 | P2, важное | Транзакционные границы тестов | Устранено, [PR #14](https://github.com/AlexanderTaran73/recipe-matcher/pull/14) |
+| R18 | P2, рекомендательное | Автоматическое качество frontend | Устранено, [PR #14](https://github.com/AlexanderTaran73/recipe-matcher/pull/14) |
+| R19 | P3, рекомендательное | Актуальность отчётов | Устранено, [PR #15](https://github.com/AlexanderTaran73/recipe-matcher/pull/15) |
+
+### R13. Строгий контракт API
+
+**Проблема.** Поиск принимал дробное 24.9, строку "24" и второй JSON-объект после запроса, возвращая HTTP 200. Обработчики 405/415 возвращали стандартный формат Spring.
+
+**Код до изменений:** [исходный участок](https://github.com/AlexanderTaran73/recipe-matcher/blob/a9ee6fbab94f02f9e29f3e9f2ac21af9fed3f087/src/main/resources/application.yaml#L12-L14).
+
+**Решение.** Отключить coercion скаляров и дробных чисел в целые, отклонять остаточные токены; унифицировать 405/415 и сообщения валидации. Проверить создание, поиск и ошибки на H2/PostgreSQL. [PR #12](https://github.com/AlexanderTaran73/recipe-matcher/pull/12).
+
+### R14. Актуальность состояния UI
+
+**Проблема.** Обработчик деталей искал id только в закэшированном каталоге. При новом рецепте из поиска диалог не открывался, при обновлённом рецепте показывал старое название. HTML maxlength ограничивал текст до нормализации.
+
+**Код до изменений:** [исходный участок](https://github.com/AlexanderTaran73/recipe-matcher/blob/a9ee6fbab94f02f9e29f3e9f2ac21af9fed3f087/src/main/resources/static/app.js#L316-L326).
+
+**Решение.** Читать актуальный рецепт по id; проверять длину нормализованного текста; добавить браузерный сценарий с рецептом, созданным после загрузки страницы. [PR #12](https://github.com/AlexanderTaran73/recipe-matcher/pull/12).
+
+### R15. Связность use case
+
+**Проблема.** RecipeService и RecipeController совмещали каталог ингредиентов, CRUD и подбор. Fan-out сервиса составлял 12.
+
+**Код до изменений:** [исходный участок](https://github.com/AlexanderTaran73/recipe-matcher/blob/a9ee6fbab94f02f9e29f3e9f2ac21af9fed3f087/src/main/java/ru/recipematcher/service/RecipeService.java#L20-L84).
+
+**Решение.** Выделить IngredientService/Controller и RecipeSearchService/Controller, оставить CRUD в RecipeService. REST-маршруты сохранить. [PR #13](https://github.com/AlexanderTaran73/recipe-matcher/pull/13).
+
+### R16. Инварианты модели
+
+**Проблема.** Recipe.update изменял поля без контроля времени, названия и состава. Ограничения HTTP DTO нельзя гарантировать при прямом вызове модели.
+
+**Код до изменений:** [исходный участок](https://github.com/AlexanderTaran73/recipe-matcher/blob/a9ee6fbab94f02f9e29f3e9f2ac21af9fed3f087/src/main/java/ru/recipematcher/model/Recipe.java#L41-L54).
+
+**Решение.** Проверять поля и состав до изменения объекта, защищать от дубликатов, сохранять прежнее состояние при отказе. Добавить тесты прямого вызова модели. [PR #13](https://github.com/AlexanderTaran73/recipe-matcher/pull/13).
+
+### R17. Транзакционные границы тестов
+
+**Проблема.** MockMvc-сценарии выполнялись в общей test-managed транзакции; проверка чтения могла использовать тот же persistence context.
+
+**Код до изменений:** [исходный участок](https://github.com/AlexanderTaran73/recipe-matcher/blob/a9ee6fbab94f02f9e29f3e9f2ac21af9fed3f087/src/test/java/ru/recipematcher/integration/RecipeApiTest.java#L27-L74).
+
+**Решение.** Проверить отказ изменения и чтение сохранённого рецепта отдельными транзакциями; добавить аналогичный сценарий PostgreSQL smoke. [PR #14](https://github.com/AlexanderTaran73/recipe-matcher/pull/14).
+
+### R18. Автоматическое качество frontend
+
+**Проблема.** node --check проверял только синтаксис, Spotless — завершающие пробелы. Браузерный smoke запускался отдельно.
+
+**Код до изменений:** [исходный участок](https://github.com/AlexanderTaran73/recipe-matcher/blob/a9ee6fbab94f02f9e29f3e9f2ac21af9fed3f087/scripts/verify.py#L18-L19).
+
+**Решение.** Зафиксировать ESLint и Prettier, запускать clean verify и frontend gate в pre-commit/CI, добавить браузерный smoke. Кэш Docker снижает повторные скачивания Maven. [PR #14](https://github.com/AlexanderTaran73/recipe-matcher/pull/14).
+
+### R19. Актуальность отчётов
+
+**Проблема.** README и отчёты содержали несколько исторических наборов измерений, что усложняло поиск показателей текущего кода.
+
+**Код до изменений:** [исходный участок](https://github.com/AlexanderTaran73/recipe-matcher/blob/a9ee6fbab94f02f9e29f3e9f2ac21af9fed3f087/ANALYSIS.md#L151-L170).
+
+**Решение.** Выделить итоговые метрики и условия сравнения, сохранить исторические отчёты и актуализировать презентацию. [PR #15](https://github.com/AlexanderTaran73/recipe-matcher/pull/15).
+
+Итого 19 замечаний по всем этапам: 0 критических, 11 важных, 8 рекомендательных. [Результаты текущих проверок](reports/review/tests.json), [PostgreSQL](reports/review/postgres-smoke.json), [браузер](reports/review/ui-smoke.json).
