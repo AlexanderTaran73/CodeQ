@@ -2,7 +2,7 @@
 
 Исходная точка сохранена в [mvp-source.zip](snapshots/mvp-source.zip), [манифесте](snapshots/mvp-source.manifest.json) и [SHA-256](snapshots/mvp-source.sha256). Архив не изменяется. Причины изменений и исходные строки перечислены в [REVIEW.md](REVIEW.md), полная методика и команды повторения — в [ANALYSIS.md](ANALYSIS.md).
 
-Полная локальная проверка `python scripts/verify.py` прошла с кодом 0: **61 тест, 0 падений, 0 ошибок, 0 пропусков**; Checkstyle — 0 ошибок, Spotless и JS syntax — успешно. [Общий журнал](reports/final/quality.log) сохранён. Сборка закреплённых Docker-образов, Compose, настоящий PostgreSQL и сохранение данных после пересоздания контейнеров проверены успешно. После локальной разработки создан публичный репозиторий. [GitHub Actions](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) повторно подтвердил тесты, линтер, покрытие и запуск PostgreSQL.
+Для первой версии рефакторинга полная локальная проверка `python scripts/verify.py` прошла с кодом 0: **61 тест, 0 падений, 0 ошибок, 0 пропусков**; Checkstyle — 0 ошибок, Spotless и JS syntax — успешно. [Общий журнал](reports/final/quality.log) сохранён. Сборка закреплённых Docker-образов, Compose, настоящий PostgreSQL и сохранение данных после пересоздания контейнеров проверены успешно. После локальной разработки создан публичный репозиторий. [GitHub Actions](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) повторно подтвердил тесты, линтер, покрытие и запуск PostgreSQL.
 
 ## Исправление поведения отдельно от рефакторинга
 
@@ -87,6 +87,18 @@
 3. Сверить приложенные свидетельства: [общий gate](reports/final/quality.log), [HTTP-регрессия R01](reports/final/trim-regression.json), [Compose](reports/final/compose.log), [PostgreSQL API](reports/final/postgres-smoke.json) и [сохранение данных](reports/final/persistence.json). Все эти локальные проверки завершились успешно.
 4. При публикации изменения разнесены по отдельным PR. Исходная версия сохранена в [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp), [история PR](https://github.com/AlexanderTaran73/recipe-matcher/pulls?q=is%3Apr+is%3Amerged). [Облачный прогон](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) и [журнал quality](reports/github/quality.log) подтверждают результат. Перед защитой требуется передать преподавателю ссылку и провести демонстрацию.
 
-Финальный браузерный прогон на PostgreSQL также завершён: [6/6 UI-проверок](reports/final/ui-smoke.json), ошибок браузера нет, probe удалён. [Презентация PDF](presentation.pdf) подготовлена на 5 страницах, [проверка PDF](reports/final/defense-pdf-check.json) сохранена.
+Финальный браузерный прогон на PostgreSQL также завершён: [6/6 UI-проверок](reports/final/ui-smoke.json), ошибок браузера нет, probe удалён. [Презентация PDF](presentation.pdf) подготовлена на 5 страницах, [проверка PDF](reports/architecture/presentation-check.json) сохранена.
 
 Остальные границы — один локальный пользователь, небольшой каталог, отсутствие количеств и замен ингредиентов — сохранены согласно [SPEC.md](SPEC.md). Дальнейшие аккаунты, права, пагинация и контролируемые обновления образов отражены в [TODO.md](TODO.md).
+
+
+## R11 и R12. Уточнение архитектуры
+
+| Было | Стало | Проверка |
+| --- | --- | --- |
+| Все Java-классы в одном пакете | Пакеты по ответственности, тесты следуют структуре приложения | 61 исходный для этого этапа тест, [PR #9](https://github.com/AlexanderTaran73/recipe-matcher/pull/9) |
+| Matcher зависел от RecipeMapper и формировал MatchDto | Matcher возвращает RecipeMatch, mapper отвечает за DTO, RecipeOrder задаёт порядок по названию и id | 62 теста, [PR #10](https://github.com/AlexanderTaran73/recipe-matcher/pull/10) |
+
+После изменений алгоритм по-прежнему сравнивает точные доли ингредиентов, округляет процент до одного знака и использует название и id при равных долях. Порядок недостающих ингредиентов проверяется в маппере. Сохранены все 38 сценариев MVP и 61 сценарий предыдущей версии. Для одного теста matcher уточнено имя и перенесено утверждение об алфавитном порядке в тест mapper.
+
+Максимальная CC обычного метода осталась 3. Fan-out matcher уменьшился с 5 до 4, общее покрытие строк выросло с 95,76% до 95,95%, число внутренних рёбер выросло с 40 до 45. [Сравнение трёх версий](ANALYSIS.md#повторное-измерение-после-r11-и-r12), [тесты](reports/architecture/tests.json), [метрики](reports/architecture/metrics.json).

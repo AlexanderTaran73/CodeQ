@@ -225,3 +225,33 @@ image: postgres:17-alpine
 - Рост числа классов и внутренних рёбер после выделения обязанностей возможен. Он не означает автоматическое ухудшение или улучшение качества; глобальное уменьшение coupling не обещается.
 - Полный просмотр небольшого каталога принят границами MVP. Пагинация и перенос поиска в БД находятся в бэклоге; они не выдаются за обязательное исправление текущего алгоритма.
 - Итоговые результаты прогонов, сверка статусов и дальнейший технический долг обновляются только по фактическим свидетельствам в `reports/` и [TODO.md](TODO.md).
+
+
+## Дополнительное ревью архитектуры
+
+Проверена [версия после первого рефакторинга](https://github.com/AlexanderTaran73/recipe-matcher/tree/6e0a286216e04ca086fc0d660732b7f9d9601a4d). Исходные R01–R10 и их доказательства выше сохраняют историческую привязку к MVP. Здесь зафиксированы ещё два замечания по сопровождаемости кода.
+
+| ID | Приоритет | Тип | Статус |
+| --- | --- | --- | --- |
+| R11 | P2, рекомендательное | Организация пакетов | Устранено, [PR #9](https://github.com/AlexanderTaran73/recipe-matcher/pull/9) |
+| R12 | P2, важное | SRP и зависимость бизнес-логики от представления | Устранено, [PR #10](https://github.com/AlexanderTaran73/recipe-matcher/pull/10) |
+
+### R11. Все классы приложения находились в одном пакете
+
+**Проблема.** Контроллеры, сервисы, JPA-сущности, репозитории и DTO размещались вместе. По структуре исходников трудно определить ответственность класса и границы слоя.
+
+**Код:** [пакет ru.codeq.recipes](https://github.com/AlexanderTaran73/recipe-matcher/tree/6e0a286216e04ca086fc0d660732b7f9d9601a4d/src/main/java/ru/codeq/recipes).
+
+**Решение.** Разместить классы в пакетах controller, service, repository, model, dto, mapper и exception. Согласовать тесты, Maven, Dockerfile и JaCoCo. После перемещения 61 тест прошёл без изменений сценариев.
+
+**Результат:** [структура приложения](src/main/java/ru/recipematcher), [PR #9](https://github.com/AlexanderTaran73/recipe-matcher/pull/9).
+
+### R12. RecipeMatcher зависит от маппера HTTP DTO
+
+**Проблема.** Алгоритм вычисляет совпадение, формирует MatchDto и использует RecipeMapper для сортировки. Изменение представления ответа может затронуть расчёт и тесты ранжирования. Это смешивает обязанности вычисления и представления.
+
+**Код:** [RecipeMatcher, строки 12–32](https://github.com/AlexanderTaran73/recipe-matcher/blob/6e0a286216e04ca086fc0d660732b7f9d9601a4d/src/main/java/ru/codeq/recipes/RecipeMatcher.java#L12-L32).
+
+**Решение.** Ввести доменный результат RecipeMatch и общий компаратор RecipeOrder. RecipeMatcher работает с сущностями и возвращает доменный результат, RecipeMapper преобразует его в HTTP DTO, RecipeService координирует вызовы. Отдельно проверять порядок недостающих ингредиентов в маппере.
+
+**Результат:** [matcher](src/main/java/ru/recipematcher/service/RecipeMatcher.java), [mapper](src/main/java/ru/recipematcher/mapper/RecipeMapper.java), [PR #10](https://github.com/AlexanderTaran73/recipe-matcher/pull/10). 62 теста проходят, покрытие каждого из четырёх проверяемых компонентов составляет 100% строк.

@@ -1,0 +1,17 @@
+Maven 3.9.9 / JDK 21, spotless:apply clean verify (selected build summary lines)
+[INFO] Spotless.Format is keeping 8 files clean - 0 were changed to be clean, 0 were already clean, 8 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 27 files clean - 8 were changed to be clean, 0 were already clean, 19 were skipped because caching determined they were already clean
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.89 s -- in ru.recipematcher.integration.RecipeApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.768 s -- in ru.recipematcher.integration.RecipeFetchPlanTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in ru.recipematcher.mapper.RecipeMapperTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in ru.recipematcher.model.RecipeTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.036 s -- in ru.recipematcher.service.IngredientResolverTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in ru.recipematcher.service.RecipeMatcherTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.442 s -- in ru.recipematcher.service.RecipeServiceTest
+[INFO] Tests run: 62, Failures: 0, Errors: 0, Skipped: 0
+[INFO] All coverage checks have been met.
+[INFO] You have 0 Checkstyle violations.
+[INFO] Spotless.Format is keeping 8 files clean - 0 needs changes to be clean, 8 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 27 files clean - 0 needs changes to be clean, 27 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] BUILD SUCCESS
+[INFO] Total time:  37.089 s

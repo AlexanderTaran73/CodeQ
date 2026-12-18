@@ -4,7 +4,11 @@
 
 Java 21 · Spring Boot · Maven · PostgreSQL · Flyway · HTML/CSS/JavaScript. Приложение и API работают на одном адресе. В демонстрационной БД 24 ингредиента и 10 рецептов.
 
-Проверено локально: 61 тест без ошибок; 100% покрытия строк четырёх компонентов бизнес-логики; Checkstyle и форматирование; 13 проверок API на PostgreSQL; 6 браузерных сценариев и сохранение данных после пересоздания контейнеров. Свидетельства: [общая проверка](reports/final/quality.log), [PostgreSQL](reports/final/postgres-smoke.json), [браузер](reports/final/ui-smoke.json), [сохранность данных](reports/final/persistence.json), [аудит артефактов](reports/final/artifact-audit.json).
+Текущая версия: 62 теста без ошибок, 100% покрытия строк четырёх проверяемых компонентов, Checkstyle и форматирование пройдены. [Метрики](reports/architecture/metrics.json), [тесты](reports/architecture/tests.json), [журнал](reports/architecture/quality.log). Проверки PostgreSQL и CI доступны в [PR #9](https://github.com/AlexanderTaran73/recipe-matcher/pull/9) и [PR #10](https://github.com/AlexanderTaran73/recipe-matcher/pull/10). Для предыдущей версии сохранены [6 браузерных сценариев](reports/final/ui-smoke.json) и [проверка сохранности данных](reports/final/persistence.json).
+
+## Архитектура
+
+Пакеты Java разделены по ответственности: controller, service, repository, model, dto, mapper и exception. RecipeMatcher вычисляет совпадения на доменной модели, RecipeMapper формирует ответы API, RecipeService координирует транзакции.
 
 ## Запуск
 
@@ -68,7 +72,7 @@ curl -H "Content-Type: application/json" -d '{"ingredientIds":[1,2,3]}' http://l
 ## Отчёты и защита
 
 - [Метрики и методика измерения](ANALYSIS.md).
-- [Code review: 10 замечаний](REVIEW.md).
+- [Code review: 12 замечаний](REVIEW.md).
 - [Рефакторинг и отдельные исправления](REFACTORING.md).
 - [Приоритетный бэклог и оставшиеся шаги сдачи](TODO.md).
 - [Презентация к защите: 5 слайдов в PDF](presentation.pdf).
@@ -81,7 +85,7 @@ curl -H "Content-Type: application/json" -d '{"ingredientIds":[1,2,3]}' http://l
 
 Исходный MVP сохранён в [ветка mvp](https://github.com/AlexanderTaran73/recipe-matcher/tree/mvp), [история PR](https://github.com/AlexanderTaran73/recipe-matcher/pulls?q=is%3Apr+is%3Amerged). Репозиторий создан 17 декабря после локальной разработки 16 декабря. История импортирована из сохранённого снимка и разделена на PR по задачам. `main` защищена обязательными проверками `quality` и `postgres-smoke`; прямые изменения и принудительные push запрещены. Ветка `mvp` заблокирована для изменений. [Настройки защиты](reports/github/branch-protection.json) и [история проверенных PR](reports/github/pull-requests.json) сохранены.
 
-[Успешный запуск GitHub Actions итогового кода](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) — 61 тест, Checkstyle без ошибок, покрытие выше порога, 13 проверок API PostgreSQL. Сохранены [логи quality](reports/github/quality.log), [логи PostgreSQL](reports/github/postgres-smoke.log) и [результат запуска](reports/github/run.json).
+[Успешный запуск GitHub Actions первой версии рефакторинга](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) — 61 тест, Checkstyle без ошибок, покрытие выше порога, 13 проверок API PostgreSQL. Сохранены [логи quality](reports/github/quality.log), [логи PostgreSQL](reports/github/postgres-smoke.log) и [результат запуска](reports/github/run.json).
 
 После двух сбоев загрузки Maven Wrapper на GitHub Runner CI использует предустановленный Maven с выводом его версии и кэшем зависимостей. Локальный запуск по-прежнему использует Maven Wrapper 3.9.9. Оба режима выполняют `verify` и проверку JavaScript, а Docker использует закреплённые образы.
 
