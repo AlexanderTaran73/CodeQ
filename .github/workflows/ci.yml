@@ -29,6 +29,8 @@ jobs:
           path: .cache/m2
           key: ${{ runner.os }}-java21-maven-${{ hashFiles('pom.xml') }}
           restore-keys: ${{ runner.os }}-java21-maven-
+      - name: Install locked frontend quality tools
+        run: npm ci
       - name: Run the same checks as pre-commit
         run: python scripts/verify.py --system-maven
       - name: Collect metrics
@@ -44,6 +46,8 @@ jobs:
             reports/ci/
   postgres-smoke:
     name: postgres-smoke
+    env:
+      APP_IMAGE: recipe-matcher:ci
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -54,10 +58,26 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - name: Build and start the real application and PostgreSQL
-        run: docker compose up --build -d
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: docker/setup-buildx-action@v4
+      - name: Build application image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: recipe-matcher:ci
+          cache-from: type=gha,scope=recipe-matcher
+          cache-to: type=gha,scope=recipe-matcher,mode=max
+      - name: Start the real application and PostgreSQL
+        run: docker compose up --no-build -d
       - name: Check migrations, CRUD, ranking and validation
         run: python scripts/api-smoke.py --output reports/ci/postgres-smoke.json
+      - name: Check browser workflows
+        run: node scripts/ui-smoke.mjs
+        env:
+          UI_REPORT_DIR: reports/ci/ui
       - name: Save container logs
         if: always()
         run: |

@@ -22,6 +22,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import ru.recipematcher.dto.RecipeRequest;
 import ru.recipematcher.dto.SearchRequest;
@@ -176,6 +177,39 @@ class RecipeApiTest {
     mvc.perform(get("/actuator/health"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.status").value("UP"));
+  }
+
+  @Test
+  @Transactional(propagation = Propagation.NOT_SUPPORTED)
+  void rejectedUpdateLeavesCommittedRecipeUnchanged() throws Exception {
+    long ingredientId = firstIngredientId();
+    RecipeRequest original = new RecipeRequest("Original", "Text", 7, List.of(ingredientId));
+    String body =
+        mvc.perform(
+                post("/api/recipes")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(json.writeValueAsString(original)))
+            .andExpect(status().isCreated())
+            .andReturn()
+            .getResponse()
+            .getContentAsString();
+    long id = json.readTree(body).get("id").asLong();
+    try {
+      RecipeRequest invalid = new RecipeRequest("Changed", "New text", 20, List.of(999999L));
+      mvc.perform(
+              put("/api/recipes/{id}", id)
+                  .contentType(MediaType.APPLICATION_JSON)
+                  .content(json.writeValueAsString(invalid)))
+          .andExpect(status().isBadRequest());
+      mvc.perform(get("/api/recipes/{id}", id))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.title").value("Original"))
+          .andExpect(jsonPath("$.instructions").value("Text"))
+          .andExpect(jsonPath("$.cookingMinutes").value(7))
+          .andExpect(jsonPath("$.ingredients[0].id").value(ingredientId));
+    } finally {
+      mvc.perform(delete("/api/recipes/{id}", id)).andExpect(status().isNoContent());
+    }
   }
 
   @Test

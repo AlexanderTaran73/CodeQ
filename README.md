@@ -36,9 +36,9 @@ python scripts/metrics.py --label final --output reports/local/metrics.json --co
 node --check src/main/resources/static/app.js
 ```
 
-Отчёт покрытия: `target/site/jacoco/index.html`. JaCoCo проверяет минимум 60% строк каждой компоненты `*Service`/`*Matcher`/`*Resolver`/`*Mapper`. Checkstyle проверяет Java-код, Spotless — форматирование; обе проверки входят в `verify`. Исправить форматирование: `.\mvnw.cmd spotless:apply`. Python нужен для вспомогательных скриптов, Node — для проверки JavaScript и необязательного браузерного smoke.
+Отчёт покрытия: `target/site/jacoco/index.html`. JaCoCo проверяет минимум 60% строк каждой компоненты `*Service`/`*Matcher`/`*Resolver`/`*Mapper`. Checkstyle проверяет Java-код, Spotless — форматирование; обе проверки входят в `verify`. Исправить форматирование: `.\mvnw.cmd spotless:apply`. Python нужен для вспомогательных скриптов, Node 24 — для ESLint, Prettier и браузерного smoke. Перед первой проверкой выполните `npm ci`. Исправление форматирования frontend: `npm run format`.
 
-Общая команда локально и в CI: `python scripts/verify.py` (нужны JDK 21, Python 3 и Node 24). В рабочем клоне hook установлен и [проверен через Git](reports/github/pre-commit.json). Для нового клона установите `pre-commit` в виртуальное окружение и выполните `pre-commit install`; конфигурация [.pre-commit-config.yaml](.pre-commit-config.yaml) запускает ту же команду.
+Общая команда локально и в CI после `npm ci`: `python scripts/verify.py` (нужны JDK 21, Python 3 и Node 24). В рабочем клоне hook установлен и [проверен через Git](reports/github/pre-commit.json). Для нового клона установите `pre-commit` в виртуальное окружение и выполните `pre-commit install`; конфигурация [.pre-commit-config.yaml](.pre-commit-config.yaml) запускает ту же команду.
 
 ## REST API
 
@@ -87,6 +87,6 @@ curl -H "Content-Type: application/json" -d '{"ingredientIds":[1,2,3]}' http://l
 
 [Успешный запуск GitHub Actions первой версии рефакторинга](https://github.com/AlexanderTaran73/recipe-matcher/actions/runs/50008146804) — 61 тест, Checkstyle без ошибок, покрытие выше порога, 13 проверок API PostgreSQL. Сохранены [логи quality](reports/github/quality.log), [логи PostgreSQL](reports/github/postgres-smoke.log) и [результат запуска](reports/github/run.json).
 
-После двух сбоев загрузки Maven Wrapper на GitHub Runner CI использует предустановленный Maven с выводом его версии и кэшем зависимостей. Локальный запуск по-прежнему использует Maven Wrapper 3.9.9. Оба режима выполняют `verify` и проверку JavaScript, а Docker использует закреплённые образы.
+После двух сбоев загрузки Maven Wrapper на GitHub Runner CI использует предустановленный Maven с выводом его версии и кэшем зависимостей. Локальный запуск по-прежнему использует Maven Wrapper 3.9.9. Оба режима выполняют `clean verify`, ESLint и Prettier. CI также запускает браузерные сценарии на PostgreSQL; сборка Docker использует закреплённые образы и кэш GitHub Actions.
 
 В опубликованных локальных отчётах обезличены пути и идентификаторы рабочей машины, а из Surefire XML исключены избыточные значения системного пути поиска библиотек. [Манифест публикации](reports/publication.json) сохраняет исходные и опубликованные контрольные суммы. Все численные показатели сохранены; архив исходного MVP неизменен. Git нормализует окончания строк в соответствии с `.gitattributes`.

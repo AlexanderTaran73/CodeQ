@@ -11,3 +11,4 @@ __pycache__/
 .local-*.log
 # Local preparation notes and editable presentation source.
 /docs/
+node_modules/

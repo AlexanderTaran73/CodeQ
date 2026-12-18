@@ -15,6 +15,8 @@ else:
     launcher = ["mvn"] if args.system_maven else ["sh", "mvnw"]
 if args.system_maven:
     subprocess.run([*launcher, "--version"], cwd=root, check=True)
-subprocess.run([*launcher, "-B", "-ntp", "verify"], cwd=root, check=True)
-subprocess.run(["node", "--check", "src/main/resources/static/app.js"], cwd=root, check=True)
+subprocess.run([*launcher, "-B", "-ntp", "clean", "verify"], cwd=root, check=True)
+npm = ["cmd.exe", "/d", "/c", "npm.cmd"] if os.name == "nt" else ["npm"]
+subprocess.run([*npm, "run", "lint"], cwd=root, check=True)
+subprocess.run([*npm, "run", "format:check"], cwd=root, check=True)
 

@@ -6,4 +6,9 @@ import jakarta.validation.constraints.Size;
 import java.util.List;
 
 public record SearchRequest(
-    @NotNull @Size(max = 100) List<@NotNull @Positive Long> ingredientIds) {}
+    @NotNull(message = "Укажите список ингредиентов")
+        @Size(max = 100, message = "Не более 100 идентификаторов")
+        List<
+                @NotNull(message = "Укажите идентификатор ингредиента")
+                @Positive(message = "Идентификатор должен быть положительным") Long>
+            ingredientIds) {}

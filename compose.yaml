@@ -13,6 +13,7 @@ services:
       timeout: 3s
       retries: 20
   app:
+    image: ${APP_IMAGE:-recipe-matcher:local}
     build: .
     environment:
       SPRING_PROFILES_ACTIVE: postgres
