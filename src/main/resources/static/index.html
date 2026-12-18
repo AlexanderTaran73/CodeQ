@@ -99,7 +99,7 @@
       <h2 id="editor-title">Добавить рецепт</h2>
       <form id="recipe-form">
         <label class="field-label" for="recipe-title">Название блюда</label>
-        <input id="recipe-title" name="title" type="text" required maxlength="120" placeholder="Например, омлет с помидорами" />
+        <input id="recipe-title" name="title" type="text" required placeholder="Например, омлет с помидорами" />
         <label class="field-label" for="recipe-minutes">Время приготовления, минут</label>
         <input id="recipe-minutes" name="cookingMinutes" type="number" required min="1" max="1440" step="1" value="20" />
         <fieldset class="editor-fieldset">
@@ -108,7 +108,7 @@
           <div id="editor-ingredients" class="ingredient-list editor-ingredient-list"></div>
         </fieldset>
         <label class="field-label" for="recipe-instructions">Как приготовить</label>
-        <textarea id="recipe-instructions" name="instructions" rows="6" required maxlength="5000" placeholder="Опишите шаги приготовления"></textarea>
+        <textarea id="recipe-instructions" name="instructions" rows="6" required placeholder="Опишите шаги приготовления"></textarea>
         <p id="form-error" class="form-error" role="alert" hidden></p>
         <div class="dialog-actions">
           <button class="button button-secondary" type="button" data-close-dialog="editor-dialog">Отмена</button>

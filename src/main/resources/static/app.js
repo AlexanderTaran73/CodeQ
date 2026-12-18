@@ -283,6 +283,11 @@
       formError.hidden = false;
       return;
     }
+    if (title.length > 120 || instructions.length > 5000) {
+      formError.textContent = "Название должно содержать до 120 символов, инструкция — до 5000.";
+      formError.hidden = false;
+      return;
+    }
     const saveButton = byId("save-recipe-button");
     state.saving = true;
     ui.editorDialog.querySelectorAll("[data-close-dialog]").forEach((button) => { button.disabled = true; });
@@ -316,9 +321,21 @@
   async function handleRecipeAction(event) {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
-    const recipe = state.recipes.find((item) => item.id === Number(button.dataset.recipeId));
+    const recipeId = Number(button.dataset.recipeId);
+    if (button.dataset.action === "details") {
+      button.disabled = true;
+      try {
+        const recipe = await request(`/api/recipes/${recipeId}`);
+        if (!ui.recipeDialog.open) showRecipe(recipe);
+      } catch (error) {
+        showGlobalError(error.message);
+      } finally {
+        button.disabled = false;
+      }
+      return;
+    }
+    const recipe = state.recipes.find((item) => item.id === recipeId);
     if (!recipe) return;
-    if (button.dataset.action === "details") showRecipe(recipe);
     if (button.dataset.action === "edit") openEditor(recipe);
     if (button.dataset.action === "delete") {
       if (!confirm(`Удалить рецепт «${recipe.title}» из коллекции?`)) return;
