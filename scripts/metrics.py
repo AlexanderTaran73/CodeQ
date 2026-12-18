@@ -21,7 +21,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
-PACKAGE = "ru.codeq.recipes"
+PACKAGE = "ru.recipematcher"
 PACKAGE_PATH = PACKAGE.replace(".", "/")
 COUNTER_TYPES = ("INSTRUCTION", "BRANCH", "LINE", "COMPLEXITY", "METHOD", "CLASS")
 
